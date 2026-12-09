@@ -1,0 +1,606 @@
+.msat {
+    --blue: #083b81;
+    --navy: #08254d;
+    --orange: #fb690e;
+    --muted: #53647a;
+    font-family: Arial, sans-serif;
+    color: var(--navy);
+    line-height: 1.65;
+}
+.msat * {
+    box-sizing: border-box;
+}
+.msat h1,
+.msat h2,
+.msat h3 {
+    font-weight: 800;
+    line-height: 1.15;
+    color: inherit;
+}
+.msat p {
+    color: var(--muted);
+    font-size: 16px;
+}
+.msat-hero {
+    background: radial-gradient(ellipse at 0 0, #215ba3, transparent 65%), var(--navy);
+    color: white;
+    padding: 64px 0;
+}
+.msat-split {
+    display: grid;
+    grid-template-columns: 55fr 45fr;
+    gap: 48px;
+    align-items: center;
+}
+.msat-kicker {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #ffd4b6;
+    margin-bottom: 20px;
+}
+.msat h1 {
+    font-size: clamp(38px, 5vw, 68px);
+    letter-spacing: 3px;
+    margin: 0 0 18px;
+}
+.msat h1 span {
+    color: #ff8a38;
+}
+.msat-hero h2 {
+    font-size: 24px;
+    margin-bottom: 18px;
+}
+.msat-hero p {
+    color: #e0eafa;
+}
+.msat-facts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 28px 0 12px;
+}
+.msat-facts div {
+    border: 1px solid #ffffff38;
+    border-radius: 12px;
+    padding: 14px 10px;
+}
+.msat-facts i {
+    color: #ff9b57;
+    display: block;
+    margin-bottom: 8px;
+}
+.msat-facts strong,
+.msat-facts small {
+    display: block;
+}
+.msat .msat-fee {
+    font-size: 13px;
+}
+.msat-form {
+    background: white;
+    color: var(--navy);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 20px 55px #00142c55;
+    scroll-margin-top: 120px;
+}
+.msat-logo {
+    width: 190px;
+    max-width: 100%;
+    display: block;
+    margin: 0 0 18px;
+}
+.msat-form h2 {
+    font-size: 27px;
+}
+.msat-form label {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    margin: 14px 0 5px;
+}
+.msat-form .form-control,
+.msat-form .form-select {
+    min-height: 49px;
+    border: 1px solid #cdd8e6;
+    border-radius: 8px;
+    font-size: 15px;
+}
+.msat-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: #fb690e;
+    color: #18283e !important;
+    font-weight: 800;
+    border: 0;
+    border-radius: 8px;
+    padding: 14px 20px;
+    text-decoration: none !important;
+}
+.msat-btn:hover {
+    background: #ff913f;
+}
+.msat-form .msat-btn {
+    width: 100%;
+    margin-top: 20px;
+}
+.msat-note {
+    display: block;
+    color: #53647a;
+    font-size: 12px;
+    margin-top: 14px;
+}
+.msat-section {
+    padding: 68px 0;
+}
+.msat-heading {
+    text-align: center;
+    max-width: 740px;
+    margin: 0 auto 34px;
+}
+.msat-heading span {
+    color: #a84400;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+.msat-heading h2 {
+    font-size: clamp(27px, 4vw, 40px);
+    margin: 10px 0;
+}
+.msat-tint {
+    background: #f1f5fa;
+}
+.msat-table {
+    border-radius: 14px;
+    border: 1px solid #dbe3ed;
+    overflow-x: auto;
+}
+.msat-table table {
+    min-width: 650px;
+}
+.msat-table thead th {
+    background: var(--blue);
+    color: white;
+    padding: 18px;
+}
+.msat-table tbody td,
+.msat-table tbody th {
+    padding: 20px;
+    background: white;
+    color: var(--navy);
+}
+.msat-table tbody tr:nth-child(even) > * {
+    background: #f4f7fb;
+}
+.msat-discount {
+    color: #a84400;
+    font-size: 22px;
+    white-space: nowrap;
+}
+.msat-card {
+    background: white;
+    border: 1px solid #dce5ef;
+    border-radius: 16px;
+    padding: 28px;
+    height: 100%;
+    box-shadow: 0 8px 24px #08254d09;
+}
+.msat-card h3 {
+    font-size: 23px;
+    margin: 16px 0 12px;
+}
+.msat-number {
+    display: inline-grid;
+    place-items: center;
+    background: var(--blue);
+    color: white;
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    font-weight: 800;
+    font-size: 22px;
+}
+.msat-course {
+    border-top: 4px solid var(--orange);
+}
+.msat-course i {
+    font-size: 32px;
+    color: var(--blue);
+}
+.msat-course strong {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+.msat-course a {
+    font-weight: 700;
+    color: var(--blue);
+}
+.msat-faq {
+    max-width: 900px;
+    margin: auto;
+}
+.msat-faq .accordion-item {
+    border: 1px solid #dce5ef;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    overflow: hidden;
+}
+.msat-faq .accordion-button {
+    font-weight: 700;
+    color: var(--navy);
+    font-size: 16px;
+}
+.msat-faq .accordion-button:not(.collapsed) {
+    background: #e1ecfa;
+}
+.msat-cta {
+    background: var(--blue);
+    color: white;
+    text-align: center;
+    padding: 50px 0;
+}
+.msat-cta p {
+    color: white;
+}
+.msat-outline {
+    display: inline-block;
+    color: white !important;
+    border: 1px solid white;
+    border-radius: 8px;
+    padding: 13px 20px;
+    text-decoration: none !important;
+    margin: 8px;
+}
+.msat-mobile {
+    display: none;
+}
+@media (max-width: 767px) {
+    .msat-split {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+    .msat-hero,
+    .msat-section {
+        padding: 38px 0;
+    }
+    .msat-form {
+        padding: 22px;
+    }
+    .msat-facts {
+        gap: 6px;
+    }
+    .msat-facts small {
+        font-size: 11px;
+    }
+    .msat-mobile {
+        display: flex;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 1050;
+        padding-bottom: env(safe-area-inset-bottom);
+        background: var(--blue);
+    }
+    .msat-mobile a {
+        width: 50%;
+        text-align: center;
+        padding: 14px 5px;
+        color: white !important;
+        font-weight: 700;
+        text-decoration: none;
+        font-size: 14px;
+    }
+    .msat-mobile a + a {
+        background: #187a46;
+    }
+    body:has(.msat) {
+        padding-bottom: 64px;
+    }
+    body:has(.msat) .whatsapp-btn {
+        display: none;
+    }
+}
+/* Premium campaign treatment */
+.msat {
+    font-family: "Roboto Condensed", Arial, sans-serif;
+    --navy: #071c3c;
+    --blue: #073b82;
+    --orange: #ff711d;
+}
+.msat-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 90px 0 100px;
+    background: radial-gradient(circle at 70% 15%, #225da5 0, transparent 40%),
+        linear-gradient(120deg, #06162e, #092e62 75%, #103f79);
+}
+.msat-hero:before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(120deg, transparent 0 95px, #ffffff08 96px 97px);
+    mask-image: linear-gradient(to right, transparent, #000);
+}
+.msat-hero .container {
+    position: relative;
+}
+.msat-split {
+    gap: 70px;
+}
+.msat-kicker {
+    display: inline-block;
+    border: 1px solid #ffffff40;
+    border-radius: 40px;
+    padding: 9px 15px;
+    letter-spacing: 1.5px;
+}
+.msat h1 {
+    font-family: "Cal Sans", Arial, sans-serif;
+    font-size: clamp(42px, 5.4vw, 78px);
+    line-height: 1.02;
+    letter-spacing: 3px;
+}
+.msat h1 .msat-award {
+    display: block;
+    font-size: clamp(100px, 15vw, 205px);
+    line-height: 0.88;
+    letter-spacing: -0.075em;
+    color: #ff8a38;
+    margin: 30px 0 15px;
+    text-shadow: 0 8px 40px #ff711d25;
+}
+.msat-award small {
+    display: block;
+    font: 700 13px Arial;
+    letter-spacing: 4px;
+    margin-bottom: 12px;
+    color: #fff;
+}
+.msat-award sup {
+    font-size: 0.45em;
+    vertical-align: super;
+    top: 0;
+    letter-spacing: -0.04em;
+}
+.msat-hero h2 {
+    font-size: 29px;
+}
+.msat-facts div {
+    background: #ffffff0b;
+    border-radius: 0;
+    border-width: 0 0 0 2px;
+    border-color: #ff8a38;
+    padding: 8px 14px;
+}
+.msat-form {
+    padding: 38px;
+    border-radius: 28px;
+    box-shadow: 0 35px 90px #0006;
+    border-top: 7px solid #ff711d;
+}
+.msat-form .form-control,
+.msat-form .form-select {
+    background: #f4f7fb;
+    min-height: 56px;
+    border-color: #e0e7f1;
+    border-radius: 12px;
+}
+.msat-btn {
+    border-radius: 12px;
+    background: linear-gradient(100deg, #ff711d, #ff9b48);
+    box-shadow: 0 8px 22px #ff711d25;
+}
+.msat-section {
+    padding: 90px 0;
+}
+.msat-heading h2 {
+    font-family: "Cal Sans", Arial, sans-serif;
+    font-size: clamp(32px, 4vw, 48px);
+    letter-spacing: 3px;
+}
+.msat-slabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+.msat-slab {
+    position: relative;
+    overflow: hidden;
+    background: #f2f6fc;
+    border: 1px solid #dbe5f2;
+    border-radius: 20px;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    min-height: 320px;
+}
+.msat-slab:first-child {
+    background: linear-gradient(145deg, #073b82, #071c3c);
+    color: white;
+    border: 0;
+    box-shadow: 0 18px 40px #073b8233;
+}
+.slab-index {
+    font-size: 12px;
+    letter-spacing: 2px;
+    opacity: 0.75;
+    margin-bottom: 28px;
+}
+.msat-slab small {
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+.msat-slab strong {
+    font-family: "Cal Sans", Arial, sans-serif;
+    font-size: clamp(48px, 6vw, 82px);
+    line-height: 1.1;
+    color: #b94c00;
+}
+.msat-slab:first-child strong {
+    color: #ff9b48;
+}
+.slab-waiver {
+    font-size: 11px;
+    letter-spacing: 1px;
+    font-weight: 700;
+}
+.msat-slab h3 {
+    font-size: 22px;
+    margin: 24px 0 10px;
+}
+.msat-slab p {
+    margin: 0;
+    font-size: 16px;
+}
+.msat-slab:first-child p {
+    color: #dceaff;
+}
+.msat-track {
+    position: relative;
+}
+.msat-track:before {
+    content: "";
+    position: absolute;
+    left: 15%;
+    right: 15%;
+    top: 54px;
+    border-top: 2px dashed #8ca9cc;
+}
+.msat-track .msat-card {
+    position: relative;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    text-align: center;
+}
+.msat-number {
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    border: 7px solid #e2ebf8;
+    box-shadow: 0 0 0 2px #073b82;
+    font-size: 28px;
+}
+.msat-course {
+    position: relative;
+    overflow: hidden;
+    border: 0;
+    border-radius: 24px;
+    background: linear-gradient(160deg, #e8f0fc, #fff 70%);
+    box-shadow: 0 12px 40px #08254d12;
+    padding: 36px;
+}
+.msat-course:before {
+    content: "";
+    position: absolute;
+    right: -30px;
+    top: -40px;
+    width: 170px;
+    height: 170px;
+    border: 25px solid #073b820a;
+    border-radius: 50%;
+}
+.msat-course i {
+    display: grid;
+    place-items: center;
+    width: 78px;
+    height: 78px;
+    background: #073b82;
+    color: white;
+    border-radius: 22px;
+    font-size: 34px;
+}
+.msat-course h3 {
+    font-size: 32px;
+}
+.msat-course a {
+    display: inline-block;
+    border-bottom: 2px solid #ff711d;
+    padding-bottom: 5px;
+}
+.msat-faq-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.8fr;
+    gap: 45px;
+    align-items: start;
+}
+.msat-faq-layout aside {
+    background: #071c3c;
+    color: white;
+    border-radius: 22px;
+    padding: 30px;
+}
+.msat-faq-layout aside span {
+    color: #ff9b48;
+    letter-spacing: 2px;
+    font-size: 12px;
+}
+.msat-faq-layout aside h3 {
+    font-size: 34px;
+    margin: 15px 0;
+}
+.msat-faq-layout aside p {
+    color: #dceaff;
+}
+.msat-faq {
+    width: 100%;
+}
+.msat-faq .accordion-button {
+    padding: 23px;
+    font-size: 19px;
+}
+.msat-cta {
+    padding: 75px 0;
+    background: linear-gradient(120deg, #071c3c, #073b82);
+    border-top: 5px solid #ff711d;
+}
+.msat-cta h2 {
+    font-size: clamp(30px, 4vw, 48px);
+}
+@media (max-width: 991px) {
+    .msat-split {
+        gap: 28px;
+    }
+    .msat-slabs {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .msat-form {
+        padding: 25px;
+    }
+}
+@media (max-width: 767px) {
+    .msat-hero,
+    .msat-section {
+        padding: 48px 0;
+    }
+    .msat-track:before {
+        display: none;
+    }
+    .msat-faq-layout {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    .msat-slab {
+        padding: 17px;
+        min-height: 280px;
+    }
+    .msat-slab h3 {
+        font-size: 19px;
+    }
+    .msat-slab p {
+        font-size: 14px;
+    }
+    .msat-slabs {
+        gap: 10px;
+    }
+    .msat h1 .msat-award {
+        font-size: 130px;
+    }
+}
