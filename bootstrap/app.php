@@ -17,6 +17,7 @@ return Application::configure(basePath: dirname(__DIR__))
         // Phase 5 - Visitor Analytics
         $middleware->web(append: [
             MentumAnalytics::class,
+            \App\Http\Middleware\AdminActivity::class,
         ]);
 
     })

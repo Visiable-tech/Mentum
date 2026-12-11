@@ -64,7 +64,7 @@ Route::prefix('admin')->middleware('auth')->group(function(){
         abort_unless(auth()->user()->can('leads.view'),403);return view('admin.records',['heading'=>'Admission enquiries','rows'=>DB::table('leads')->latest()->paginate(25),'columns'=>['name','mobile','course','created_at']]);
     }
     ); Route::get('/batches',function(){
-        abort_unless(auth()->user()->can('courses.view'),403);return view('admin.records',['heading'=>'Course catalogue','rows'=>DB::table('batches')->paginate(25),'columns'=>['slug','active','created_at']]);
+        abort_unless(auth()->user()->can('courses.view'),403);return redirect()->route('courses.index');
     }
     );
 }
@@ -73,3 +73,5 @@ require __DIR__.'/cms.php';
 require __DIR__.'/analytics.php';
 require __DIR__.'/publications.php';
 
+
+require __DIR__.'/courses.php';

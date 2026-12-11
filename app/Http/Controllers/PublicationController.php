@@ -20,6 +20,9 @@ class PublicationController extends Controller {
         return $this->rows($kind)->whereNotNull('published_at')->where('published_at','<=',now());
     }
     public function admin(Request $r,$kind){
+        if ($kind === 'blog') {
+            return $r->filled('edit') ? redirect()->route('blog.admin.edit', $r->integer('edit')) : redirect()->route('blog.admin.index');
+        }
         $rows=$this->rows($kind)->latest()->paginate(20);
         $edit=$r->filled('edit')?$this->rows($kind)->where('id',$r->integer('edit'))->first():null;
         $items=$edit?DB::table('publication_items')->where('publication_id',$edit->id)->orderBy('position')->get():collect();
@@ -33,6 +36,7 @@ class PublicationController extends Controller {
     }
     public function save(Request $r,$kind,$id=null){
         $this->kind($kind);
+        abort_if($kind === 'blog', 404);
         $old=$id?$this->rows($kind)->where('id',$id)->first():null;
         abort_if($id&&!$old,404);
         $d=$r->validate(['title'=>'required|string|max:200','slug'=>['required','alpha_dash','max:180',Rule::unique('publications')->where('kind',$kind)->ignore($id)],'category_id'=>['nullable',Rule::exists('publication_categories','id')->where('kind',$kind)],'description'=>'nullable|string|max:3000','body'=>'nullable|string|max:100000','alt'=>'nullable|string|max:255','academic_year'=>'nullable|string|max:20','tags'=>'nullable|string|max:255','meta_title'=>'nullable|string|max:255','meta_description'=>'nullable|string|max:1000','published_at'=>'nullable|date','cover'=>'nullable|image|mimes:jpeg,png,webp|max:5120','photos'=>'nullable|array|max:20','photos.*'=>'image|mimes:jpeg,png,webp|max:5120','video_id'=>'nullable|regex:/^[A-Za-z0-9_-]{11}$/']);
@@ -92,7 +96,7 @@ class PublicationController extends Controller {
     private function detail($kind,$slug){
         $row=$this->published($kind)->where('slug',$slug)->first();
         abort_unless($row,404);
-        return view('site.publications.detail',['kind'=>$kind,'row'=>$row,'items'=>DB::table('publication_items')->where('publication_id',$row->id)->orderBy('position')->get(),'related'=>$this->published($kind)->where('id','!=',$row->id)->where('category_id',$row->category_id)->limit(3)->get()]);
+        return view('site.publications.detail',['kind'=>$kind,'row'=>$row,'sections'=>$kind==='blog'?DB::table('blog_sections')->where('publication_id',$row->id)->orderBy('position')->get():collect(),'items'=>DB::table('publication_items')->where('publication_id',$row->id)->orderBy('position')->get(),'related'=>$this->published($kind)->where('id','!=',$row->id)->where('category_id',$row->category_id)->limit(3)->get()]);
     }
 }
 

@@ -176,7 +176,7 @@
     -->
 	 <script src='https://cdnjs.cloudflare.com/ajax/libs/typed.js/1.1.1/typed.min.js'></script>
     <script src="{{ asset('js/slick.min.js') }}"></script>
-    <script src="{{ asset('js/main.js') }}"></script>
+    <script src="{{ asset('js/main.js') }}?v={{ filemtime(public_path('js/main.js')) }}"></script>
 	<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
     <script>
         new WOW().init();
