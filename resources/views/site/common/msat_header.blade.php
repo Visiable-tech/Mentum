@@ -49,58 +49,10 @@
 </li>
                         <li><a href="/about">About</a>
 </li>
-                        <li>
-                            <a href="#" class="htmlcss-arrow">Classroom <i class='bx bxs-chevron-down arrow'></i></a>
 
-                            <ul class="htmlCss-sub-menu sub-menu">
-								<li><a href="/classroom">Board Exam (XI &amp; XII)</a>
+                        <li><a href="/classroom">Classroom</a>
 </li>
-                                <li><a href="/classroom">JEE Exam (XI &amp; XII)</a>
-</li>
-                                <li><a href="/classroom">NEET Exam (XI &amp; XII)</a>
-</li>
-								<li class="more">
-                                    <span class="more-arrow3"><a href="#" >Foundation <i class='bx bxs-chevron-right arrow'></i></a> </span>
-                                    <ul class="more-sub-menu3 sub-menu">
-                                        <li><a href="/classroom">CBSE</a>
-</li>
-                                        <li><a href="/classroom">ICSE</a>
-</li>
-                                    </ul>
-                                </li>
-                                <!--<li class="more">
-                                    <span class="more-arrow"><a href="#" > JEE <i class='bx bxs-chevron-right arrow   '></i></a> </span>
-                                    <ul class="more-sub-menu sub-menu">
-                                        <li><a href="/classroom/jee-11">Class 11th</a>
-</li>
-                                        <li><a href="/classroom/jee-12">Class 12th</a>
-</li>
-                                        <li><a href="/classroom">Class 12th Pass</a>
-</li>
-                                    </ul>
-                                </li>
-                                <li class="more">
-                                    <span class="more-arrow2"><a href="#" >NEET <i class='bx bxs-chevron-right arrow '></i></a> </span>
-                                    <ul class="more-sub-menu2 sub-menu">
-                                        <li><a href="/classroom/neet-11">Class 11th</a>
-</li>
-                                        <li><a href="/classroom">Class 12th</a>
-</li>
-                                        <li><a href="/classroom">Class 12th Pass</a>
-</li>
-                                    </ul>
-                                </li>
-                                <li class="more">
-                                    <span class="more-arrow3"><a href="#" >Foundation <i class='bx bxs-chevron-right arrow'></i></a> </span>
-                                    <ul class="more-sub-menu3 sub-menu">
-                                        <li><a href="/classroom">CBSE</a>
-</li>
-                                        <li><a href="/classroom">ICSE</a>
-</li>
-                                    </ul>
-                                </li>-->
-                            </ul>
-                        </li>
+                        
                         
                         <li>
                             <a href="#" class="js-arrow">Scholarship <i class='bx bxs-chevron-down arrow'></i></a>
