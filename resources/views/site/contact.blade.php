@@ -20,7 +20,7 @@
                         <li><i class="fas fa-map-marker-alt"></i> Registered Address : 241, 31, Grand Trunk Rd, Liluah, Howrah, West Bengal 711204</li>
                         <li><i class="fas fa-phone-alt"></i> <a href="telto:9163315008">9163315008</a>/ <a href="telto:9163213008">9163213008</a>
 </li>
-                        <li><i class="far fa-envelope"></i> <a href="mailto:studycenter_howrah@motion.ac.in">studycenter_howrah@motion.ac.in</a>
+                        <li><i class="far fa-envelope"></i> <a href="mailto:mentumneetjee@gmail.com">mentumneetjee@gmail.com</a>
 </li>
                     </ul>
                     <h3>Follow Us On</h3>
