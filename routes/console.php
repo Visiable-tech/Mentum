@@ -10,3 +10,11 @@ Artisan::command('mentum:admin',function(){
 }
 );
 
+
+Artisan::command('mentum:analytics-prune {--days=90} {--apply}', function(){
+ $days=filter_var($this->option('days'),FILTER_VALIDATE_INT);
+ if(!$days || $days<30 || $days>3650){$this->error('Days must be between 30 and 3650.');return 1;}
+ $q=\Illuminate\Support\Facades\DB::table('analytics_sessions')->where('updated_at','<',now()->subDays($days));
+ $this->info('Sessions eligible for deletion: '.$q->count());
+ if($this->option('apply')) $this->info('Deleted: '.$q->delete());
+});

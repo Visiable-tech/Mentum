@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
 Route::post('/analytics/consent',function(Request $r){
-    $d=$r->validate(['consent'=>'required|in:yes,no']); if($d['consent']==='no') $r->session()->forget(['analytics_id','analytics_visitor']); return back()->withCookie(cookie('mentum_analytics_consent',$d['consent'],43200,null,null,null,true));
+    $d=$r->validate(['consent'=>'required|in:yes,no']); if($d['consent']==='no') { $r->session()->forget(['analytics_id','analytics_visitor']); \Illuminate\Support\Facades\Cookie::queue(\Illuminate\Support\Facades\Cookie::forget('mentum_visitor')); } return back()->withCookie(cookie('mentum_analytics_consent',$d['consent'],43200,null,null,null,true));
 }
 )->middleware('throttle:20,1');
 
@@ -24,3 +24,12 @@ Route::middleware('auth')->group(function(){
     Route::post('/admin/analytics/settings',[\App\Http\Controllers\AnalyticsToolsController::class,'save']);
     Route::get('/admin/analytics/export',[\App\Http\Controllers\AnalyticsToolsController::class,'export']);
 });
+
+Route::post('/analytics/region', function(Request $r){
+    abort_unless($r->cookie('mentum_analytics_consent') === 'yes',403);
+    $d=$r->validate(['city'=>'required|in:Howrah,Kolkata,Uttarpara,Serampore,Chandannagar,Chinsurah,Durgapur,Bardhaman']);
+    $id=$r->session()->get('analytics_id');
+    abort_unless($id && DB::table('analytics_sessions')->where('id',$id)->where('updated_at','>=',now()->subMinutes(30))->exists(),409);
+    DB::table('analytics_sessions')->where('id',$id)->update(['city'=>$d['city'],'region'=>'West Bengal','country'=>'India']);
+    return response()->noContent();
+})->middleware('throttle:10,1');

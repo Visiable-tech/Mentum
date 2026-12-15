@@ -11,7 +11,10 @@ class WebsiteAnalyticsController extends Controller {
     $s=DB::table('analytics_sessions')->where('created_at','>=',$since);
     $h=DB::table('analytics_hits')->where('created_at','>=',$since);
     $counts=['Sessions'=>(clone $s)->count(),'Unique visitors'=>(clone $s)->distinct()->count('visitor'),'Page views'=>(clone $h)->where('kind','page')->count(),'Enquiries'=>(clone $h)->where('kind','conversion')->count(),'Active sessions (5 min)'=>DB::table('analytics_sessions')->where('updated_at','>=',now()->subMinutes(5))->count(),'WhatsApp clicks'=>(clone $h)->where('kind','whatsapp')->count(),'Phone clicks'=>(clone $h)->where('kind','phone')->count(),'Enquiry clicks'=>(clone $h)->where('kind','enquiry_click')->count()];
-    $groups=[]; foreach(['source','medium','campaign','device'] as $col) $groups[$col]=(clone $s)->select($col,DB::raw('count(*) as total'))->groupBy($col)->orderByDesc('total')->limit(20)->get();
+    $returning=(clone $s)->whereExists(function($q){$q->selectRaw('1')->from('analytics_sessions as prior')->whereColumn('prior.visitor','analytics_sessions.visitor')->whereColumn('prior.created_at','<','analytics_sessions.created_at');})->distinct()->count('visitor');
+    $counts['Returning visitors']=$returning;
+    $counts['New visitors']=max(0,$counts['Unique visitors']-$returning);
+    $groups=[]; foreach(['source','medium','campaign','device','city','region','country'] as $col) $groups[$col]=(clone $s)->select($col,DB::raw('count(*) as total'))->groupBy($col)->orderByDesc('total')->limit(20)->get();
     $pages=(clone $h)->where('kind','page')->select('path',DB::raw('count(*) as total'))->groupBy('path')->orderByDesc('total')->limit(30)->get();
     $daily=(clone $h)->selectRaw('DATE(created_at) as day, kind, COUNT(*) as total')->groupByRaw('DATE(created_at), kind')->get()->groupBy('day');
     $trend=[]; for($i=0;$i<$days;$i++){ $day=$since->copy()->addDays($i)->toDateString(); $rows=$daily->get($day,collect())->pluck('total','kind'); $trend[]=['day'=>$day,'views'=>(int)$rows->get('page',0),'enquiries'=>(int)$rows->get('conversion',0)]; }

@@ -14,7 +14,7 @@ class MentumAnalytics {
         if (!$page && !$conversion) return $response;
         try {
             $id=$r->session()->get('analytics_id');
-            $visitor=$r->session()->get('analytics_visitor')??(string)Str::uuid();
+            $visitor=$r->session()->get('analytics_visitor')??(Str::isUuid($r->cookie('mentum_visitor') ?? '') ? $r->cookie('mentum_visitor') : (string)Str::uuid());
             $existing=$id?DB::table('analytics_sessions')->where('id',$id)->where('updated_at','>=',now()->subMinutes(30))->first():null;
             if (!$existing) {
                 $id=(string)Str::uuid();
@@ -33,8 +33,9 @@ class MentumAnalytics {
                 $campaign=$r->query('utm_campaign');
                 $clean=fn($v,$n)=>is_string($v)?Str::limit($v,$n,''):null;
                 $ua=$r->userAgent()??'';
-                DB::table('analytics_sessions')->insert(['id'=>$id,'visitor'=>$visitor,'source'=>$clean($source,190)?:($host && $host!==$r->getHost()?Str::limit($host,190,''):'direct'),'medium'=>$clean($medium,100),'campaign'=>$clean($campaign,190),'device'=>preg_match('/ipad|tablet/i',$ua)?'tablet':(preg_match('/mobile|android|iphone/i',$ua)?'mobile':'desktop'),'created_at'=>now(),'updated_at'=>now()]);
+                DB::table('analytics_sessions')->insert(['id'=>$id,'visitor'=>$visitor,'source'=>$clean($source,190)?:($host && $host!==$r->getHost()?Str::limit($host,190,''):'direct'),'medium'=>$clean($medium,100),'campaign'=>$clean($campaign,190),'device'=>preg_match('/ipad|tablet/i',$ua)?'tablet':(preg_match('/mobile|android|iphone/i',$ua)?'mobile':'desktop'),'landing_path'=>Str::limit('/'.ltrim($r->path(),'/'),500,''),'created_at'=>now(),'updated_at'=>now()]);
                 $r->session()->put(['analytics_id'=>$id,'analytics_visitor'=>$visitor]);
+                \Illuminate\Support\Facades\Cookie::queue('mentum_visitor',$visitor,43200,null,null,true,true,false,'lax');
             }
             $path='/'.ltrim($r->path(),'/');
             if ($conversion) {

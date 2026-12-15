@@ -1,16 +1,17 @@
-<form method="post" action="{{ url('/analytics/consent') }}" style="padding:12px;background:#f3f4f6;color:#172554;text-align:center;position:relative;z-index:2">
+<style>
+#mentum-privacy{position:fixed;bottom:18px;left:18px;right:18px;max-width:480px;background:#fff;color:#143b72;border:1px solid #dbe2eb;border-radius:14px;padding:22px;box-shadow:0 8px 40px #0003;z-index:2147483000;text-align:left}
+#mentum-privacy[hidden]{display:none} #mentum-privacy button{margin:5px 4px;padding:10px 14px;border:1px solid #143b72;border-radius:7px;background:white;color:#143b72;cursor:pointer} #mentum-privacy button[value=yes]{background:#143b72;color:white}
+</style>
+<button type="button" onclick="document.getElementById('mentum-privacy').hidden=false">Cookie preferences</button>
+<section id="mentum-privacy" aria-label="Cookie preferences" @if(in_array(request()->cookie('mentum_analytics_consent'),['yes','no'],true)) hidden @endif>
+<h4>Your privacy matters</h4>
+<p>Essential cookies keep this website working. Optional analytics help us understand visits and admission interest. You can change your choice at any time.</p>
+<form method="post" action="{{ url('/analytics/consent') }}">
 @csrf
-@if(request()->cookie('mentum_analytics_consent') === 'yes')
-<span>Optional analytics enabled.</span> <button name="consent" value="no" type="submit">Disable analytics</button>
-@elseif(request()->cookie('mentum_analytics_consent') === 'no')
-<button name="consent" value="yes" type="submit">Enable optional analytics</button>
-@else
-<span>Allow optional website analytics?</span>
-<button name="consent" value="yes" type="submit">Allow</button>
-<button name="consent" value="no" type="submit">Decline</button>
-@endif
+<button name="consent" value="yes" type="submit">Accept analytics</button>
+<button name="consent" value="no" type="submit">Essential only</button>
 </form>
-
+</section>
 @if(request()->cookie('mentum_analytics_consent') === 'yes')
 @php
     $tracking = \App\Support\PageCms::record('_tracking');
@@ -49,5 +50,27 @@ document.addEventListener('click', function(e){
     if(navigator.sendBeacon && navigator.sendBeacon(@json(url('/analytics/event')),body)) return;
     fetch(@json(url('/analytics/event')),{method:'POST',body:body,credentials:'same-origin',keepalive:true}).catch(()=>{});
 },true);
+</script>
+@endif
+
+@if(request()->cookie('mentum_analytics_consent') === 'yes')
+<button type="button" id="mentum-region">Share approximate area (optional; no GPS coordinates stored)</button>
+<span id="mentum-region-status" role="status"></span>
+<script>
+(function(){
+const button=document.getElementById('mentum-region'), status=document.getElementById('mentum-region-status');
+button.addEventListener('click',function(){
+if(!navigator.geolocation){status.textContent='Location unavailable.';return;}
+status.textContent='Requesting permission to estimate your area…';
+navigator.geolocation.getCurrentPosition(function(pos){
+const places=[['Howrah',22.5958,88.2636],['Kolkata',22.5726,88.3639],['Uttarpara',22.67,88.35],['Serampore',22.75,88.34],['Chandannagar',22.87,88.38],['Chinsurah',22.90,88.39],['Durgapur',23.55,87.32],['Bardhaman',23.23,87.86]];
+const lat=pos.coords.latitude,lon=pos.coords.longitude;
+const ranked=places.map(p=>[p[0],Math.hypot((lat-p[1])*111,(lon-p[2])*103)]).sort((a,b)=>a[1]-b[1]);
+const city=ranked[0][1]<=20 && pos.coords.accuracy<=10000?ranked[0][0]:'';
+if(!city){status.textContent='Area could not be estimated.';return;}
+fetch(@json(url('/analytics/region')),{method:'POST',credentials:'same-origin',body:new URLSearchParams({_token:@json(csrf_token()),city:city})}).then(r=>{status.textContent=r.ok?'Approximate area shared.':'Unable to save area.';}).catch(()=>{status.textContent='Unable to save area.';});
+},()=>{status.textContent='Location not shared.';},{enableHighAccuracy:false,timeout:10000,maximumAge:300000});
+});
+})();
 </script>
 @endif
