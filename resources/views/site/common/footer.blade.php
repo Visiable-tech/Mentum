@@ -58,6 +58,7 @@
 					<div class="col-sm-6">
 						<a href="privacy-policy.php" style="color:#666; padding-right:10px;">Privacy Policy</a>
 						<a href="terms-conditions.php" style="color:#666;">Terms Conditions</a>
+                        <button type="button" class="mentum-cookie-link" style="margin-left:10px" onclick="document.getElementById('mentum-privacy').hidden=false">Cookie Preferences</button>
 					</div>
 				</div>
                 

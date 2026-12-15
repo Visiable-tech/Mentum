@@ -1,8 +1,17 @@
 <style>
 #mentum-privacy{position:fixed;bottom:18px;left:18px;right:18px;max-width:480px;background:#fff;color:#143b72;border:1px solid #dbe2eb;border-radius:14px;padding:22px;box-shadow:0 8px 40px #0003;z-index:2147483000;text-align:left}
 #mentum-privacy[hidden]{display:none} #mentum-privacy button{margin:5px 4px;padding:10px 14px;border:1px solid #143b72;border-radius:7px;background:white;color:#143b72;cursor:pointer} #mentum-privacy button[value=yes]{background:#143b72;color:white}
+#mentum-privacy{box-sizing:border-box;max-height:85vh;overflow:auto;font-family:inherit;line-height:1.5}
+#mentum-privacy h4{margin:0 32px 12px 0;font-size:22px;font-weight:700}
+#mentum-privacy p{margin:0 0 12px;color:#475569;font-size:14px}
+#mentum-privacy .mentum-close{position:absolute;right:8px;top:8px;border:0;font-size:24px;padding:0 8px}
+#mentum-privacy .mentum-region-box{border-top:1px solid #dbe2eb;margin-top:12px;padding-top:12px}
+#mentum-region-status{display:block;font-size:13px}
+.mentum-cookie-link{background:none;border:0;padding:0;color:#666;font:inherit;cursor:pointer;text-decoration:none}
+.mentum-cookie-link:hover,.mentum-cookie-link:focus-visible{text-decoration:underline;color:#143b72}
+@media(max-width:540px){#mentum-privacy{left:10px;right:10px;bottom:10px;padding:16px}}
 </style>
-<button type="button" onclick="document.getElementById('mentum-privacy').hidden=false">Cookie preferences</button>
+
 <section id="mentum-privacy" aria-label="Cookie preferences" @if(in_array(request()->cookie('mentum_analytics_consent'),['yes','no'],true)) hidden @endif>
 <h4>Your privacy matters</h4>
 <p>Essential cookies keep this website working. Optional analytics help us understand visits and admission interest. You can change your choice at any time.</p>
@@ -11,6 +20,13 @@
 <button name="consent" value="yes" type="submit">Accept analytics</button>
 <button name="consent" value="no" type="submit">Essential only</button>
 </form>
+@if(request()->cookie('mentum_analytics_consent') === 'yes')
+<div class="mentum-region-box"><p>Optional: share your approximate area for regional analytics. GPS coordinates are not sent or stored.</p>
+<button type="button" id="mentum-region">Allow location</button>
+<span id="mentum-region-status" role="status"></span>
+</div>
+@endif
+<button type="button" class="mentum-close" aria-label="Close privacy preferences" onclick="document.getElementById('mentum-privacy').hidden=true">×</button>
 </section>
 @if(request()->cookie('mentum_analytics_consent') === 'yes')
 @php
@@ -54,8 +70,6 @@ document.addEventListener('click', function(e){
 @endif
 
 @if(request()->cookie('mentum_analytics_consent') === 'yes')
-<button type="button" id="mentum-region">Share approximate area (optional; no GPS coordinates stored)</button>
-<span id="mentum-region-status" role="status"></span>
 <script>
 (function(){
 const button=document.getElementById('mentum-region'), status=document.getElementById('mentum-region-status');
