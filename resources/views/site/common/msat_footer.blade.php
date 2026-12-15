@@ -283,6 +283,7 @@ function changeCourse(button, title, description, image, points) {
 }
 </script>
     
+@include('site.common.analytics-consent')
 </body>
 
 </html>

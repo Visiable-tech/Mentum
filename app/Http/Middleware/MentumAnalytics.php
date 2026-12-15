@@ -21,13 +21,26 @@ class MentumAnalytics {
                 $host=parse_url($r->headers->get('referer',''),PHP_URL_HOST);
                 $source=$r->query('utm_source');
                 $medium=$r->query('utm_medium');
+                if (!$source && $host && $host!==$r->getHost()) {
+                    if (preg_match('/(^|\\.)google\\.[a-z.]+$/i',$host)) {$source='google'; $medium=$medium?:'organic';}
+                    elseif (preg_match('/(^|\\.)(facebook\\.com|instagram\\.com)$/i',$host)) {$source=str_contains($host,'instagram')?'instagram':'facebook'; $medium=$medium?:'social';}
+                    else {$medium=$medium?:'referral';}
+                }
+                if (!$source && (!$host || $host===$r->getHost())) $medium=$medium?:'direct';
+                if (!$source && is_string($r->query('gclid'))) {$source='google';$medium='cpc';}
+                if (!$source && is_string($r->query('msclkid'))) {$source='bing';$medium='cpc';}
+                if (is_string($source) && !$medium) $medium='unspecified';
                 $campaign=$r->query('utm_campaign');
                 $clean=fn($v,$n)=>is_string($v)?Str::limit($v,$n,''):null;
                 $ua=$r->userAgent()??'';
                 DB::table('analytics_sessions')->insert(['id'=>$id,'visitor'=>$visitor,'source'=>$clean($source,190)?:($host && $host!==$r->getHost()?Str::limit($host,190,''):'direct'),'medium'=>$clean($medium,100),'campaign'=>$clean($campaign,190),'device'=>preg_match('/ipad|tablet/i',$ua)?'tablet':(preg_match('/mobile|android|iphone/i',$ua)?'mobile':'desktop'),'created_at'=>now(),'updated_at'=>now()]);
                 $r->session()->put(['analytics_id'=>$id,'analytics_visitor'=>$visitor]);
             }
-            $path='/'.$r->path();
+            $path='/'.ltrim($r->path(),'/');
+            if ($conversion) {
+                $ref=$r->headers->get('referer','');
+                if (parse_url($ref,PHP_URL_HOST)===$r->getHost()) $path=parse_url($ref,PHP_URL_PATH)?:'/';
+            }
             if($r->is('batch-details.php') && is_string($r->query('batch')) && preg_match('/^[a-z0-9-]+$/D',$r->query('batch'))) $path.='?batch='.$r->query('batch');
             DB::table('analytics_hits')->insert(['session_id'=>$id,'kind'=>$conversion?'conversion':'page','path'=>Str::limit($path,500,''),'created_at'=>now()]);
             DB::table('analytics_sessions')->where('id',$id)->update(['updated_at'=>now()]);

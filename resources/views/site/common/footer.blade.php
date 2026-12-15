@@ -306,6 +306,7 @@ $('.whyMentum-slider').owlCarousel({
 
 </script>
     
+@include('site.common.analytics-consent')
 </body>
 
 </html>
