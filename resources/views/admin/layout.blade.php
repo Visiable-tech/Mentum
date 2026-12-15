@@ -38,7 +38,17 @@
 
     <a href="{{ route('publication.admin','gallery') }}">
         Gallery Management
-    </a><small>WEBSITE CMS</small>@foreach(\App\Http\Controllers\CmsController::KINDS as $kind)<a href="{{ route('cms.index',$kind) }}">{{ ucfirst($kind) }}</a>@endforeach @endcan @if(auth()->user()->hasRole('Super Admin') || auth()->user()->can('analytics.view'))
+    </a><small>WEBSITE CMS</small><details class="blog-nav" @if(request()->is('admin/page-management*')) open @endif><summary>Page Management</summary><div class="blog-nav-items"><a href="{{ route('pagecms.index') }}">All Website Pages</a>@foreach(\App\Support\PageCms::PAGES as $key=>$name)<a href="{{ route('pagecms.edit',$key) }}">{{ $name }}</a>@endforeach</div></details><a href="{{ route('results.admin.index') }}">Student Results</a><a href="{{ route('website-global.edit') }}">Global Website Settings</a><a href="{{ route('website-seo.index') }}">SEO Management</a><a href="{{ route('cms.index','media') }}" @if(request()->is('admin/cms/media*')) aria-current="page" @endif><span class="nav-symbol">▧</span> Media Library</a>
+<details class="blog-nav" @if(request()->is('admin/cms/*') && !request()->is('admin/cms/media*')) open @endif>
+    <summary><span class="nav-symbol">⚙</span> Legacy CMS</summary>
+    <div class="blog-nav-items">
+        @foreach(\App\Http\Controllers\CmsController::KINDS as $kind)
+            @if($kind !== 'media')
+                <a href="{{ route('cms.index',$kind) }}" @if(request()->is('admin/cms/'.$kind)) aria-current="page" @endif>{{ ucfirst($kind) }}</a>
+            @endif
+        @endforeach
+    </div>
+</details> @endcan @if(auth()->user()->hasRole('Super Admin') || auth()->user()->can('analytics.view'))
 @if(\Illuminate\Support\Facades\Schema::hasTable('analytics_sessions') && \Illuminate\Support\Facades\Schema::hasTable('analytics_hits'))
 <small>INSIGHTS</small><a href="{{ url('/admin/analytics') }}">Visitor analytics</a>
 @endif

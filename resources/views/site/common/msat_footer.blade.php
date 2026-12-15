@@ -1,31 +1,15 @@
+@php($globalSite = \App\Support\WebsiteGlobal::settings())
 @include('site.common.cms-extra')
     <footer>
         <div class="container">
             <div class="row">
                 <div class="col-md-5 wow fadeIn" data-wow-duration="1.0s">
-                    <a href="#"><img src="/images/mentum-logo.png" width="200px" alt=""></a>
-                    <p>Mentum Education has been nurturing students growth for over 18 years. As one of the leading coaching institutes for NEET, IIT JEE (Main + Advanced), KVPY & Olympiads, we have a proven legacy of guiding students towards selection & success through structured learning programs and with experienced mentors walking by our side at every step of the journey.</p>
+                    <a href="#"><img src="{{ $globalSite['logo'] }}" width="200px" alt="{{ $globalSite['logo_alt'] }}"></a>
+                    <p>{{ $globalSite['footer_about'] }}</p>
                 </div>
                 <div class="col-md-3 wow fadeIn" data-wow-duration="1.0s">
                     <h3>Usefull Link</h3>
-                    <ul>
-                        <li><a href="#" target="_blank">JEE/NEET E-Brochure</a>
-</li>
-                        <li><a href="/classroom">Foundation E-Brochure</a>
-</li>
-                        <li><a href="/msat">MSAT</a>
-</li>
-                        <li><a href="answer-keys-solutions.php">Answer Key & Solutions</a>
-</li>
-                        
-                        <li><a href="/about">About Us</a>
-</li>
-                        <li><a href="#">Result</a>
-</li>
-                        <li><a href="/contact">Contact Us</a>
-</li>
-                        
-                    </ul>
+                    <ul>@foreach($globalSite['footer_links'] as $link)<li><a href="{{ $link['url'] }}">{{ $link['label'] }}</a></li>@endforeach</ul>
                     
                 </div>
                 <!-- <div class="col-md-3 wow fadeIn" data-wow-duration="1.0s">
@@ -57,24 +41,9 @@
                 </div> -->
                 <div class="col-md-4 wow fadeIn" data-wow-duration="1.0s">
                     <h3>Contact Us</h3>
-                    <ul class="footer-contact-details">
-                        <li><i class="fas fa-map-marker-alt"></i> Registered Address : 241, 31, Grand Trunk Rd, Liluah, Howrah, West Bengal 711204</li>
-                        <li><i class="fas fa-phone-alt"></i> <a href="tel:9163315008">9163315008</a> / <a href="tel:9163213008">9163213008</a>
-</li>
-                        <li><i class="far fa-envelope"></i> <a href="mailto:mentumneetjee@gmail.com">mentumneetjee@gmail.com</a>
-</li>
-                    </ul>
+                    <ul class="footer-contact-details"><li><i class="fas fa-map-marker-alt"></i> {{ $globalSite['address'] }}</li><li><i class="fas fa-phone-alt"></i> @foreach(['phone','phone2'] as $k) @if($globalSite[$k])<a href="tel:{{ preg_replace('/[^0-9+]/','',$globalSite[$k]) }}">{{ $globalSite[$k] }}</a> @endif @endforeach</li><li><i class="far fa-envelope"></i> <a href="mailto:{{ $globalSite['email'] }}">{{ $globalSite['email'] }}</a></li></ul>
                     <h3>FOLLOW US ON</h3>
-                    <ul class="social-icon">
-                        <li><a href="#"><i class="fab fa-facebook-f"></i></a>
-</li>
-                        <li><a href="#"><i class="fab fa-linkedin-in"></i></a>
-</li>
-                        <li><a href="#"><i class="fab fa-instagram"></i></a>
-</li>
-                        <li><a href="#"><i class="fab fa-whatsapp"></i></a>
-</li>
-                    </ul>
+                    <ul class="social-icon">@foreach(['facebook'=>'facebook-f','linkedin'=>'linkedin-in','instagram'=>'instagram'] as $k=>$icon) @if($globalSite[$k])<li><a href="{{ $globalSite[$k] }}" aria-label="{{ $k }}"><i class="fab fa-{{ $icon }}"></i></a></li>@endif @endforeach @if($globalSite['whatsapp'])<li><a href="https://wa.me/{{ preg_replace('/[^0-9]/','',$globalSite['whatsapp']) }}" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a></li>@endif</ul>
                 </div>
             </div>
         </div>
@@ -82,7 +51,7 @@
             <div class="footer-bottom">
 				<div class="row">
 					<div class="col-sm-6">
-						<p>© <?php echo date('Y'); ?> All right reserved by Mentum Howrah</p>
+						<p>© <?php echo date('Y'); ?> {{ $globalSite['copyright'] }}</p>
 					</div>
 					<div class="col-sm-6">
 						<a href="privacy-policy.php" style="color:#666; padding-right:10px;">Privacy Policy</a>
@@ -104,7 +73,7 @@
                     <div class="contact-page-form ">
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
 </button>
-                        <h4>Enquire Now</h4>
+                        <h4>{{ $globalSite['popup_title'] }}</h4>
                         <form class="form" method="POST" id="form_submit" action="{{ route('enquiry') }}"> @csrf        
                             <div class="mb-2">
                                 <label for="exampleInputname" class="form-label">Name <span>*</span>
@@ -154,7 +123,7 @@
                             </div>
 
 
-                            <button type="submit" class="btn btn-primary">Submit</button>
+                            <button type="submit" class="btn btn-primary">{{ $globalSite['popup_submit'] }}</button>
                         </form>
                     </div>
                 </div>
@@ -163,7 +132,7 @@
         </div>
     </div>
 
-    <a href="https://api.whatsapp.com/send/?phone=+919163315008&amp;text=Hi+Sir%2C+I+have+a+query.+Please+help+me.&amp;app_absent=0" target="_blank" class="whatsapp-btn"><img src="/images/Whatsapp.png" class="img-fluid"></a>
+    @if($globalSite['whatsapp'])<a href="https://wa.me/{{ preg_replace('/[^0-9]/','',$globalSite['whatsapp']) }}" target="_blank" rel="noopener" class="whatsapp-btn"><img src="/images/Whatsapp.png" class="img-fluid" alt="WhatsApp"></a>@endif
     <!-- Option 1: Bootstrap Bundle with Popper -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
@@ -190,15 +159,14 @@
         });
     </script>
     <script>
-        $(function() {
-			if (window.location.pathname.includes("msat.php") || window.location.pathname.includes("careers.php") || window.location.pathname.includes("thank-you.php")) {
-				return false;
-			}else {
-				setTimeout(function() {
-					$('#enquireModal').modal('show');
-				}, 5000);
-			}
-         });
+        document.addEventListener('DOMContentLoaded', function(){
+ @php($popupExcluded = array_values(array_filter(array_map('trim',explode(',', $globalSite['popup_exclude'])))))
+ const excluded = @json($popupExcluded);
+ const path=location.pathname.replace(/^\/|\/$/g,'');
+ if (@json((bool)$globalSite['popup_enabled']) && !excluded.some(p=>path===p||path.startsWith(p+'/'))) {
+ setTimeout(()=>{const el=document.getElementById('enquireModal');if(el && window.bootstrap) bootstrap.Modal.getOrCreateInstance(el).show();}, @json((int)$globalSite['popup_delay']*1000));
+ }
+ });
     </script>
 	<script>
 		$(function() {

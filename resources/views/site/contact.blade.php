@@ -1,10 +1,14 @@
+@php
+$cmsValues = \App\Support\PageCms::values('contact');
+$cmsDefaults = \App\Support\PageCms::fields('contact');
+@endphp
 <?php echo view('site.common.header', get_defined_vars())->render();?>
 
-    <section class="innerpage-banner" style="background: url('images/banner.jpg');background-repeat: no-repeat;background-size: cover;background-position: center;">
+    <section class="innerpage-banner" style="background: url('{{ $cmsValues['banner'] ?? $cmsDefaults['banner']['default'] }}');background-repeat: no-repeat;background-size: cover;background-position: center;">
         <div class="container">
-            <h1>Contact Us</h1>
+            <h1>{{ $cmsValues['heading'] ?? $cmsDefaults['heading']['default'] }}</h1>
             <ul>
-                <li><a href="#">Home</a>
+                <li><a href="/">Home</a>
 </li>
                 <li>Contact</li>
             </ul>
@@ -15,57 +19,57 @@
         <div class="container">
             <div class="row justify-content-center">
                 <div class="col-md-4">
-                    <h3>Contact Us</h3>
+                    <h3>{{ $cmsValues['contact_heading'] ?? $cmsDefaults['contact_heading']['default'] }}</h3>
                     <ul class="contact-details-list">
-                        <li><i class="fas fa-map-marker-alt"></i> Registered Address : 241, 31, Grand Trunk Rd, Liluah, Howrah, West Bengal 711204</li>
-                        <li><i class="fas fa-phone-alt"></i> <a href="telto:9163315008">9163315008</a>/ <a href="telto:9163213008">9163213008</a>
+                        <li><i class="fas fa-map-marker-alt"></i> {{ $cmsValues['address'] ?? $cmsDefaults['address']['default'] }}</li>
+                        <li><i class="fas fa-phone-alt"></i> <a href="tel:{{ $cmsValues['phone1'] ?? $cmsDefaults['phone1']['default'] }}">{{ $cmsValues['phone1'] ?? $cmsDefaults['phone1']['default'] }}</a>/ <a href="tel:{{ $cmsValues['phone2'] ?? $cmsDefaults['phone2']['default'] }}">{{ $cmsValues['phone2'] ?? $cmsDefaults['phone2']['default'] }}</a>
 </li>
-                        <li><i class="far fa-envelope"></i> <a href="mailto:mentumneetjee@gmail.com">mentumneetjee@gmail.com</a>
+                        <li><i class="far fa-envelope"></i> <a href="mailto:{{ $cmsValues['email'] ?? $cmsDefaults['email']['default'] }}">{{ $cmsValues['email'] ?? $cmsDefaults['email']['default'] }}</a>
 </li>
                     </ul>
-                    <h3>Follow Us On</h3>
+                    <h3>{{ $cmsValues['social_heading'] ?? $cmsDefaults['social_heading']['default'] }}</h3>
                     <ul class="social-icon">
-                        <li><a href="#"><i class="fab fa-facebook-square"></i></a>
+                        <li><a href="{{ $cmsValues['facebook'] ?? $cmsDefaults['facebook']['default'] }}"><i class="fab fa-facebook-square"></i></a>
 </li>
-                        <li><a href="#"><i class="fab fa-linkedin"></i></a>
+                        <li><a href="{{ $cmsValues['linkedin'] ?? $cmsDefaults['linkedin']['default'] }}"><i class="fab fa-linkedin"></i></a>
 </li>
-                        <li><a href="#"><i class="fab fa-instagram-square"></i></a>
+                        <li><a href="{{ $cmsValues['instagram'] ?? $cmsDefaults['instagram']['default'] }}"><i class="fab fa-instagram-square"></i></a>
 </li>
-                        <li><a href="#"><i class="fab fa-whatsapp-square"></i></a>
+                        <li><a href="{{ $cmsValues['whatsapp'] ?? $cmsDefaults['whatsapp']['default'] }}"><i class="fab fa-whatsapp-square"></i></a>
 </li>
                     </ul>
                 </div>
                 <div class="col-md-5">
                     <div class="contact-page-form">
-                        <h4>Get In Touch</h4>
-                        <form class="form" method="POST" id="form_submit" action="{{ route('enquiry') }}"> @csrf   
+                        <h4>{{ $cmsValues['form_heading'] ?? $cmsDefaults['form_heading']['default'] }}</h4>
+                        <form class="form" method="POST" id="form_submit" action="{{ route('enquiry') }}"> @csrf <input type="hidden" name="page_url" value="{{ url()->current() }}">   
                             <div class="mb-3">
-                                <label for="exampleInputname" class="form-label">Name <span>*</span>
+                                <label for="exampleInputname" class="form-label">{{ $cmsValues['name_label'] ?? $cmsDefaults['name_label']['default'] }}<span>*</span>
 </label>
-                                <input type="text" placeholder="Name" class="form-control" name="f_name" id="exampleInputname">
+                                <input type="text" placeholder="{{ $cmsValues['placeholder_name'] ?? $cmsDefaults['placeholder_name']['default'] }}" class="form-control" name="f_name" id="exampleInputname">
                             </div>
                             <div class="mb-3">
-                                <label for="exampleInputphone" class="form-label">Phone No.<span>*</span>
+                                <label for="exampleInputphone" class="form-label">{{ $cmsValues['phone_label'] ?? $cmsDefaults['phone_label']['default'] }}<span>*</span>
 </label>
-                                <input type="text" placeholder="Phone No." name="std_ph" class="form-control" id="exampleInputphone" pattern="[0-9]{10}" maxlength="10" required  title="Please enter a 10-digit phone number">
+                                <input type="text" placeholder="{{ $cmsValues['placeholder_phoneno'] ?? $cmsDefaults['placeholder_phoneno']['default'] }}" name="std_ph" class="form-control" id="exampleInputphone" pattern="[0-9]{10}" maxlength="10" required  title="Please enter a 10-digit phone number">
                             </div>
                             <div class="mb-3">
-                                <label for="exampleInputEmail1" class="form-label">Email Address </label>
-                                <input type="email" placeholder="Email" name="std_email" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp">
+                                <label for="exampleInputEmail1" class="form-label">{{ $cmsValues['email_label'] ?? $cmsDefaults['email_label']['default'] }}</label>
+                                <input type="email" placeholder="{{ $cmsValues['placeholder_email'] ?? $cmsDefaults['placeholder_email']['default'] }}" name="std_email" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp">
                             </div>
                             <div class="mb-3">
-                                <label for="exampleInputname" class="form-label">Message </label>
-                                <textarea class="form-control" placeholder="Message" id="exampleFormControlTextarea1" rows="3" name="message"></textarea>
+                                <label for="exampleInputname" class="form-label">{{ $cmsValues['message_label'] ?? $cmsDefaults['message_label']['default'] }}</label>
+                                <textarea class="form-control" placeholder="{{ $cmsValues['placeholder_message'] ?? $cmsDefaults['placeholder_message']['default'] }}" id="exampleFormControlTextarea1" rows="3" name="message"></textarea>
                             </div>
 							
 							<div class="form-check">
 							  <input class="form-check-input" type="checkbox" value="" id="flexCheckChecked">
 							  <label class="form-check-label" for="flexCheckChecked">
-								I agree to be contacted by Mentum Howrah Ads via WhatsApp, SMS, RCS SMS,  Email or Call regarding my enquiry and related services. I also agree to the terms &amp; conditions and privacy policy as mentioned above the form.
+								{{ $cmsValues['consent'] ?? $cmsDefaults['consent']['default'] }}
 							  </label>
 							</div>
 	
-                            <button type="submit" class="btn btn-primary">Submit</button>
+                            <button type="submit" class="btn btn-primary">{{ $cmsValues['submit'] ?? $cmsDefaults['submit']['default'] }}</button>
                         </form>
                     </div>
                 </div>

@@ -1,0 +1,2216 @@
+{
+  "index": {
+    "f001": {
+      "label": "href",
+      "default": "#",
+      "kind": "url",
+      "group": "hero-banner"
+    },
+    "f002": {
+      "label": "src",
+      "default": "/images/banner4.png",
+      "kind": "image",
+      "group": "hero-banner"
+    },
+    "f003": {
+      "label": "href",
+      "default": "#",
+      "kind": "url",
+      "group": "hero-banner"
+    },
+    "f004": {
+      "label": "src",
+      "default": "/images/banner3.png",
+      "kind": "image",
+      "group": "hero-banner"
+    },
+    "f005": {
+      "label": "href",
+      "default": "#",
+      "kind": "url",
+      "group": "hero-banner"
+    },
+    "f006": {
+      "label": "src",
+      "default": "/images/banner2.png",
+      "kind": "image",
+      "group": "hero-banner"
+    },
+    "f007": {
+      "label": "href",
+      "default": "#",
+      "kind": "url",
+      "group": "hero-banner"
+    },
+    "f008": {
+      "label": "src",
+      "default": "/images/banner1.png",
+      "kind": "image",
+      "group": "hero-banner"
+    },
+    "f009": {
+      "label": "H2",
+      "default": "Courses We Provide",
+      "kind": "text",
+      "group": "courses-section"
+    },
+    "f010": {
+      "label": "H4",
+      "default": "IIT JEE",
+      "kind": "text",
+      "group": "courses-section"
+    },
+    "f011": {
+      "label": "P",
+      "default": "Engineering aspirants preparing for IITJEE, WBJEE, BITSAT, COMEDK etc.",
+      "kind": "text",
+      "group": "courses-section"
+    },
+    "f012": {
+      "label": "href",
+      "default": "#",
+      "kind": "url",
+      "group": "courses-section"
+    },
+    "f013": {
+      "label": "H4",
+      "default": "NEET",
+      "kind": "text",
+      "group": "courses-section"
+    },
+    "f014": {
+      "label": "P",
+      "default": "Medical aspirants aiming to get into AIIMS and Govt Medical college.",
+      "kind": "text",
+      "group": "courses-section"
+    },
+    "f015": {
+      "label": "href",
+      "default": "#",
+      "kind": "url",
+      "group": "courses-section"
+    },
+    "f016": {
+      "label": "H4",
+      "default": "Foundation",
+      "kind": "text",
+      "group": "courses-section"
+    },
+    "f017": {
+      "label": "P",
+      "default": "This course is apt for students aspiring for Engineering & Medical Entrance Exams.",
+      "kind": "text",
+      "group": "courses-section"
+    },
+    "f018": {
+      "label": "href",
+      "default": "#",
+      "kind": "url",
+      "group": "courses-section"
+    },
+    "f019": {
+      "label": "SPAN",
+      "default": "15",
+      "kind": "text",
+      "group": "courses-section"
+    },
+    "f020": {
+      "label": "DIV",
+      "default": "Combined Faculty Teaching Experience",
+      "kind": "text",
+      "group": "courses-section"
+    },
+    "f021": {
+      "label": "SPAN",
+      "default": "Small Batches",
+      "kind": "text",
+      "group": "courses-section"
+    },
+    "f022": {
+      "label": "DIV",
+      "default": "Focused 1-on-1 Doubt Resolution",
+      "kind": "text",
+      "group": "courses-section"
+    },
+    "f023": {
+      "label": "SPAN",
+      "default": "Weekly Tests",
+      "kind": "text",
+      "group": "courses-section"
+    },
+    "f024": {
+      "label": "DIV",
+      "default": "NTA-Pattern Mock Exams & Analysis",
+      "kind": "text",
+      "group": "courses-section"
+    },
+    "f025": {
+      "label": "SPAN",
+      "default": "Up to 90%",
+      "kind": "text",
+      "group": "courses-section"
+    },
+    "f026": {
+      "label": "DIV",
+      "default": "Merit Scholarship via MSAT",
+      "kind": "text",
+      "group": "courses-section"
+    },
+    "f027": {
+      "label": "src",
+      "default": "/images/about.png",
+      "kind": "image",
+      "group": "about-section"
+    },
+    "f028": {
+      "label": "H2",
+      "default": "At Mentum, We Turn Potential into Consistent Performance",
+      "kind": "text",
+      "group": "about-section"
+    },
+    "f029": {
+      "label": "Paragraph",
+      "default": "Mentum Education is a dedicated academic coaching institute in Howrah built to mentor students preparing for",
+      "kind": "text",
+      "group": "about-section"
+    },
+    "f030": {
+      "label": "Paragraph",
+      "default": "NEET-UG, IIT JEE (Main + Advanced)",
+      "kind": "text",
+      "group": "about-section"
+    },
+    "f031": {
+      "label": "Paragraph",
+      "default": ", School",
+      "kind": "text",
+      "group": "about-section"
+    },
+    "f032": {
+      "label": "Paragraph",
+      "default": "Boards (CBSE & ICSE)",
+      "kind": "text",
+      "group": "about-section"
+    },
+    "f033": {
+      "label": "Paragraph",
+      "default": ", and national",
+      "kind": "text",
+      "group": "about-section"
+    },
+    "f034": {
+      "label": "Paragraph",
+      "default": "Olympiads (NSEJS & IOQM)",
+      "kind": "text",
+      "group": "about-section"
+    },
+    "f035": {
+      "label": "Paragraph",
+      "default": ". Rather than overcrowded classrooms where students get lost, we focus on personal academic tracking, conceptfirst teaching, and disciplined daily practice. From early Foundation learners in Classes 6–10 to serious Class 11, 12, and Repeater aspirants, our faculty walks beside every student at every step of their preparation.",
+      "kind": "text",
+      "group": "about-section"
+    },
+    "f036": {
+      "label": "A",
+      "default": "About Us",
+      "kind": "text",
+      "group": "about-section"
+    },
+    "f037": {
+      "label": "H2",
+      "default": "Why Mentum Stands Out?",
+      "kind": "text",
+      "group": "why-Mentum-section"
+    },
+    "f038": {
+      "label": "src",
+      "default": "/images/unique-1.png",
+      "kind": "image",
+      "group": "why-Mentum-section"
+    },
+    "f039": {
+      "label": "alt",
+      "default": "Focused Classroom Mentorship",
+      "kind": "text",
+      "group": "why-Mentum-section"
+    },
+    "f040": {
+      "label": "H4",
+      "default": "Focused Classroom Mentorship",
+      "kind": "text",
+      "group": "why-Mentum-section"
+    },
+    "f041": {
+      "label": "P",
+      "default": "Limited batch sizes ensure every student receives \n\t\t\t\t\t\t\tindividual attention and direct doubt-clearing \n\t\t\t\t\t\t\tsupport from senior faculty.",
+      "kind": "text",
+      "group": "why-Mentum-section"
+    },
+    "f042": {
+      "label": "src",
+      "default": "/images/unique-2.png",
+      "kind": "image",
+      "group": "why-Mentum-section"
+    },
+    "f043": {
+      "label": "alt",
+      "default": "Weekly Parent Progress Updates",
+      "kind": "text",
+      "group": "why-Mentum-section"
+    },
+    "f044": {
+      "label": "H4",
+      "default": "Weekly Parent Progress Updates",
+      "kind": "text",
+      "group": "why-Mentum-section"
+    },
+    "f045": {
+      "label": "P",
+      "default": "Transparent communication with parents through \n\t\t\t\t\t\t\tregular attendance alerts, test scorecards, \n\t\t\t\t\t\t\tand one-on-one PTM reviews.",
+      "kind": "text",
+      "group": "why-Mentum-section"
+    },
+    "f046": {
+      "label": "src",
+      "default": "/images/unique-3.png",
+      "kind": "image",
+      "group": "why-Mentum-section"
+    },
+    "f047": {
+      "label": "alt",
+      "default": "Exam-Pattern Test Series and DPPs",
+      "kind": "text",
+      "group": "why-Mentum-section"
+    },
+    "f048": {
+      "label": "H4",
+      "default": "Exam-Pattern Test Series & DPPs",
+      "kind": "text",
+      "group": "why-Mentum-section"
+    },
+    "f049": {
+      "label": "P",
+      "default": "Daily Practice Problems (DPPs) and full-length \n\t\t\t\t\t\t\tCBT/OMR mock tests designed strictly on the \n\t\t\t\t\t\t\tlatest NTA and Board patterns.",
+      "kind": "text",
+      "group": "why-Mentum-section"
+    },
+    "f050": {
+      "label": "src",
+      "default": "/images/unique-4.png",
+      "kind": "image",
+      "group": "why-Mentum-section"
+    },
+    "f051": {
+      "label": "alt",
+      "default": "Hybrid Learning Support",
+      "kind": "text",
+      "group": "why-Mentum-section"
+    },
+    "f052": {
+      "label": "H4",
+      "default": "Hybrid Learning Support",
+      "kind": "text",
+      "group": "why-Mentum-section"
+    },
+    "f053": {
+      "label": "P",
+      "default": "Complete offline classroom discipline backed \n\t\t\t\t\t\t\tby recorded lecture access and digital revision \n\t\t\t\t\t\t\tnotes so no topic is ever missed.",
+      "kind": "text",
+      "group": "why-Mentum-section"
+    },
+    "f054": {
+      "label": "src",
+      "default": "/images/unique-5.png",
+      "kind": "image",
+      "group": "why-Mentum-section"
+    },
+    "f055": {
+      "label": "alt",
+      "default": "Performance-Driven Analytics",
+      "kind": "text",
+      "group": "why-Mentum-section"
+    },
+    "f056": {
+      "label": "H4",
+      "default": "Performance-Driven Analytics",
+      "kind": "text",
+      "group": "why-Mentum-section"
+    },
+    "f057": {
+      "label": "P",
+      "default": "Detailed post-test error analysis that pinpoints \n\t\t\t\t\t\t\tweak chapters early and helps students improve \n\t\t\t\t\t\t\taccuracy and speed.",
+      "kind": "text",
+      "group": "why-Mentum-section"
+    },
+    "f058": {
+      "label": "src",
+      "default": "/images/unique-6.png",
+      "kind": "image",
+      "group": "why-Mentum-section"
+    },
+    "f059": {
+      "label": "alt",
+      "default": "Rationalised NCERT Material",
+      "kind": "text",
+      "group": "why-Mentum-section"
+    },
+    "f060": {
+      "label": "H4",
+      "default": "Rationalised NCERT Material",
+      "kind": "text",
+      "group": "why-Mentum-section"
+    },
+    "f061": {
+      "label": "P",
+      "default": "Crisp, well-researched study modules and question \n\t\t\t\t\t\t\tbanks tailored strictly to current NCERT and \n\t\t\t\t\t\t\tcompetitive exam syllabi.",
+      "kind": "text",
+      "group": "why-Mentum-section"
+    },
+    "f062": {
+      "label": "H3",
+      "default": "Reviews from Our Beloved Students!",
+      "kind": "text",
+      "group": "student-review-section"
+    },
+    "f063": {
+      "label": "P",
+      "default": "We have a never ending relationship with our students, they keep coming back to us even during their college and beyond.",
+      "kind": "text",
+      "group": "student-review-section"
+    },
+    "f064": {
+      "label": "src",
+      "default": "/images/student-icon.png",
+      "kind": "image",
+      "group": "student-review-section"
+    },
+    "f065": {
+      "label": "alt",
+      "default": "Student",
+      "kind": "text",
+      "group": "student-review-section"
+    },
+    "f066": {
+      "label": "H4",
+      "default": "Arjun Mukherjee",
+      "kind": "text",
+      "group": "student-review-section"
+    },
+    "f067": {
+      "label": "H5",
+      "default": "JEE ADVANCED 2026 (AIR 156)",
+      "kind": "text",
+      "group": "student-review-section"
+    },
+    "f068": {
+      "label": "H6",
+      "default": "Howrah, West Bengal",
+      "kind": "text",
+      "group": "student-review-section"
+    },
+    "f069": {
+      "label": "P",
+      "default": "\"My journey with Mentum Education has been an incredible \n\t\t\t\t\t\t\t\t\tlearning experience. The structured classroom sessions, \n\t\t\t\t\t\t\t\t\tcomprehensive study materials and regular mock tests helped \n\t\t\t\t\t\t\t\t\tme strengthen my concepts. The detailed performance analysis \n\t\t\t\t\t\t\t\t\tallowed me to identify my weaknesses and improve consistently. \n\t\t\t\t\t\t\t\t\tMentum gave me the confidence and guidance I needed to achieve \n\t\t\t\t\t\t\t\t\tmy goal in JEE Advanced.\"",
+      "kind": "text",
+      "group": "student-review-section"
+    },
+    "f070": {
+      "label": "src",
+      "default": "/images/student-icon.png",
+      "kind": "image",
+      "group": "student-review-section"
+    },
+    "f071": {
+      "label": "alt",
+      "default": "Student",
+      "kind": "text",
+      "group": "student-review-section"
+    },
+    "f072": {
+      "label": "H4",
+      "default": "Ananya Chatterjee",
+      "kind": "text",
+      "group": "student-review-section"
+    },
+    "f073": {
+      "label": "H5",
+      "default": "NEET UG 2026 (AIR 84)",
+      "kind": "text",
+      "group": "student-review-section"
+    },
+    "f074": {
+      "label": "H6",
+      "default": "Kolkata, West Bengal",
+      "kind": "text",
+      "group": "student-review-section"
+    },
+    "f075": {
+      "label": "P",
+      "default": "\"Becoming a doctor has always been my dream, and Mentum \n\t\t\t\t\t\t\t\t\tEducation helped me move closer to that dream. The supportive \n\t\t\t\t\t\t\t\t\tfaculty, concept-based teaching and regular doubt-clearing \n\t\t\t\t\t\t\t\t\tsessions made difficult topics easier to understand. The \n\t\t\t\t\t\t\t\t\tsystematic test series improved my accuracy and time \n\t\t\t\t\t\t\t\t\tmanagement. I am extremely grateful to the entire Mentum \n\t\t\t\t\t\t\t\t\tteam for their continuous guidance and encouragement.\"",
+      "kind": "text",
+      "group": "student-review-section"
+    },
+    "f076": {
+      "label": "src",
+      "default": "/images/student-icon.png",
+      "kind": "image",
+      "group": "student-review-section"
+    },
+    "f077": {
+      "label": "alt",
+      "default": "Student",
+      "kind": "text",
+      "group": "student-review-section"
+    },
+    "f078": {
+      "label": "H4",
+      "default": "Rohan Banerjee",
+      "kind": "text",
+      "group": "student-review-section"
+    },
+    "f079": {
+      "label": "H5",
+      "default": "JEE MAIN 2026 (99.87 Percentile)",
+      "kind": "text",
+      "group": "student-review-section"
+    },
+    "f080": {
+      "label": "H6",
+      "default": "Hooghly, West Bengal",
+      "kind": "text",
+      "group": "student-review-section"
+    },
+    "f081": {
+      "label": "P",
+      "default": "\"Mentum Education completely transformed my approach towards \n\t\t\t\t\t\t\t\t\tcompetitive examination preparation. The well-planned \n\t\t\t\t\t\t\t\t\tcurriculum, regular practice sessions and personalised \n\t\t\t\t\t\t\t\t\tacademic support helped me build a strong foundation in \n\t\t\t\t\t\t\t\t\tPhysics, Chemistry and Mathematics. The mock examinations \n\t\t\t\t\t\t\t\t\tprepared me to handle exam pressure effectively. Mentum \n\t\t\t\t\t\t\t\t\tplayed an important role in improving my performance and \n\t\t\t\t\t\t\t\t\tachieving my target percentile.\"",
+      "kind": "text",
+      "group": "student-review-section"
+    },
+    "f082": {
+      "label": "src",
+      "default": "/images/student-icon.png",
+      "kind": "image",
+      "group": "student-review-section"
+    },
+    "f083": {
+      "label": "alt",
+      "default": "Student",
+      "kind": "text",
+      "group": "student-review-section"
+    },
+    "f084": {
+      "label": "H4",
+      "default": "Priyanshi Gupta",
+      "kind": "text",
+      "group": "student-review-section"
+    },
+    "f085": {
+      "label": "H5",
+      "default": "NEET UG 2026 (AIR 192)",
+      "kind": "text",
+      "group": "student-review-section"
+    },
+    "f086": {
+      "label": "H6",
+      "default": "Durgapur, West Bengal",
+      "kind": "text",
+      "group": "student-review-section"
+    },
+    "f087": {
+      "label": "P",
+      "default": "\"Preparing for NEET requires dedication, consistency and \n\t\t\t\t\t\t\t\t\tthe right guidance. At Mentum Education, I received all \n\t\t\t\t\t\t\t\t\tthree. The interactive classes helped me understand complex \n\t\t\t\t\t\t\t\t\tconcepts, while the regular assessments kept me focused \n\t\t\t\t\t\t\t\t\ton my goals. The learning environment was motivating and \n\t\t\t\t\t\t\t\t\tthe academic team was always available to resolve my doubts. \n\t\t\t\t\t\t\t\t\tI sincerely thank Mentum for supporting me throughout my \n\t\t\t\t\t\t\t\t\tpreparation journey.\"",
+      "kind": "text",
+      "group": "student-review-section"
+    },
+    "f088": {
+      "label": "src",
+      "default": "/images/student-icon.png",
+      "kind": "image",
+      "group": "student-review-section"
+    },
+    "f089": {
+      "label": "alt",
+      "default": "Student",
+      "kind": "text",
+      "group": "student-review-section"
+    },
+    "f090": {
+      "label": "H4",
+      "default": "Aditya Singh",
+      "kind": "text",
+      "group": "student-review-section"
+    },
+    "f091": {
+      "label": "H5",
+      "default": "JEE ADVANCED 2026 (AIR 237)",
+      "kind": "text",
+      "group": "student-review-section"
+    },
+    "f092": {
+      "label": "H6",
+      "default": "Asansol, West Bengal",
+      "kind": "text",
+      "group": "student-review-section"
+    },
+    "f093": {
+      "label": "P",
+      "default": "\"Joining Mentum Education was an important step in my \n\t\t\t\t\t\t\t\t\tacademic journey. The focus on conceptual clarity, \n\t\t\t\t\t\t\t\t\tproblem-solving techniques and examination strategies \n\t\t\t\t\t\t\t\t\thelped me prepare more effectively for JEE Advanced. \n\t\t\t\t\t\t\t\t\tRegular tests and individual performance feedback encouraged \n\t\t\t\t\t\t\t\t\tme to improve with every attempt. The positive learning \n\t\t\t\t\t\t\t\t\tenvironment at Mentum kept me motivated and confident \n\t\t\t\t\t\t\t\t\tthroughout my preparation.\"",
+      "kind": "text",
+      "group": "student-review-section"
+    },
+    "f094": {
+      "label": "Text / label",
+      "default": "Know More",
+      "kind": "text",
+      "group": "Additional labels"
+    },
+    "f095": {
+      "label": "Text / label",
+      "default": "Know More",
+      "kind": "text",
+      "group": "Additional labels"
+    },
+    "f096": {
+      "label": "Text / label",
+      "default": "Know More",
+      "kind": "text",
+      "group": "Additional labels"
+    },
+    "f097": {
+      "label": "Image alt text",
+      "default": "",
+      "kind": "text",
+      "group": "Image accessibility"
+    },
+    "f098": {
+      "label": "Image alt text",
+      "default": "",
+      "kind": "text",
+      "group": "Image accessibility"
+    },
+    "f099": {
+      "label": "Image alt text",
+      "default": "",
+      "kind": "text",
+      "group": "Image accessibility"
+    },
+    "f100": {
+      "label": "Image alt text",
+      "default": "",
+      "kind": "text",
+      "group": "Image accessibility"
+    },
+    "f101": {
+      "label": "Image alt text",
+      "default": "",
+      "kind": "text",
+      "group": "Image accessibility"
+    }
+  },
+  "about": {
+    "f001": {
+      "label": "Banner image",
+      "default": "/images/banner.jpg",
+      "kind": "image",
+      "group": "innerpage-banner"
+    },
+    "f002": {
+      "label": "H1",
+      "default": "About Us",
+      "kind": "text",
+      "group": "innerpage-banner"
+    },
+    "f003": {
+      "label": "A",
+      "default": "Home",
+      "kind": "text",
+      "group": "innerpage-banner"
+    },
+    "f004": {
+      "label": "LI",
+      "default": "About",
+      "kind": "text",
+      "group": "innerpage-banner"
+    },
+    "f005": {
+      "label": "src",
+      "default": "/images/about.png",
+      "kind": "image",
+      "group": "about-section"
+    },
+    "f006": {
+      "label": "H2",
+      "default": "At Mentum We Help to Create Possibility & Success!",
+      "kind": "text",
+      "group": "about-section"
+    },
+    "f007": {
+      "label": "P",
+      "default": "Mentum Education has been nurturing students growth for over 18 years. As one of the leading coaching institutes for NEET, IIT JEE (Main + Advanced), KVPY & Olympiads, we have a proven legacy of guiding students towards selection & success through structured learning programs and with experienced mentors walking by our side at every step of the journey.",
+      "kind": "text",
+      "group": "about-section"
+    },
+    "f008": {
+      "label": "H2",
+      "default": "Courses We Provide",
+      "kind": "text",
+      "group": "courses-section"
+    },
+    "f009": {
+      "label": "H4",
+      "default": "IIT JEE",
+      "kind": "text",
+      "group": "courses-section"
+    },
+    "f010": {
+      "label": "P",
+      "default": "Engineering aspirants preparing for IITJEE, WBJEE, BITSAT, COMEDK etc.",
+      "kind": "text",
+      "group": "courses-section"
+    },
+    "f011": {
+      "label": "href",
+      "default": "#",
+      "kind": "url",
+      "group": "courses-section"
+    },
+    "f012": {
+      "label": "H4",
+      "default": "NEET",
+      "kind": "text",
+      "group": "courses-section"
+    },
+    "f013": {
+      "label": "P",
+      "default": "Medical aspirants aiming to get into AIIMS and Govt Medical college.",
+      "kind": "text",
+      "group": "courses-section"
+    },
+    "f014": {
+      "label": "href",
+      "default": "#",
+      "kind": "url",
+      "group": "courses-section"
+    },
+    "f015": {
+      "label": "H4",
+      "default": "Foundation",
+      "kind": "text",
+      "group": "courses-section"
+    },
+    "f016": {
+      "label": "P",
+      "default": "This course is apt for students aspiring for Engineering & Medical Entrance Exams.",
+      "kind": "text",
+      "group": "courses-section"
+    },
+    "f017": {
+      "label": "href",
+      "default": "#",
+      "kind": "url",
+      "group": "courses-section"
+    },
+    "f018": {
+      "label": "SPAN",
+      "default": "10",
+      "kind": "text",
+      "group": "courses-section"
+    },
+    "f019": {
+      "label": "DIV",
+      "default": "Years of Legacy",
+      "kind": "text",
+      "group": "courses-section"
+    },
+    "f020": {
+      "label": "SPAN",
+      "default": "3000",
+      "kind": "text",
+      "group": "courses-section"
+    },
+    "f021": {
+      "label": "DIV",
+      "default": "Successful Students",
+      "kind": "text",
+      "group": "courses-section"
+    },
+    "f022": {
+      "label": "SPAN",
+      "default": "500",
+      "kind": "text",
+      "group": "courses-section"
+    },
+    "f023": {
+      "label": "DIV",
+      "default": "IITians",
+      "kind": "text",
+      "group": "courses-section"
+    },
+    "f024": {
+      "label": "SPAN",
+      "default": "500",
+      "kind": "text",
+      "group": "courses-section"
+    },
+    "f025": {
+      "label": "DIV",
+      "default": "MBBS",
+      "kind": "text",
+      "group": "courses-section"
+    },
+    "f026": {
+      "label": "H2",
+      "default": "Benefits of being Mentum",
+      "kind": "text",
+      "group": "benefits-section"
+    },
+    "f027": {
+      "label": "src",
+      "default": "/images/about/benefit-1.png",
+      "kind": "image",
+      "group": "benefits-section"
+    },
+    "f028": {
+      "label": "H4",
+      "default": "Mentum's Personalized Approach",
+      "kind": "text",
+      "group": "benefits-section"
+    },
+    "f029": {
+      "label": "src",
+      "default": "/images/about/benefit-2.png",
+      "kind": "image",
+      "group": "benefits-section"
+    },
+    "f030": {
+      "label": "H4",
+      "default": "360-Degree Mentorship & Real-time Monitoring",
+      "kind": "text",
+      "group": "benefits-section"
+    },
+    "f031": {
+      "label": "src",
+      "default": "/images/about/benefit-3.png",
+      "kind": "image",
+      "group": "benefits-section"
+    },
+    "f032": {
+      "label": "H4",
+      "default": "Easy Accessibility to Mentors",
+      "kind": "text",
+      "group": "benefits-section"
+    },
+    "f033": {
+      "label": "src",
+      "default": "/images/about/benefit-4.png",
+      "kind": "image",
+      "group": "benefits-section"
+    },
+    "f034": {
+      "label": "H4",
+      "default": "Customized Learning Experience",
+      "kind": "text",
+      "group": "benefits-section"
+    },
+    "f035": {
+      "label": "Text / label",
+      "default": "We believe in the selection and nurturing of the limitless potential within each student - seeing their inner talents,not just their grades.",
+      "kind": "text",
+      "group": "Additional labels"
+    },
+    "f036": {
+      "label": "Text / label",
+      "default": "Our ethical values, motivating environment, strong mentorship programs, and innovative technology help each student reach their full potential.",
+      "kind": "text",
+      "group": "Additional labels"
+    },
+    "f037": {
+      "label": "Text / label",
+      "default": "Our mentors build personal relationships, walking with them through failures and successes.",
+      "kind": "text",
+      "group": "Additional labels"
+    },
+    "f038": {
+      "label": "Text / label",
+      "default": "We build bonds of trust through open communication between students, parents, and faculties. You can easily approach our Joint Directors, senior faculties, and even our CEO and Directors for any\n                                guidance or concerns.",
+      "kind": "text",
+      "group": "Additional labels"
+    },
+    "f039": {
+      "label": "Text / label",
+      "default": "We build bonds of trust through open communication between students, parents, and faculties. You can easily approach our Joint Directors, senior faculties, and even our CEO and Directors for any\n                                guidance or concerns.",
+      "kind": "text",
+      "group": "Additional labels"
+    },
+    "f040": {
+      "label": "Text / label",
+      "default": "Our AI-powered homework system analyzes each student's strengths and areas of improvement to generate personalized practice sheets. This customized approach helps address students diverse needs.",
+      "kind": "text",
+      "group": "Additional labels"
+    },
+    "f041": {
+      "label": "Text / label",
+      "default": "Know More",
+      "kind": "text",
+      "group": "Additional labels"
+    },
+    "f042": {
+      "label": "Text / label",
+      "default": "Know More",
+      "kind": "text",
+      "group": "Additional labels"
+    },
+    "f043": {
+      "label": "Text / label",
+      "default": "Know More",
+      "kind": "text",
+      "group": "Additional labels"
+    },
+    "f044": {
+      "label": "Image alt text",
+      "default": "",
+      "kind": "text",
+      "group": "Image accessibility"
+    },
+    "f045": {
+      "label": "Image alt text",
+      "default": "",
+      "kind": "text",
+      "group": "Image accessibility"
+    },
+    "f046": {
+      "label": "Image alt text",
+      "default": "",
+      "kind": "text",
+      "group": "Image accessibility"
+    },
+    "f047": {
+      "label": "Image alt text",
+      "default": "",
+      "kind": "text",
+      "group": "Image accessibility"
+    },
+    "f048": {
+      "label": "Image alt text",
+      "default": "",
+      "kind": "text",
+      "group": "Image accessibility"
+    }
+  },
+  "msat": {
+    "f001": {
+      "label": "MENTUM SCHOLARSHIP CUM ADMISSION TEST • 2027–28",
+      "default": "MENTUM SCHOLARSHIP CUM ADMISSION TEST • 2027–28",
+      "kind": "text",
+      "group": "hero"
+    },
+    "f002": {
+      "label": "Big dreams.",
+      "default": "Big dreams.",
+      "kind": "text",
+      "group": "hero"
+    },
+    "f003": {
+      "label": "Brighter futures.",
+      "default": "Brighter futures.",
+      "kind": "text",
+      "group": "hero"
+    },
+    "f004": {
+      "label": "WIN UP TO",
+      "default": "WIN UP TO",
+      "kind": "text",
+      "group": "hero"
+    },
+    "f005": {
+      "label": "90",
+      "default": "90",
+      "kind": "text",
+      "group": "hero"
+    },
+    "f006": {
+      "label": "Tuition fee scholarship for IIT JEE, NEET & Foundation",
+      "default": "Tuition fee scholarship for IIT JEE, NEET & Foundation",
+      "kind": "text",
+      "group": "hero"
+    },
+    "f007": {
+      "label": "Take the MSAT at our Liluah, Howrah campus or online. Benchmark y",
+      "default": "Take the MSAT at our Liluah, Howrah campus or online. Benchmark your academic readiness, receive a personalized counseling report, and secure early-bird admission benefits.",
+      "kind": "text",
+      "group": "hero"
+    },
+    "f008": {
+      "label": "Eligibility",
+      "default": "Eligibility",
+      "kind": "text",
+      "group": "hero"
+    },
+    "f009": {
+      "label": "Moving to Classes 6–12 & 12 Pass",
+      "default": "Moving to Classes 6–12 & 12 Pass",
+      "kind": "text",
+      "group": "hero"
+    },
+    "f010": {
+      "label": "Test mode",
+      "default": "Test mode",
+      "kind": "text",
+      "group": "hero"
+    },
+    "f011": {
+      "label": "Offline & Online",
+      "default": "Offline & Online",
+      "kind": "text",
+      "group": "hero"
+    },
+    "f012": {
+      "label": "Duration",
+      "default": "Duration",
+      "kind": "text",
+      "group": "hero"
+    },
+    "f013": {
+      "label": "60 minutes",
+      "default": "60 minutes",
+      "kind": "text",
+      "group": "hero"
+    },
+    "f014": {
+      "label": "Registration fee: Free / nominal, as applicable to the campaign. ",
+      "default": "Registration fee: Free / nominal, as applicable to the campaign. Confirm with our counselor.",
+      "kind": "text",
+      "group": "hero"
+    },
+    "f015": {
+      "label": "Register for MSAT in 30 Seconds",
+      "default": "Register for MSAT in 30 Seconds",
+      "kind": "text",
+      "group": "registration-form"
+    },
+    "f016": {
+      "label": "Start your journey towards a scholarship.",
+      "default": "Start your journey towards a scholarship.",
+      "kind": "text",
+      "group": "registration-form"
+    },
+    "f019": {
+      "label": "Student full name *",
+      "default": "Student full name *",
+      "kind": "text",
+      "group": "registration-form"
+    },
+    "f020": {
+      "label": "placeholder",
+      "default": "Enter student name",
+      "kind": "text",
+      "group": "registration-form"
+    },
+    "f021": {
+      "label": "Parent / student mobile number *",
+      "default": "Parent / student mobile number *",
+      "kind": "text",
+      "group": "registration-form"
+    },
+    "f022": {
+      "label": "placeholder",
+      "default": "10-digit mobile number",
+      "kind": "text",
+      "group": "registration-form"
+    },
+    "f023": {
+      "label": "Class & target course *",
+      "default": "Class & target course *",
+      "kind": "text",
+      "group": "registration-form"
+    },
+    "f024": {
+      "label": "Select class & target course",
+      "default": "Select class & target course",
+      "kind": "text",
+      "group": "registration-form"
+    },
+    "f026": {
+      "label": "Register Now & Request Sample Paper",
+      "default": "Register Now & Request Sample Paper",
+      "kind": "text",
+      "group": "registration-form"
+    },
+    "f027": {
+      "label": "Our academic counselor will call you with your exam slot. By regi",
+      "default": "Our academic counselor will call you with your exam slot. By registering, you agree to be contacted about MSAT.",
+      "kind": "text",
+      "group": "registration-form"
+    },
+    "f028": {
+      "label": "Privacy policy",
+      "default": "Privacy policy",
+      "kind": "text",
+      "group": "registration-form"
+    },
+    "f029": {
+      "label": "REWARD YOUR POTENTIAL",
+      "default": "REWARD YOUR POTENTIAL",
+      "kind": "text",
+      "group": "merit-scholarship"
+    },
+    "f030": {
+      "label": "MSAT Merit Scholarship Structure",
+      "default": "MSAT Merit Scholarship Structure",
+      "kind": "text",
+      "group": "merit-scholarship"
+    },
+    "f031": {
+      "label": "Your performance can unlock tuition fee savings and academic bene",
+      "default": "Your performance can unlock tuition fee savings and academic benefits.",
+      "kind": "text",
+      "group": "merit-scholarship"
+    },
+    "f032": {
+      "label": "90%",
+      "default": "90%",
+      "kind": "text",
+      "group": "merit-scholarship"
+    },
+    "f033": {
+      "label": "Top 5% Scorers",
+      "default": "Top 5% Scorers",
+      "kind": "text",
+      "group": "merit-scholarship"
+    },
+    "f034": {
+      "label": "Priority Batch Allocation + Printed Study Kit",
+      "default": "Priority Batch Allocation + Printed Study Kit",
+      "kind": "text",
+      "group": "merit-scholarship"
+    },
+    "f035": {
+      "label": "75%",
+      "default": "75%",
+      "kind": "text",
+      "group": "merit-scholarship"
+    },
+    "f036": {
+      "label": "Top 6% – 15% Scorers",
+      "default": "Top 6% – 15% Scorers",
+      "kind": "text",
+      "group": "merit-scholarship"
+    },
+    "f037": {
+      "label": "1-on-1 Academic Roadmap Session with Senior Faculty",
+      "default": "1-on-1 Academic Roadmap Session with Senior Faculty",
+      "kind": "text",
+      "group": "merit-scholarship"
+    },
+    "f038": {
+      "label": "50%",
+      "default": "50%",
+      "kind": "text",
+      "group": "merit-scholarship"
+    },
+    "f039": {
+      "label": "Top 16% – 30% Scorers",
+      "default": "Top 16% – 30% Scorers",
+      "kind": "text",
+      "group": "merit-scholarship"
+    },
+    "f040": {
+      "label": "Free All-India / Campus Test Series Access",
+      "default": "Free All-India / Campus Test Series Access",
+      "kind": "text",
+      "group": "merit-scholarship"
+    },
+    "f041": {
+      "label": "25%",
+      "default": "25%",
+      "kind": "text",
+      "group": "merit-scholarship"
+    },
+    "f042": {
+      "label": "All Qualifying Students",
+      "default": "All Qualifying Students",
+      "kind": "text",
+      "group": "merit-scholarship"
+    },
+    "f043": {
+      "label": "Detailed Subject-Wise Diagnostic Scorecard",
+      "default": "Detailed Subject-Wise Diagnostic Scorecard",
+      "kind": "text",
+      "group": "merit-scholarship"
+    },
+    "f044": {
+      "label": "0",
+      "default": "0",
+      "kind": "text",
+      "group": "merit-scholarship"
+    },
+    "f045": {
+      "label": "/ MERIT",
+      "default": "/ MERIT",
+      "kind": "text",
+      "group": "merit-scholarship"
+    },
+    "f046": {
+      "label": "UP TO",
+      "default": "UP TO",
+      "kind": "text",
+      "group": "merit-scholarship"
+    },
+    "f047": {
+      "label": "TUITION FEE WAIVER",
+      "default": "TUITION FEE WAIVER",
+      "kind": "text",
+      "group": "merit-scholarship"
+    },
+    "f048": {
+      "label": "MSAT Score / Rank Bracket",
+      "default": "MSAT Score / Rank Bracket",
+      "kind": "text",
+      "group": "merit-scholarship"
+    },
+    "f049": {
+      "label": "Tuition Fee Waiver",
+      "default": "Tuition Fee Waiver",
+      "kind": "text",
+      "group": "merit-scholarship"
+    },
+    "f050": {
+      "label": "Additional Academic Benefits",
+      "default": "Additional Academic Benefits",
+      "kind": "text",
+      "group": "merit-scholarship"
+    },
+    "f063": {
+      "label": "Up to",
+      "default": "Up to",
+      "kind": "text",
+      "group": "merit-scholarship"
+    },
+    "f064": {
+      "label": "THREE SIMPLE STEPS",
+      "default": "THREE SIMPLE STEPS",
+      "kind": "text",
+      "group": "application-process"
+    },
+    "f065": {
+      "label": "How MSAT Works",
+      "default": "How MSAT Works",
+      "kind": "text",
+      "group": "application-process"
+    },
+    "f066": {
+      "label": "Quick Registration",
+      "default": "Quick Registration",
+      "kind": "text",
+      "group": "application-process"
+    },
+    "f067": {
+      "label": "Fill out the 3-field form above and choose your preferred exam da",
+      "default": "Fill out the 3-field form above and choose your preferred exam date and mode (Offline or Online).",
+      "kind": "text",
+      "group": "application-process"
+    },
+    "f068": {
+      "label": "60-Minute Diagnostic Test",
+      "default": "60-Minute Diagnostic Test",
+      "kind": "text",
+      "group": "application-process"
+    },
+    "f069": {
+      "label": "Attempt objective questions based strictly on your current class ",
+      "default": "Attempt objective questions based strictly on your current class NCERT Science, Maths & Mental Ability.",
+      "kind": "text",
+      "group": "application-process"
+    },
+    "f070": {
+      "label": "Counseling & Enrollment",
+      "default": "Counseling & Enrollment",
+      "kind": "text",
+      "group": "application-process"
+    },
+    "f071": {
+      "label": "Receive your detailed scorecard, meet our senior faculty in Lilua",
+      "default": "Receive your detailed scorecard, meet our senior faculty in Liluah, and claim your fee waiver.",
+      "kind": "text",
+      "group": "application-process"
+    },
+    "f072": {
+      "label": "0",
+      "default": "0",
+      "kind": "text",
+      "group": "application-process"
+    },
+    "f073": {
+      "label": "CHOOSE YOUR PATH",
+      "default": "CHOOSE YOUR PATH",
+      "kind": "text",
+      "group": "programmes"
+    },
+    "f074": {
+      "label": "Courses Covered Under MSAT",
+      "default": "Courses Covered Under MSAT",
+      "kind": "text",
+      "group": "programmes"
+    },
+    "f075": {
+      "label": "Foundation",
+      "default": "Foundation",
+      "kind": "text",
+      "group": "programmes"
+    },
+    "f076": {
+      "label": "Classes 6–10 | CBSE & ICSE",
+      "default": "Classes 6–10 | CBSE & ICSE",
+      "kind": "text",
+      "group": "programmes"
+    },
+    "f077": {
+      "label": "Strong fundamentals in Physics, Chemistry, Mathematics, Biology, ",
+      "default": "Strong fundamentals in Physics, Chemistry, Mathematics, Biology, English & SST alongside Olympiad (NSEJS & IOQM) readiness.",
+      "kind": "text",
+      "group": "programmes"
+    },
+    "f078": {
+      "label": "IIT JEE",
+      "default": "IIT JEE",
+      "kind": "text",
+      "group": "programmes"
+    },
+    "f079": {
+      "label": "Class 11, 12 & Repeater",
+      "default": "Class 11, 12 & Repeater",
+      "kind": "text",
+      "group": "programmes"
+    },
+    "f080": {
+      "label": "2-Year Nurture, 1-Year Enthuse & Dropper batches engineered for J",
+      "default": "2-Year Nurture, 1-Year Enthuse & Dropper batches engineered for JEE Main & Advanced success.",
+      "kind": "text",
+      "group": "programmes"
+    },
+    "f081": {
+      "label": "NEET-UG",
+      "default": "NEET-UG",
+      "kind": "text",
+      "group": "programmes"
+    },
+    "f082": {
+      "label": "Class 11, 12 & Repeater",
+      "default": "Class 11, 12 & Repeater",
+      "kind": "text",
+      "group": "programmes"
+    },
+    "f083": {
+      "label": "NCERT-focused Biology, Physics & Chemistry mastery with intensive",
+      "default": "NCERT-focused Biology, Physics & Chemistry mastery with intensive OMR mock test drills.",
+      "kind": "text",
+      "group": "programmes"
+    },
+    "f085": {
+      "label": "Apply for MSAT →",
+      "default": "Apply for MSAT →",
+      "kind": "text",
+      "group": "programmes"
+    },
+    "f086": {
+      "label": "YOUR QUESTIONS ANSWERED",
+      "default": "YOUR QUESTIONS ANSWERED",
+      "kind": "text",
+      "group": "faq"
+    },
+    "f087": {
+      "label": "Frequently Asked Questions",
+      "default": "Frequently Asked Questions",
+      "kind": "text",
+      "group": "faq"
+    },
+    "f088": {
+      "label": "LET’S TALK",
+      "default": "LET’S TALK",
+      "kind": "text",
+      "group": "faq"
+    },
+    "f089": {
+      "label": "Every question matters.",
+      "default": "Every question matters.",
+      "kind": "text",
+      "group": "faq"
+    },
+    "f090": {
+      "label": "Our academic counselors are here to help you plan your next step.",
+      "default": "Our academic counselors are here to help you plan your next step.",
+      "kind": "text",
+      "group": "faq"
+    },
+    "f091": {
+      "label": "Talk to a counselor",
+      "default": "Talk to a counselor",
+      "kind": "text",
+      "group": "faq"
+    },
+    "f092": {
+      "label": "What is the syllabus for MSAT?",
+      "default": "What is the syllabus for MSAT?",
+      "kind": "text",
+      "group": "faq"
+    },
+    "f093": {
+      "label": "The test covers fundamental concepts from your previous/current s",
+      "default": "The test covers fundamental concepts from your previous/current school class (NCERT Science, Mathematics, and Logical Reasoning). No advanced coaching preparation is required.",
+      "kind": "text",
+      "group": "faq"
+    },
+    "f094": {
+      "label": "Can my child take the test offline at the Howrah center?",
+      "default": "Can my child take the test offline at the Howrah center?",
+      "kind": "text",
+      "group": "faq"
+    },
+    "f095": {
+      "label": "Yes. Offline slots are conducted every Sunday at our campus: 241,",
+      "default": "Yes. Offline slots are conducted every Sunday at our campus: 241, 31, Grand Trunk Rd, Liluah, Howrah 711204. Online slots are also available.",
+      "kind": "text",
+      "group": "faq"
+    },
+    "f096": {
+      "label": "Is there any negative marking?",
+      "default": "Is there any negative marking?",
+      "kind": "text",
+      "group": "faq"
+    },
+    "f097": {
+      "label": "For Classes 6–10, there is no negative marking. For Class 11, 12,",
+      "default": "For Classes 6–10, there is no negative marking. For Class 11, 12, and Repeater batches, standard JEE/NEET marking schemes apply so students get real exam experience.",
+      "kind": "text",
+      "group": "faq"
+    },
+    "f106": {
+      "label": "Take the first step towards your future.",
+      "default": "Take the first step towards your future.",
+      "kind": "text",
+      "group": "call-to-action"
+    },
+    "f107": {
+      "label": "Speak with our academic counselor or register for MSAT today.",
+      "default": "Speak with our academic counselor or register for MSAT today.",
+      "kind": "text",
+      "group": "call-to-action"
+    },
+    "f108": {
+      "label": "Register for MSAT",
+      "default": "Register for MSAT",
+      "kind": "text",
+      "group": "call-to-action"
+    },
+    "f109": {
+      "label": "Call 9163315008",
+      "default": "Call 9163315008",
+      "kind": "text",
+      "group": "call-to-action"
+    },
+    "f110": {
+      "label": "Call Counselor",
+      "default": "Call Counselor",
+      "kind": "text",
+      "group": "call-to-action"
+    },
+    "f111": {
+      "label": "href",
+      "default": "https://wa.me/919163315008?text=Hi%20Mentum%2C%20I%20want%20details%20about%20MSAT%20%26%20Admissions%20for%20Session%202027-28.",
+      "kind": "url",
+      "group": "call-to-action"
+    },
+    "f112": {
+      "label": "WhatsApp Us",
+      "default": "WhatsApp Us",
+      "kind": "text",
+      "group": "call-to-action"
+    },
+    "f113": {
+      "label": "Contact / privacy link",
+      "default": "privacy-policy.php",
+      "kind": "url",
+      "group": "links"
+    },
+    "f114": {
+      "label": "Contact / privacy link",
+      "default": "tel:+919163315008",
+      "kind": "url",
+      "group": "links"
+    },
+    "f115": {
+      "label": "Contact / privacy link",
+      "default": "tel:+919163315008",
+      "kind": "url",
+      "group": "links"
+    },
+    "f116": {
+      "label": "Contact / privacy link",
+      "default": "tel:+919163315008",
+      "kind": "url",
+      "group": "links"
+    }
+  },
+  "know-scholarship": {
+    "f001": {
+      "label": "MSAT 2027–28 / MENTUM HOWRAH",
+      "default": "MSAT 2027–28 / MENTUM HOWRAH",
+      "kind": "text",
+      "group": "hero"
+    },
+    "f002": {
+      "label": "Your hard work",
+      "default": "Your hard work",
+      "kind": "text",
+      "group": "hero"
+    },
+    "f003": {
+      "label": "deserves a",
+      "default": "deserves a",
+      "kind": "text",
+      "group": "hero"
+    },
+    "f004": {
+      "label": "reward.",
+      "default": "reward.",
+      "kind": "text",
+      "group": "hero"
+    },
+    "f005": {
+      "label": "Unlock your scholarship. Unlock your future.",
+      "default": "Unlock your scholarship. Unlock your future.",
+      "kind": "text",
+      "group": "hero"
+    },
+    "f006": {
+      "label": "Planning your next academic step? Share your previous academic pe",
+      "default": "Planning your next academic step? Share your previous academic performance or MSAT details and discover the scholarship opportunities that may be available to you.",
+      "kind": "text",
+      "group": "hero"
+    },
+    "f007": {
+      "label": "90",
+      "default": "90",
+      "kind": "text",
+      "group": "hero"
+    },
+    "f008": {
+      "label": "UP TO",
+      "default": "UP TO",
+      "kind": "text",
+      "group": "hero"
+    },
+    "f009": {
+      "label": "Tuition fee scholarship through MSAT",
+      "default": "Tuition fee scholarship through MSAT",
+      "kind": "text",
+      "group": "hero"
+    },
+    "f010": {
+      "label": "Subject to applicable eligibility and terms.",
+      "default": "Subject to applicable eligibility and terms.",
+      "kind": "text",
+      "group": "hero"
+    },
+    "f011": {
+      "label": "Academic guidance",
+      "default": "Academic guidance",
+      "kind": "text",
+      "group": "hero"
+    },
+    "f012": {
+      "label": "Merit review",
+      "default": "Merit review",
+      "kind": "text",
+      "group": "hero"
+    },
+    "f013": {
+      "label": "Course counselling",
+      "default": "Course counselling",
+      "kind": "text",
+      "group": "hero"
+    },
+    "f014": {
+      "label": "DREAM BIG. AIM HIGH.",
+      "default": "DREAM BIG. AIM HIGH.",
+      "kind": "text",
+      "group": "hero"
+    },
+    "f015": {
+      "label": "src",
+      "default": "/images/scholarship-students.webp",
+      "kind": "image",
+      "group": "hero"
+    },
+    "f016": {
+      "label": "alt",
+      "default": "Two students holding study books",
+      "kind": "text",
+      "group": "hero"
+    },
+    "f017": {
+      "label": "Your potential. Your future.",
+      "default": "Your potential. Your future.",
+      "kind": "text",
+      "group": "hero"
+    },
+    "f018": {
+      "label": "JEE • NEET • Foundation",
+      "default": "JEE • NEET • Foundation",
+      "kind": "text",
+      "group": "hero"
+    },
+    "f019": {
+      "label": "TAKE THE FIRST STEP",
+      "default": "TAKE THE FIRST STEP",
+      "kind": "text",
+      "group": "registration-form"
+    },
+    "f020": {
+      "label": "Know your scholarship",
+      "default": "Know your scholarship",
+      "kind": "text",
+      "group": "registration-form"
+    },
+    "f021": {
+      "label": "Request a personalised eligibility review.",
+      "default": "Request a personalised eligibility review.",
+      "kind": "text",
+      "group": "registration-form"
+    },
+    "f024": {
+      "label": "Student full name *",
+      "default": "Student full name *",
+      "kind": "text",
+      "group": "registration-form"
+    },
+    "f025": {
+      "label": "placeholder",
+      "default": "Enter student name",
+      "kind": "text",
+      "group": "registration-form"
+    },
+    "f026": {
+      "label": "Mobile number *",
+      "default": "Mobile number *",
+      "kind": "text",
+      "group": "registration-form"
+    },
+    "f027": {
+      "label": "placeholder",
+      "default": "10-digit number",
+      "kind": "text",
+      "group": "registration-form"
+    },
+    "f028": {
+      "label": "Email address",
+      "default": "Email address",
+      "kind": "text",
+      "group": "registration-form"
+    },
+    "f029": {
+      "label": "placeholder",
+      "default": "Email address",
+      "kind": "text",
+      "group": "registration-form"
+    },
+    "f030": {
+      "label": "Class applying for *",
+      "default": "Class applying for *",
+      "kind": "text",
+      "group": "registration-form"
+    },
+    "f031": {
+      "label": "Select class",
+      "default": "Select class",
+      "kind": "text",
+      "group": "registration-form"
+    },
+    "f032": {
+      "label": "Target course *",
+      "default": "Target course *",
+      "kind": "text",
+      "group": "registration-form"
+    },
+    "f033": {
+      "label": "Select course",
+      "default": "Select course",
+      "kind": "text",
+      "group": "registration-form"
+    },
+    "f034": {
+      "label": "Eligibility basis *",
+      "default": "Eligibility basis *",
+      "kind": "text",
+      "group": "registration-form"
+    },
+    "f035": {
+      "label": "Select basis",
+      "default": "Select basis",
+      "kind": "text",
+      "group": "registration-form"
+    },
+    "f036": {
+      "label": "Previous school examination",
+      "default": "Previous school examination",
+      "kind": "text",
+      "group": "registration-form"
+    },
+    "f037": {
+      "label": "Board examination",
+      "default": "Board examination",
+      "kind": "text",
+      "group": "registration-form"
+    },
+    "f038": {
+      "label": "MSAT performance",
+      "default": "MSAT performance",
+      "kind": "text",
+      "group": "registration-form"
+    },
+    "f039": {
+      "label": "Other / need guidance",
+      "default": "Other / need guidance",
+      "kind": "text",
+      "group": "registration-form"
+    },
+    "f040": {
+      "label": "Marks / score (%)",
+      "default": "Marks / score (%)",
+      "kind": "text",
+      "group": "registration-form"
+    },
+    "f041": {
+      "label": "placeholder",
+      "default": "e.g. 85",
+      "kind": "text",
+      "group": "registration-form"
+    },
+    "f042": {
+      "label": "I agree to be contacted by Mentum regarding my scholarship enquir",
+      "default": "I agree to be contacted by Mentum regarding my scholarship enquiry.",
+      "kind": "text",
+      "group": "registration-form"
+    },
+    "f043": {
+      "label": "Request Scholarship Review",
+      "default": "Request Scholarship Review",
+      "kind": "text",
+      "group": "registration-form"
+    },
+    "f044": {
+      "label": "No scholarship amount is confirmed by submitting this form.",
+      "default": "No scholarship amount is confirmed by submitting this form.",
+      "kind": "text",
+      "group": "registration-form"
+    },
+    "f045": {
+      "label": "Merit-based opportunities",
+      "default": "Merit-based opportunities",
+      "kind": "text",
+      "group": "hero"
+    },
+    "f046": {
+      "label": "Academic preparation",
+      "default": "Academic preparation",
+      "kind": "text",
+      "group": "hero"
+    },
+    "f047": {
+      "label": "Personalised guidance",
+      "default": "Personalised guidance",
+      "kind": "text",
+      "group": "hero"
+    },
+    "f048": {
+      "label": "YOUR NEXT STEP",
+      "default": "YOUR NEXT STEP",
+      "kind": "text",
+      "group": "application-process"
+    },
+    "f049": {
+      "label": "Four steps towards your scholarship",
+      "default": "Four steps towards your scholarship",
+      "kind": "text",
+      "group": "application-process"
+    },
+    "f050": {
+      "label": "Understand your options before making an admission decision.",
+      "default": "Understand your options before making an admission decision.",
+      "kind": "text",
+      "group": "application-process"
+    },
+    "f051": {
+      "label": "Share your details",
+      "default": "Share your details",
+      "kind": "text",
+      "group": "application-process"
+    },
+    "f052": {
+      "label": "Tell us your class, preferred course and academic background.",
+      "default": "Tell us your class, preferred course and academic background.",
+      "kind": "text",
+      "group": "application-process"
+    },
+    "f053": {
+      "label": "Review eligibility",
+      "default": "Review eligibility",
+      "kind": "text",
+      "group": "application-process"
+    },
+    "f054": {
+      "label": "Our team reviews your marks or MSAT details against applicable cr",
+      "default": "Our team reviews your marks or MSAT details against applicable criteria.",
+      "kind": "text",
+      "group": "application-process"
+    },
+    "f055": {
+      "label": "Explore your options",
+      "default": "Explore your options",
+      "kind": "text",
+      "group": "application-process"
+    },
+    "f056": {
+      "label": "Discuss eligible programmes, applicable scholarship and course fe",
+      "default": "Discuss eligible programmes, applicable scholarship and course fees.",
+      "kind": "text",
+      "group": "application-process"
+    },
+    "f057": {
+      "label": "Plan your admission",
+      "default": "Plan your admission",
+      "kind": "text",
+      "group": "application-process"
+    },
+    "f058": {
+      "label": "Choose your programme after receiving confirmed terms.",
+      "default": "Choose your programme after receiving confirmed terms.",
+      "kind": "text",
+      "group": "application-process"
+    },
+    "f059": {
+      "label": "0",
+      "default": "0",
+      "kind": "text",
+      "group": "application-process"
+    },
+    "f061": {
+      "label": "MERIT MATTERS",
+      "default": "MERIT MATTERS",
+      "kind": "text",
+      "group": "eligibility"
+    },
+    "f062": {
+      "label": "Every achievement is a starting point.",
+      "default": "Every achievement is a starting point.",
+      "kind": "text",
+      "group": "eligibility"
+    },
+    "f063": {
+      "label": "Whether you have a strong school record or want to demonstrate yo",
+      "default": "Whether you have a strong school record or want to demonstrate your potential through MSAT, our counsellors can explain the available routes and applicable requirements.",
+      "kind": "text",
+      "group": "eligibility"
+    },
+    "f064": {
+      "label": "href",
+      "default": "/msat",
+      "kind": "url",
+      "group": "eligibility"
+    },
+    "f065": {
+      "label": "Explore the MSAT exam",
+      "default": "Explore the MSAT exam",
+      "kind": "text",
+      "group": "eligibility"
+    },
+    "f066": {
+      "label": "School performance",
+      "default": "School performance",
+      "kind": "text",
+      "group": "eligibility"
+    },
+    "f067": {
+      "label": "Keep your latest report card ready.",
+      "default": "Keep your latest report card ready.",
+      "kind": "text",
+      "group": "eligibility"
+    },
+    "f068": {
+      "label": "Board results",
+      "default": "Board results",
+      "kind": "text",
+      "group": "eligibility"
+    },
+    "f069": {
+      "label": "Share your marksheet if applicable.",
+      "default": "Share your marksheet if applicable.",
+      "kind": "text",
+      "group": "eligibility"
+    },
+    "f070": {
+      "label": "MSAT performance",
+      "default": "MSAT performance",
+      "kind": "text",
+      "group": "eligibility"
+    },
+    "f071": {
+      "label": "Provide your test details for review.",
+      "default": "Provide your test details for review.",
+      "kind": "text",
+      "group": "eligibility"
+    },
+    "f072": {
+      "label": "Course eligibility",
+      "default": "Course eligibility",
+      "kind": "text",
+      "group": "eligibility"
+    },
+    "f073": {
+      "label": "Confirm class, stream and admission requirements.",
+      "default": "Confirm class, stream and admission requirements.",
+      "kind": "text",
+      "group": "eligibility"
+    },
+    "f074": {
+      "label": "CHOOSE YOUR FUTURE",
+      "default": "CHOOSE YOUR FUTURE",
+      "kind": "text",
+      "group": "programmes"
+    },
+    "f075": {
+      "label": "Find the right programme",
+      "default": "Find the right programme",
+      "kind": "text",
+      "group": "programmes"
+    },
+    "f076": {
+      "label": "IIT JEE",
+      "default": "IIT JEE",
+      "kind": "text",
+      "group": "programmes"
+    },
+    "f077": {
+      "label": "Classes 11, 12 & 12 Pass",
+      "default": "Classes 11, 12 & 12 Pass",
+      "kind": "text",
+      "group": "programmes"
+    },
+    "f078": {
+      "label": "Build your engineering entrance preparation.",
+      "default": "Build your engineering entrance preparation.",
+      "kind": "text",
+      "group": "programmes"
+    },
+    "f079": {
+      "label": "NEET-UG",
+      "default": "NEET-UG",
+      "kind": "text",
+      "group": "programmes"
+    },
+    "f080": {
+      "label": "Classes 11, 12 & 12 Pass",
+      "default": "Classes 11, 12 & 12 Pass",
+      "kind": "text",
+      "group": "programmes"
+    },
+    "f081": {
+      "label": "Develop a focused approach to medical entrance preparation.",
+      "default": "Develop a focused approach to medical entrance preparation.",
+      "kind": "text",
+      "group": "programmes"
+    },
+    "f082": {
+      "label": "Foundation",
+      "default": "Foundation",
+      "kind": "text",
+      "group": "programmes"
+    },
+    "f083": {
+      "label": "Classes 6–10",
+      "default": "Classes 6–10",
+      "kind": "text",
+      "group": "programmes"
+    },
+    "f084": {
+      "label": "Strengthen school-level concepts and learning habits.",
+      "default": "Strengthen school-level concepts and learning habits.",
+      "kind": "text",
+      "group": "programmes"
+    },
+    "f086": {
+      "label": "Enquire now →",
+      "default": "Enquire now →",
+      "kind": "text",
+      "group": "programmes"
+    },
+    "f087": {
+      "label": "WE ARE HERE TO HELP",
+      "default": "WE ARE HERE TO HELP",
+      "kind": "text",
+      "group": "faq"
+    },
+    "f088": {
+      "label": "Frequently asked questions",
+      "default": "Frequently asked questions",
+      "kind": "text",
+      "group": "faq"
+    },
+    "f089": {
+      "label": "Speak with our Howrah academic counselling team for confirmed sch",
+      "default": "Speak with our Howrah academic counselling team for confirmed scholarship details.",
+      "kind": "text",
+      "group": "faq"
+    },
+    "f090": {
+      "label": "Call 9163315008",
+      "default": "Call 9163315008",
+      "kind": "text",
+      "group": "faq"
+    },
+    "f091": {
+      "label": "Can I receive a scholarship without taking MSAT?",
+      "default": "Can I receive a scholarship without taking MSAT?",
+      "kind": "text",
+      "group": "faq"
+    },
+    "f092": {
+      "label": "Share your past academic performance for review. Our team will co",
+      "default": "Share your past academic performance for review. Our team will confirm whether a direct scholarship route is available.",
+      "kind": "text",
+      "group": "faq"
+    },
+    "f093": {
+      "label": "Is the scholarship guaranteed?",
+      "default": "Is the scholarship guaranteed?",
+      "kind": "text",
+      "group": "faq"
+    },
+    "f094": {
+      "label": "No. Awards depend on the applicable criteria, verification and fi",
+      "default": "No. Awards depend on the applicable criteria, verification and final approval.",
+      "kind": "text",
+      "group": "faq"
+    },
+    "f095": {
+      "label": "What documents should I keep ready?",
+      "default": "What documents should I keep ready?",
+      "kind": "text",
+      "group": "faq"
+    },
+    "f096": {
+      "label": "Your latest marksheet, class details and MSAT scorecard if availa",
+      "default": "Your latest marksheet, class details and MSAT scorecard if available.",
+      "kind": "text",
+      "group": "faq"
+    },
+    "f097": {
+      "label": "Will a scholarship cover all fees?",
+      "default": "Will a scholarship cover all fees?",
+      "kind": "text",
+      "group": "faq"
+    },
+    "f098": {
+      "label": "The advertised MSAT maximum relates to tuition fees. Ask our team",
+      "default": "The advertised MSAT maximum relates to tuition fees. Ask our team for a complete fee breakdown.",
+      "kind": "text",
+      "group": "faq"
+    },
+    "f099": {
+      "label": "Let your potential open new doors.",
+      "default": "Let your potential open new doors.",
+      "kind": "text",
+      "group": "call-to-action"
+    },
+    "f100": {
+      "label": "Connect with Mentum Howrah and explore your academic opportunitie",
+      "default": "Connect with Mentum Howrah and explore your academic opportunities.",
+      "kind": "text",
+      "group": "call-to-action"
+    },
+    "f101": {
+      "label": "Know Your Scholarship",
+      "default": "Know Your Scholarship",
+      "kind": "text",
+      "group": "call-to-action"
+    },
+    "f102": {
+      "label": "href",
+      "default": "https://wa.me/919163315008",
+      "kind": "url",
+      "group": "call-to-action"
+    },
+    "f103": {
+      "label": "WhatsApp Us",
+      "default": "WhatsApp Us",
+      "kind": "text",
+      "group": "call-to-action"
+    },
+    "f104": {
+      "label": "Contact / privacy link",
+      "default": "tel:+919163315008",
+      "kind": "url",
+      "group": "links"
+    }
+  },
+  "contact": {
+    "banner": {
+      "label": "Banner image",
+      "default": "/images/banner.jpg",
+      "kind": "image",
+      "group": "banner"
+    },
+    "heading": {
+      "label": "Page heading",
+      "default": "Contact Us",
+      "kind": "text",
+      "group": "banner"
+    },
+    "address": {
+      "label": "Registered address",
+      "default": "Registered Address : 241, 31, Grand Trunk Rd, Liluah, Howrah, West Bengal 711204",
+      "kind": "text",
+      "group": "contact"
+    },
+    "social_heading": {
+      "label": "Social heading",
+      "default": "Follow Us On",
+      "kind": "text",
+      "group": "social"
+    },
+    "form_heading": {
+      "label": "Form heading",
+      "default": "Get In Touch",
+      "kind": "text",
+      "group": "form"
+    },
+    "name_label": {
+      "label": "Name label",
+      "default": "Name ",
+      "kind": "text",
+      "group": "form"
+    },
+    "phone_label": {
+      "label": "Phone label",
+      "default": "Phone No.",
+      "kind": "text",
+      "group": "form"
+    },
+    "email_label": {
+      "label": "Email label",
+      "default": "Email Address ",
+      "kind": "text",
+      "group": "form"
+    },
+    "message_label": {
+      "label": "Message label",
+      "default": "Message ",
+      "kind": "text",
+      "group": "form"
+    },
+    "submit": {
+      "label": "Submit button",
+      "default": "Submit",
+      "kind": "text",
+      "group": "form"
+    },
+    "phone1": {
+      "label": "Phone 1",
+      "default": "9163315008",
+      "kind": "text",
+      "group": "contact"
+    },
+    "phone2": {
+      "label": "Phone 2",
+      "default": "9163213008",
+      "kind": "text",
+      "group": "contact"
+    },
+    "email": {
+      "label": "Email",
+      "default": "mentumneetjee@gmail.com",
+      "kind": "text",
+      "group": "contact"
+    },
+    "facebook": {
+      "label": "Facebook URL",
+      "default": "#",
+      "kind": "url",
+      "group": "social"
+    },
+    "linkedin": {
+      "label": "Linkedin URL",
+      "default": "#",
+      "kind": "url",
+      "group": "social"
+    },
+    "instagram": {
+      "label": "Instagram URL",
+      "default": "#",
+      "kind": "url",
+      "group": "social"
+    },
+    "whatsapp": {
+      "label": "Whatsapp URL",
+      "default": "#",
+      "kind": "url",
+      "group": "social"
+    },
+    "placeholder_name": {
+      "label": "Name placeholder",
+      "default": "Name",
+      "kind": "text",
+      "group": "form"
+    },
+    "placeholder_phoneno": {
+      "label": "Phone No. placeholder",
+      "default": "Phone No.",
+      "kind": "text",
+      "group": "form"
+    },
+    "placeholder_email": {
+      "label": "Email placeholder",
+      "default": "Email",
+      "kind": "text",
+      "group": "form"
+    },
+    "placeholder_message": {
+      "label": "Message placeholder",
+      "default": "Message",
+      "kind": "text",
+      "group": "form"
+    },
+    "consent": {
+      "label": "Consent text",
+      "default": "I agree to be contacted by Mentum Howrah Ads via WhatsApp, SMS, RCS SMS,  Email or Call regarding my enquiry and related services. I also agree to the terms & conditions and privacy policy as mentioned above the form.",
+      "kind": "text",
+      "group": "form"
+    },
+    "contact_heading": {
+      "label": "Contact heading",
+      "default": "Contact Us",
+      "kind": "text",
+      "group": "contact"
+    }
+  },
+  "results": {
+    "heading": {
+      "label": "Page heading",
+      "default": "Mentum Results",
+      "kind": "text",
+      "group": "results"
+    },
+    "intro": {
+      "label": "Introduction",
+      "default": "Celebrating the achievements of our students",
+      "kind": "text",
+      "group": "results"
+    },
+    "empty": {
+      "label": "Empty results message",
+      "default": "Results will be published here once available.",
+      "kind": "text",
+      "group": "results"
+    }
+  }
+}

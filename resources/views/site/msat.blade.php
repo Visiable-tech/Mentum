@@ -1,3 +1,7 @@
+@php
+$cmsValues = \App\Support\PageCms::values('msat');
+$cmsDefaults = \App\Support\PageCms::fields('msat');
+@endphp
 <?php
 $isMsat = true;
 $pageTitle = 'MSAT 2027–28 | Mentum Scholarship Test | Howrah';
@@ -10,37 +14,37 @@ echo view('site.common.msat_header', get_defined_vars())->render();
 <div class="container">
 <div class="msat-split">
 <div>
-<div class="msat-kicker">MENTUM SCHOLARSHIP CUM ADMISSION TEST • 2027–28</div>
-<h1>Big dreams.<br>Brighter futures.<br><span class="msat-award"><small>WIN UP TO</small>90<sup>%</sup></span>
+<div class="msat-kicker">{{ ($cmsValues['f001'] ?? $cmsDefaults['f001']['default']) }}</div>
+<h1>{{ ($cmsValues['f002'] ?? $cmsDefaults['f002']['default']) }}<br>{{ ($cmsValues['f003'] ?? $cmsDefaults['f003']['default']) }}<br><span class="msat-award"><small>{{ ($cmsValues['f004'] ?? $cmsDefaults['f004']['default']) }}</small>{{ ($cmsValues['f005'] ?? $cmsDefaults['f005']['default']) }}<sup>%</sup></span>
 </h1>
-<h2>Tuition fee scholarship for IIT JEE, NEET &amp; Foundation</h2>
-<p>Take the MSAT at our Liluah, Howrah campus or online. Benchmark your academic readiness, receive a personalized counseling report, and secure early-bird admission benefits.</p>
+<h2>{{ ($cmsValues['f006'] ?? $cmsDefaults['f006']['default']) }}</h2>
+<p>{{ ($cmsValues['f007'] ?? $cmsDefaults['f007']['default']) }}</p>
 <div class="msat-facts">
-<div><i class="fas fa-graduation-cap"></i><strong>Eligibility</strong><small>Moving to Classes 6–12 &amp; 12 Pass</small>
+<div><i class="fas fa-graduation-cap"></i><strong>{{ ($cmsValues['f008'] ?? $cmsDefaults['f008']['default']) }}</strong><small>{{ ($cmsValues['f009'] ?? $cmsDefaults['f009']['default']) }}</small>
 </div>
-<div><i class="fas fa-laptop"></i><strong>Test mode</strong><small>Offline &amp; Online</small>
+<div><i class="fas fa-laptop"></i><strong>{{ ($cmsValues['f010'] ?? $cmsDefaults['f010']['default']) }}</strong><small>{{ ($cmsValues['f011'] ?? $cmsDefaults['f011']['default']) }}</small>
 </div>
-<div><i class="fas fa-clock"></i><strong>Duration</strong><small>60 minutes</small>
+<div><i class="fas fa-clock"></i><strong>{{ ($cmsValues['f012'] ?? $cmsDefaults['f012']['default']) }}</strong><small>{{ ($cmsValues['f013'] ?? $cmsDefaults['f013']['default']) }}</small>
 </div>
 </div>
-<p class="msat-fee">Registration fee: Free / nominal, as applicable to the campaign. Confirm with our counselor.</p>
+<p class="msat-fee">{{ ($cmsValues['f014'] ?? $cmsDefaults['f014']['default']) }}</p>
 </div>
 <div class="msat-form" id="msat-register">
-<h2>Register for MSAT in 30 Seconds</h2>
-<p>Start your journey towards a scholarship.</p>
+<h2>{{ ($cmsValues['f015'] ?? $cmsDefaults['f015']['default']) }}</h2>
+<p>{{ ($cmsValues['f016'] ?? $cmsDefaults['f016']['default']) }}</p>
 <form method="post" action="{{ route('enquiry') }}" id="msatForm"> @csrf<input type="hidden" name="mail_from" value="MSAT 2027-28">
 <input type="hidden" name="page_url" value="<?= htmlspecialchars(url()->current(), ENT_QUOTES) ?>">
 <input type="hidden" name="std_class" id="msatClass">
 <input type="hidden" name="std_course" id="msatCourse">
-<label for="msatName">Student full name *</label>
-<input class="form-control" id="msatName" name="std_name" required maxlength="100" autocomplete="name" placeholder="Enter student name">
-<label for="msatPhone">Parent / student mobile number *</label>
-<input class="form-control" type="tel" id="msatPhone" name="std_ph" required pattern="[0-9]{10}" maxlength="10" inputmode="numeric" autocomplete="tel-national" placeholder="10-digit mobile number">
-<label for="msatTarget">Class &amp; target course *</label>
+<label for="msatName">{{ ($cmsValues['f019'] ?? $cmsDefaults['f019']['default']) }}</label>
+<input class="form-control" id="msatName" name="std_name" required maxlength="100" autocomplete="name" placeholder="{{ ($cmsValues['f020'] ?? $cmsDefaults['f020']['default']) }}">
+<label for="msatPhone">{{ ($cmsValues['f021'] ?? $cmsDefaults['f021']['default']) }}</label>
+<input class="form-control" type="tel" id="msatPhone" name="std_ph" required pattern="[0-9]{10}" maxlength="10" inputmode="numeric" autocomplete="tel-national" placeholder="{{ ($cmsValues['f022'] ?? $cmsDefaults['f022']['default']) }}">
+<label for="msatTarget">{{ ($cmsValues['f023'] ?? $cmsDefaults['f023']['default']) }}</label>
 <select class="form-select" id="msatTarget" required>
-<option value="">Select class &amp; target course</option><?php foreach ([['6–8','Foundation'],['9–10','Foundation'],['11','IIT JEE'],['11','NEET'],['12/Repeater','IIT JEE'],['12/Repeater','NEET']] as $opt): ?><option value="<?= htmlspecialchars(implode('|',$opt)) ?>">Class <?= htmlspecialchars(implode(' — ',$opt)) ?></option><?php endforeach; ?></select>
-<button class="msat-btn" type="submit">Register Now &amp; Request Sample Paper <i class="fas fa-arrow-right"></i>
-</button><small class="msat-note">Our academic counselor will call you with your exam slot. By registering, you agree to be contacted about MSAT. <a href="privacy-policy.php">Privacy policy</a>.</small>
+<option value="">{{ ($cmsValues['f024'] ?? $cmsDefaults['f024']['default']) }}</option><?php foreach ([['6–8','Foundation'],['9–10','Foundation'],['11','IIT JEE'],['11','NEET'],['12/Repeater','IIT JEE'],['12/Repeater','NEET']] as $opt): ?><option value="<?= htmlspecialchars(implode('|',$opt)) ?>">Class <?= htmlspecialchars(implode(' — ',$opt)) ?></option><?php endforeach; ?></select>
+<button class="msat-btn" type="submit">{{ ($cmsValues['f026'] ?? $cmsDefaults['f026']['default']) }} <i class="fas fa-arrow-right"></i>
+</button><small class="msat-note">{{ ($cmsValues['f027'] ?? $cmsDefaults['f027']['default']) }} <a href="{{ ($cmsValues['f113'] ?? $cmsDefaults['f113']['default']) }}">{{ ($cmsValues['f028'] ?? $cmsDefaults['f028']['default']) }}</a>.</small>
 </form>
 </div>
 </div>
@@ -48,21 +52,21 @@ echo view('site.common.msat_header', get_defined_vars())->render();
 </section>
 <section class="msat-section">
 <div class="container">
-<div class="msat-heading"><span>REWARD YOUR POTENTIAL</span>
-<h2>MSAT Merit Scholarship Structure</h2>
-<p>Your performance can unlock tuition fee savings and academic benefits.</p>
+<div class="msat-heading"><span>{{ ($cmsValues['f029'] ?? $cmsDefaults['f029']['default']) }}</span>
+<h2>{{ ($cmsValues['f030'] ?? $cmsDefaults['f030']['default']) }}</h2>
+<p>{{ ($cmsValues['f031'] ?? $cmsDefaults['f031']['default']) }}</p>
 </div>
-<div class="msat-slabs"><?php foreach ([["90%","Top 5% Scorers","Priority Batch Allocation + Printed Study Kit"],["75%","Top 6% – 15% Scorers","1-on-1 Academic Roadmap Session with Senior Faculty"],["50%","Top 16% – 30% Scorers","Free All-India / Campus Test Series Access"],["25%","All Qualifying Students","Detailed Subject-Wise Diagnostic Scorecard"]] as $i=>$slab): ?><article class="msat-slab"><span class="slab-index">0<?= $i+1 ?> / MERIT</span><small>UP TO</small><strong><?= $slab[0] ?></strong><span class="slab-waiver">TUITION FEE WAIVER</span>
-<h3><?= $slab[1] ?></h3>
-<p><?= $slab[2] ?></p>
+<div class="msat-slabs"><?php foreach ([[($cmsValues['f032'] ?? $cmsDefaults['f032']['default']),($cmsValues['f033'] ?? $cmsDefaults['f033']['default']),($cmsValues['f034'] ?? $cmsDefaults['f034']['default'])],[($cmsValues['f035'] ?? $cmsDefaults['f035']['default']),($cmsValues['f036'] ?? $cmsDefaults['f036']['default']),($cmsValues['f037'] ?? $cmsDefaults['f037']['default'])],[($cmsValues['f038'] ?? $cmsDefaults['f038']['default']),($cmsValues['f039'] ?? $cmsDefaults['f039']['default']),($cmsValues['f040'] ?? $cmsDefaults['f040']['default'])],[($cmsValues['f041'] ?? $cmsDefaults['f041']['default']),($cmsValues['f042'] ?? $cmsDefaults['f042']['default']),($cmsValues['f043'] ?? $cmsDefaults['f043']['default'])]] as $i=>$slab): ?><article class="msat-slab"><span class="slab-index">{{ ($cmsValues['f044'] ?? $cmsDefaults['f044']['default']) }}<?= $i+1 ?> {{ ($cmsValues['f045'] ?? $cmsDefaults['f045']['default']) }}</span><small>{{ ($cmsValues['f046'] ?? $cmsDefaults['f046']['default']) }}</small><strong><?= htmlspecialchars($slab[0], ENT_QUOTES, "UTF-8") ?></strong><span class="slab-waiver">{{ ($cmsValues['f047'] ?? $cmsDefaults['f047']['default']) }}</span>
+<h3><?= htmlspecialchars($slab[1], ENT_QUOTES, "UTF-8") ?></h3>
+<p><?= htmlspecialchars($slab[2], ENT_QUOTES, "UTF-8") ?></p>
 </article><?php endforeach; ?></div>
 <div class="table-responsive msat-table visually-hidden">
 <table class="table align-middle mb-0">
 <thead>
-<tr><th>MSAT Score / Rank Bracket</th><th>Tuition Fee Waiver</th><th>Additional Academic Benefits</th>
+<tr><th>{{ ($cmsValues['f048'] ?? $cmsDefaults['f048']['default']) }}</th><th>{{ ($cmsValues['f049'] ?? $cmsDefaults['f049']['default']) }}</th><th>{{ ($cmsValues['f050'] ?? $cmsDefaults['f050']['default']) }}</th>
 </tr>
 </thead>
-<tbody><?php foreach ([['Top 5% Scorers','90%','Priority Batch Allocation + Printed Study Kit'],['Top 6% – 15% Scorers','75%','1-on-1 Academic Roadmap Session with Senior Faculty'],['Top 16% – 30% Scorers','50%','Free All-India / Campus Test Series Access'],['All Qualifying Students','25%','Detailed Subject-Wise Diagnostic Scorecard']] as $r): ?><tr><th scope="row"><?= $r[0] ?></th><td><strong class="msat-discount">Up to <?= $r[1] ?></strong></td><td><?= $r[2] ?></td>
+<tbody><?php foreach ([[($cmsValues['f033'] ?? $cmsDefaults['f033']['default']),($cmsValues['f032'] ?? $cmsDefaults['f032']['default']),($cmsValues['f034'] ?? $cmsDefaults['f034']['default'])],[($cmsValues['f036'] ?? $cmsDefaults['f036']['default']),($cmsValues['f035'] ?? $cmsDefaults['f035']['default']),($cmsValues['f037'] ?? $cmsDefaults['f037']['default'])],[($cmsValues['f039'] ?? $cmsDefaults['f039']['default']),($cmsValues['f038'] ?? $cmsDefaults['f038']['default']),($cmsValues['f040'] ?? $cmsDefaults['f040']['default'])],[($cmsValues['f042'] ?? $cmsDefaults['f042']['default']),($cmsValues['f041'] ?? $cmsDefaults['f041']['default']),($cmsValues['f043'] ?? $cmsDefaults['f043']['default'])]] as $r): ?><tr><th scope="row"><?= htmlspecialchars($r[0], ENT_QUOTES, "UTF-8") ?></th><td><strong class="msat-discount">{{ ($cmsValues['f063'] ?? $cmsDefaults['f063']['default']) }} <?= htmlspecialchars($r[1], ENT_QUOTES, "UTF-8") ?></strong></td><td><?= htmlspecialchars($r[2], ENT_QUOTES, "UTF-8") ?></td>
 </tr><?php endforeach; ?></tbody>
 </table>
 </div>
@@ -70,12 +74,12 @@ echo view('site.common.msat_header', get_defined_vars())->render();
 </section>
 <section class="msat-section msat-tint">
 <div class="container">
-<div class="msat-heading"><span>THREE SIMPLE STEPS</span>
-<h2>How MSAT Works</h2>
+<div class="msat-heading"><span>{{ ($cmsValues['f064'] ?? $cmsDefaults['f064']['default']) }}</span>
+<h2>{{ ($cmsValues['f065'] ?? $cmsDefaults['f065']['default']) }}</h2>
 </div>
-<div class="row g-4 msat-track"><?php foreach ([['Quick Registration','Fill out the 3-field form above and choose your preferred exam date and mode (Offline or Online).'],['60-Minute Diagnostic Test','Attempt objective questions based strictly on your current class NCERT Science, Maths & Mental Ability.'],['Counseling & Enrollment','Receive your detailed scorecard, meet our senior faculty in Liluah, and claim your fee waiver.']] as $i=>$r): ?><div class="col-md-4">
+<div class="row g-4 msat-track"><?php foreach ([[($cmsValues['f066'] ?? $cmsDefaults['f066']['default']),($cmsValues['f067'] ?? $cmsDefaults['f067']['default'])],[($cmsValues['f068'] ?? $cmsDefaults['f068']['default']),($cmsValues['f069'] ?? $cmsDefaults['f069']['default'])],[($cmsValues['f070'] ?? $cmsDefaults['f070']['default']),($cmsValues['f071'] ?? $cmsDefaults['f071']['default'])]] as $i=>$r): ?><div class="col-md-4">
 <article class="msat-card">
-<div class="msat-number">0<?= $i+1 ?></div>
+<div class="msat-number">{{ ($cmsValues['f072'] ?? $cmsDefaults['f072']['default']) }}<?= $i+1 ?></div>
 <h3><?= htmlspecialchars($r[0]) ?></h3>
 <p><?= htmlspecialchars($r[1]) ?></p>
 </article>
@@ -84,33 +88,33 @@ echo view('site.common.msat_header', get_defined_vars())->render();
 </section>
 <section class="msat-section">
 <div class="container">
-<div class="msat-heading"><span>CHOOSE YOUR PATH</span>
-<h2>Courses Covered Under MSAT</h2>
+<div class="msat-heading"><span>{{ ($cmsValues['f073'] ?? $cmsDefaults['f073']['default']) }}</span>
+<h2>{{ ($cmsValues['f074'] ?? $cmsDefaults['f074']['default']) }}</h2>
 </div>
-<div class="row g-4"><?php foreach ([['fa-book-open','Foundation','Classes 6–10 | CBSE & ICSE','Strong fundamentals in Physics, Chemistry, Mathematics, Biology, English & SST alongside Olympiad (NSEJS & IOQM) readiness.'],['fa-atom','IIT JEE','Class 11, 12 & Repeater','2-Year Nurture, 1-Year Enthuse & Dropper batches engineered for JEE Main & Advanced success.'],['fa-stethoscope','NEET-UG','Class 11, 12 & Repeater','NCERT-focused Biology, Physics & Chemistry mastery with intensive OMR mock test drills.']] as $r): ?><div class="col-md-4">
+<div class="row g-4"><?php foreach ([['fa-book-open',($cmsValues['f075'] ?? $cmsDefaults['f075']['default']),($cmsValues['f076'] ?? $cmsDefaults['f076']['default']),($cmsValues['f077'] ?? $cmsDefaults['f077']['default'])],['fa-atom',($cmsValues['f078'] ?? $cmsDefaults['f078']['default']),($cmsValues['f079'] ?? $cmsDefaults['f079']['default']),($cmsValues['f080'] ?? $cmsDefaults['f080']['default'])],['fa-stethoscope',($cmsValues['f081'] ?? $cmsDefaults['f081']['default']),($cmsValues['f082'] ?? $cmsDefaults['f082']['default']),($cmsValues['f083'] ?? $cmsDefaults['f083']['default'])]] as $r): ?><div class="col-md-4">
 <article class="msat-card msat-course"><i class="fas <?= $r[0] ?>"></i>
-<h3><?= $r[1] ?></h3><strong><?= htmlspecialchars($r[2]) ?></strong>
-<p><?= htmlspecialchars($r[3]) ?></p><a href="#msat-register">Apply for MSAT →</a>
+<h3><?= htmlspecialchars($r[1], ENT_QUOTES, "UTF-8") ?></h3><strong><?= htmlspecialchars($r[2]) ?></strong>
+<p><?= htmlspecialchars($r[3]) ?></p><a href="#msat-register">{{ ($cmsValues['f085'] ?? $cmsDefaults['f085']['default']) }}</a>
 </article>
 </div><?php endforeach; ?></div>
 </div>
 </section>
 <section class="msat-section msat-tint">
 <div class="container">
-<div class="msat-heading"><span>YOUR QUESTIONS ANSWERED</span>
-<h2>Frequently Asked Questions</h2>
+<div class="msat-heading"><span>{{ ($cmsValues['f086'] ?? $cmsDefaults['f086']['default']) }}</span>
+<h2>{{ ($cmsValues['f087'] ?? $cmsDefaults['f087']['default']) }}</h2>
 </div>
 <div class="msat-faq-layout">
-<aside><span>LET’S TALK</span>
-<h3>Every question matters.</h3>
-<p>Our academic counselors are here to help you plan your next step.</p><a class="msat-btn" href="tel:+919163315008">Talk to a counselor</a>
+<aside><span>{{ ($cmsValues['f088'] ?? $cmsDefaults['f088']['default']) }}</span>
+<h3>{{ ($cmsValues['f089'] ?? $cmsDefaults['f089']['default']) }}</h3>
+<p>{{ ($cmsValues['f090'] ?? $cmsDefaults['f090']['default']) }}</p><a class="msat-btn" href="{{ ($cmsValues['f114'] ?? $cmsDefaults['f114']['default']) }}">{{ ($cmsValues['f091'] ?? $cmsDefaults['f091']['default']) }}</a>
 </aside>
-<div class="accordion msat-faq" id="msatFaq"><?php foreach ([['What is the syllabus for MSAT?','The test covers fundamental concepts from your previous/current school class (NCERT Science, Mathematics, and Logical Reasoning). No advanced coaching preparation is required.'],['Can my child take the test offline at the Howrah center?','Yes. Offline slots are conducted every Sunday at our campus: 241, 31, Grand Trunk Rd, Liluah, Howrah 711204. Online slots are also available.'],['Is there any negative marking?','For Classes 6–10, there is no negative marking. For Class 11, 12, and Repeater batches, standard JEE/NEET marking schemes apply so students get real exam experience.']] as $i=>$r): ?><div class="accordion-item">
+<div class="accordion msat-faq" id="msatFaq"><?php foreach ([[($cmsValues['f092'] ?? $cmsDefaults['f092']['default']),($cmsValues['f093'] ?? $cmsDefaults['f093']['default'])],[($cmsValues['f094'] ?? $cmsDefaults['f094']['default']),($cmsValues['f095'] ?? $cmsDefaults['f095']['default'])],[($cmsValues['f096'] ?? $cmsDefaults['f096']['default']),($cmsValues['f097'] ?? $cmsDefaults['f097']['default'])]] as $i=>$r): ?><div class="accordion-item">
 <h3 class="accordion-header" id="msatQ<?= $i ?>">
-<button class="accordion-button <?= $i ? 'collapsed':'' ?>" type="button" data-bs-toggle="collapse" data-bs-target="#msatA<?= $i ?>" aria-expanded="<?= $i ? 'false':'true' ?>" aria-controls="msatA<?= $i ?>"><?= $r[0] ?></button>
+<button class="accordion-button <?= $i ? 'collapsed':'' ?>" type="button" data-bs-toggle="collapse" data-bs-target="#msatA<?= $i ?>" aria-expanded="<?= $i ? 'false':'true' ?>" aria-controls="msatA<?= $i ?>"><?= htmlspecialchars($r[0], ENT_QUOTES, "UTF-8") ?></button>
 </h3>
 <div id="msatA<?= $i ?>" class="accordion-collapse collapse <?= $i ? '':'show' ?>" aria-labelledby="msatQ<?= $i ?>" data-bs-parent="#msatFaq">
-<div class="accordion-body"><?= $r[1] ?></div>
+<div class="accordion-body"><?= htmlspecialchars($r[1], ENT_QUOTES, "UTF-8") ?></div>
 </div>
 </div><?php endforeach; ?></div>
 </div>
@@ -118,11 +122,11 @@ echo view('site.common.msat_header', get_defined_vars())->render();
 </section>
 <section class="msat-cta">
 <div class="container">
-<h2>Take the first step towards your future.</h2>
-<p>Speak with our academic counselor or register for MSAT today.</p><a class="msat-btn" href="#msat-register">Register for MSAT</a> <a class="msat-outline" href="tel:+919163315008">Call 9163315008</a>
+<h2>{{ ($cmsValues['f106'] ?? $cmsDefaults['f106']['default']) }}</h2>
+<p>{{ ($cmsValues['f107'] ?? $cmsDefaults['f107']['default']) }}</p><a class="msat-btn" href="#msat-register">{{ ($cmsValues['f108'] ?? $cmsDefaults['f108']['default']) }}</a> <a class="msat-outline" href="{{ ($cmsValues['f115'] ?? $cmsDefaults['f115']['default']) }}">{{ ($cmsValues['f109'] ?? $cmsDefaults['f109']['default']) }}</a>
 </div>
 </section>
-<div class="msat-mobile"><a href="tel:+919163315008"><i class="fas fa-phone"></i> Call Counselor</a><a href="https://wa.me/919163315008?text=Hi%20Mentum%2C%20I%20want%20details%20about%20MSAT%20%26%20Admissions%20for%20Session%202027-28." target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> WhatsApp Us</a>
+<div class="msat-mobile"><a href="{{ ($cmsValues['f116'] ?? $cmsDefaults['f116']['default']) }}"><i class="fas fa-phone"></i> {{ ($cmsValues['f110'] ?? $cmsDefaults['f110']['default']) }}</a><a href="{{ ($cmsValues['f111'] ?? $cmsDefaults['f111']['default']) }}" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> {{ ($cmsValues['f112'] ?? $cmsDefaults['f112']['default']) }}</a>
 </div>
 </main><script>document.getElementById('msatForm').addEventListener('submit',function(){var v=document.getElementById('msatTarget').value.split('|');document.getElementById('msatClass').value=v[0];document.getElementById('msatCourse').value=v[1];});</script>
 <?php echo view('site.common.msat_footer', get_defined_vars())->render(); ?>
