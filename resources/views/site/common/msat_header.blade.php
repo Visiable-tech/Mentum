@@ -2,7 +2,9 @@
 <html lang="en">
 
 <head>
-@php($globalSite = \App\Support\WebsiteGlobal::settings())
+@php
+    $globalSite = \App\Support\WebsiteGlobal::settings();
+@endphp
 @php
 $cmsSeo = \App\Support\PageCms::seo();
 $pageTitle = ($cmsSeo['title'] ?? '') ?: ($pageTitle ?? null);

@@ -1,4 +1,6 @@
-@php($globalSite = \App\Support\WebsiteGlobal::settings())
+@php
+    $globalSite = \App\Support\WebsiteGlobal::settings();
+@endphp
 @include('site.common.cms-extra')
     <footer>
         <div class="container">
