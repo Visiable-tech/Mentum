@@ -1,0 +1,4 @@
+<?php
+use Illuminate\Support\Facades\Route;use App\Http\Controllers\ExamResultController as C;
+Route::prefix('admin/examinations/results')->middleware(['auth','can:exam.manage'])->group(function(){Route::get('/',[C::class,'index']);Route::get('{id}',[C::class,'detail'])->whereNumber('id');Route::post('{id}/calculate',[C::class,'calculate']);Route::post('{id}/evaluate/{qid}',[C::class,'evaluate']);Route::post('prepare/{id}',[C::class,'prepare'])->whereNumber('id')->middleware('throttle:6,1');Route::post('publish/{id}',[C::class,'publish'])->whereNumber('id');});
+Route::prefix('student/results')->middleware(\App\Http\Middleware\ExamStudentAccess::class)->group(function(){Route::get('/',[C::class,'student']);Route::get('{id}',[C::class,'show'])->whereNumber('id');Route::get('{id}/image/{file}',[C::class,'image'])->where('file','[a-f0-9-]+\.(png|jpg|webp)');});

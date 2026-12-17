@@ -38,6 +38,7 @@ return [
     */
 
     'guards' => [
+        'student' => ['driver'=>'session','provider'=>'exam_students'],
         'web' => [
             'driver' => 'session',
             'provider' => 'users',
@@ -62,6 +63,7 @@ return [
     */
 
     'providers' => [
+        'exam_students' => ['driver'=>'eloquent','model'=>\App\Models\ExamStudent::class],
         'users' => [
             'driver' => 'eloquent',
             'model' => env('AUTH_MODEL', User::class),

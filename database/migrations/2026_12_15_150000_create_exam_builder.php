@@ -1,0 +1,10 @@
+<?php
+use Illuminate\Database\Migrations\Migration;use Illuminate\Database\Schema\Blueprint;use Illuminate\Support\Facades\Schema;
+return new class extends Migration {
+public function up():void{
+Schema::create('exam_questions',function(Blueprint $t){$t->id();$t->foreignId('class_subject_id')->constrained('exam_class_subjects')->restrictOnDelete();$t->foreignId('chapter_id')->nullable()->constrained('exam_chapters')->restrictOnDelete();$t->string('title')->nullable();$t->string('type',30);$t->string('difficulty',15);$t->string('language',15);$t->longText('description');$t->longText('solution')->nullable();$t->string('numeric_answer')->nullable();$t->decimal('positive_marks',8,2);$t->decimal('negative_marks',8,2);$t->boolean('active')->default(false);$t->timestamps();});
+Schema::create('exam_question_options',function(Blueprint $t){$t->id();$t->foreignId('question_id')->constrained('exam_questions')->cascadeOnDelete();$t->longText('content');$t->boolean('correct');$t->unsignedInteger('position');});
+Schema::create('exam_papers',function(Blueprint $t){$t->id();$t->string('name');$t->foreignId('class_id')->constrained('exam_classes')->restrictOnDelete();$t->foreignId('type_id')->constrained('exam_types')->restrictOnDelete();$t->unsignedInteger('duration');$t->longText('instructions')->nullable();$t->string('status',15)->default('draft');$t->timestamps();});
+Schema::create('exam_sections',function(Blueprint $t){$t->id();$t->foreignId('paper_id')->constrained('exam_papers')->cascadeOnDelete();$t->string('name');$t->foreignId('subject_id')->constrained('exam_subjects')->restrictOnDelete();$t->unsignedInteger('position');});
+Schema::create('exam_paper_questions',function(Blueprint $t){$t->id();$t->foreignId('section_id')->constrained('exam_sections')->cascadeOnDelete();$t->foreignId('question_id')->constrained('exam_questions')->restrictOnDelete();$t->unsignedInteger('position');$t->decimal('positive_marks',8,2);$t->decimal('negative_marks',8,2);$t->json('snapshot');});}
+public function down():void{foreach(['paper_questions','sections','papers','question_options','questions'] as $n)Schema::dropIfExists('exam_'.$n);}};

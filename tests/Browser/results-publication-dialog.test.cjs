@@ -1,0 +1,16 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
+const blade=fs.readFileSync(path.resolve(__dirname,'../../resources/views/exam/results-admin.blade.php'),'utf8');
+const js=blade.match(/<script>([\s\S]*?)<\/script>/)[1];
+const events={},submitButton={disabled:false},btn={dataset:{url:'/admin/examinations/results/publish/1',name:'<Test Exam>',count:'12'},addEventListener:(k,fn)=>events[k]=fn};
+const controls={'publish-dialog':{showModal(){this.open=true},close(){this.open=false}},'publish-form':{querySelector:()=>submitButton,addEventListener:(k,fn)=>events[k]=fn},'publish-name':{},'publish-count':{},'publish-cancel':{}};
+vm.runInNewContext(js,{document:{getElementById:id=>controls[id],querySelectorAll:()=>[btn]},confirm:()=>false});
+events.click();
+assert.equal(controls['publish-form'].action,btn.dataset.url);
+assert.equal(controls['publish-name'].textContent,'<Test Exam>');
+assert.equal(controls['publish-count'].textContent,'12');
+assert.equal(controls['publish-dialog'].open,true);
+controls['publish-cancel'].onclick();
+assert.equal(controls['publish-dialog'].open,false);
+events.submit();
+assert.equal(submitButton.disabled,true);
+console.log('PASS: publication confirmation populates exact schedule, displays text safely, cancels and prevents duplicate submission.');

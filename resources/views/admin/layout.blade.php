@@ -53,6 +53,7 @@
 <small>INSIGHTS</small><a href="{{ url('/admin/analytics') }}">Visitor analytics</a>
 @endif
 @endif
+@include('exam.sidebar')
 </nav>
 </aside>
 <main>

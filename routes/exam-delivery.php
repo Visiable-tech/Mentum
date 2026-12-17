@@ -1,0 +1,4 @@
+<?php
+use Illuminate\Support\Facades\Route;use App\Http\Controllers\ExamDeliveryController as C;
+Route::prefix('admin/examinations')->middleware(['auth','can:exam.manage'])->group(function(){Route::get('schedules',[C::class,'schedules']);Route::post('schedules',[C::class,'schedule']);});
+Route::prefix('student/tests')->middleware(\App\Http\Middleware\ExamStudentAccess::class)->group(function(){Route::get('/',[C::class,'tests']);Route::get('{id}/instructions',[C::class,'instructions']);Route::post('{id}/start',[C::class,'start']);Route::get('attempt/{id}',[C::class,'attempt']);Route::post('attempt/{id}/save',[C::class,'save'])->middleware('throttle:120,1');Route::post('attempt/{id}/submit',[C::class,'submit']);Route::get('attempt/{id}/image/{file}',[C::class,'image'])->where('file','[a-f0-9-]+\.(png|jpg|webp)');});

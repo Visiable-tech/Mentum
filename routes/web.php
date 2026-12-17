@@ -77,3 +77,5 @@ require __DIR__.'/publications.php';
 require __DIR__.'/courses.php';
 
 require __DIR__.'/page-cms.php';
+
+require __DIR__.'/examinations.php';

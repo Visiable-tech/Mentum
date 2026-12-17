@@ -1,0 +1,5 @@
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/summernote@0.8.20/dist/summernote-lite.min.css">
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script><script src="https://cdn.jsdelivr.net/npm/summernote@0.8.20/dist/summernote-lite.min.js"></script>
+<script>
+function initEditor(el){$(el).summernote({height:120,toolbar:[['style',['style']],['font',['bold','italic','underline','superscript','subscript','clear']],['para',['ul','ol','paragraph']],['insert',['table','picture']],['view',['fullscreen','codeview']]],callbacks:{onImageUpload:async function(files){for(const file of files){const fd=new FormData();fd.append('image',file);fd.append('_token',@json(csrf_token()));try{const r=await fetch(@json(url('/admin/examinations/editor-image')),{method:'POST',body:fd,headers:{Accept:'application/json'}});if(!r.ok)throw Error();const data=await r.json();$(el).summernote('insertImage',data.url);}catch(e){alert('Image upload failed. Use JPG, PNG or WEBP up to 5 MB.');}}}}});}
+</script>
