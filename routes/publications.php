@@ -2,8 +2,8 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PublicationController as P;
-Route::get('/blog',[P::class,'blog'])->name('publication.blog');
-Route::get('/blog/{slug}',[P::class,'article'])->name('publication.article');
+Route::get('/blog',[\App\Http\Controllers\MentumBlogController::class,'index'])->name('publication.blog');
+Route::get('/blog/{slug}',[\App\Http\Controllers\MentumBlogController::class,'article'])->name('publication.article');
 Route::get('/gallery',[P::class,'gallery'])->name('publication.gallery');
 Route::get('/gallery/{slug}',[P::class,'album'])->name('publication.album');
 Route::prefix('admin/publications')->middleware(['auth','can:cms.manage'])->group(function(){

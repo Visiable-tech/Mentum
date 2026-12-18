@@ -261,4 +261,6 @@ $new_date = $date->format('d M Y');
     
 
 
+@include('site.blog.home')
+
 <?php echo view('site.common.footer', get_defined_vars())->render();?>

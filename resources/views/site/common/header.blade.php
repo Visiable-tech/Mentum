@@ -40,14 +40,21 @@ if(isset($cmsSeo['index'])) $pageRobots = $cmsSeo['index'].', '.($cmsSeo['follow
 <meta property="og:description" content="{{ ($cmsSeo['og_description'] ?? '') ?: ($pageDescription ?? 'Mentum Education') }}">
 <link rel="canonical" href="{{ $pageCanonical ?? url()->current() }}">@if(!empty($cmsSeo['keywords']))<meta name="keywords" content="{{ $cmsSeo['keywords'] }}">@else<meta name="keywords" content="best iit jee coaching institute in Howrah, best neet coaching in howrah, best iit jee coaching in howrah, best iit jee institute in Howrah, top iit jee coaching ranking in Howrah, best iit jee engineering coaching in Howrah, coaching institute in Howrah for jee main, coaching institute in Howrah for jee advanced, coaching institute in Howrah for aiims, iit jee coaching in Howrah, neet coaching centre in Howrah, aipmt coaching centre in howrah, aiims coaching centre in howrah, iit coaching centres near me, best neet coaching near me, best study material for iit jee, best coaching for jee near me">@endif
 @if(!empty($cmsSeo['schema']))<script type="application/ld+json">{!! json_encode(json_decode($cmsSeo['schema']), JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT|JSON_UNESCAPED_SLASHES) !!}</script>@endif
-<meta property="og:type" content="website">
+<meta property="og:type" content="{{ $pageOgType ?? 'website' }}">
 <meta property="og:url" content="{{ $pageCanonical }}">
 <meta property="og:site_name" content="Mentum">
-<meta property="og:image" content="{{ ($cmsSeo['og_image'] ?? '') ?: asset('images/mentum-logo.png') }}">
+<meta property="og:image" content="{{ ($cmsSeo['og_image'] ?? '') ?: (!empty($pageOgImage) ? $pageOgImage : asset('images/mentum-logo.png')) }}">
 <meta name="twitter:card" content="{{ $cmsSeo['twitter_card'] ?? 'summary_large_image' }}">
 <meta name="twitter:title" content="{{ ($cmsSeo['twitter_title'] ?? '') ?: (($cmsSeo['og_title'] ?? '') ?: ($pageTitle ?? 'Mentum Howrah')) }}">
 <meta name="twitter:description" content="{{ ($cmsSeo['twitter_description'] ?? '') ?: (($cmsSeo['og_description'] ?? '') ?: ($pageDescription ?? 'Mentum Education')) }}">
-<meta name="twitter:image" content="{{ ($cmsSeo['og_image'] ?? '') ?: asset('images/mentum-logo.png') }}">
+<meta name="twitter:image" content="{{ ($cmsSeo['og_image'] ?? '') ?: (!empty($pageOgImage) ? $pageOgImage : asset('images/mentum-logo.png')) }}">
+{{-- mentum-blog-head --}}
+@if(request()->path() === '/')
+    <link rel="stylesheet" href="{{ asset('css/mentum-blog.css') }}">
+@endif
+@if(!empty($pageStructuredData))
+    <script type="application/ld+json">{!! json_encode($pageStructuredData, JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT|JSON_UNESCAPED_SLASHES) !!}</script>
+@endif
 </head>
 
 <body>@if(session('success'))<div class="alert alert-success">{{ session('success') }}</div>@endif @if($errors->any())<div class="alert alert-danger">{{ $errors->first() }}</div>@endif
