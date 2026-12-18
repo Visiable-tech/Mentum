@@ -1,0 +1,67 @@
+/* Phase 13A: sticky article navigation, scoped to the existing blog detail layout. */
+.mb-article-page {
+    /* Safe fallback; the script aligns this with the actual fixed site header. */
+    --mb-toc-offset: 104px;
+}
+
+.mb-article-page .mb-prose :is(h2,h3,h4,h5)[id] {
+    scroll-margin-top: calc(var(--mb-toc-offset) + 12px);
+}
+
+@media (min-width: 768px) {
+    .mb-article-page .mb-sidebar {
+        position: sticky;
+        top: var(--mb-toc-offset);
+        align-self: start;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        max-height: calc(100vh - var(--mb-toc-offset) - 16px);
+        max-height: calc(100dvh - var(--mb-toc-offset) - 16px);
+        overflow-y: auto;
+        overflow-x: hidden;
+        scrollbar-width: thin;
+        scrollbar-color: #9cb4d0 transparent;
+    }
+
+    /* The entire right column stays accessible, including admission enquiry. */
+    .mb-article-page .mb-sidebar > * {
+        flex: 0 0 auto;
+        min-width: 0;
+    }
+}
+
+.mb-article-page .mb-toc-box .mb-toc a,
+.mb-article-page .mb-mobile-toc .mb-toc a {
+    border-radius: 6px;
+    padding-left: 9px;
+    padding-right: 9px;
+    transition: background-color .18s ease, color .18s ease;
+}
+
+.mb-article-page .mb-toc li.mb-toc-sub a {
+    padding-left: 20px;
+}
+
+.mb-article-page .mb-toc-box .mb-toc a:hover,
+.mb-article-page .mb-toc-box .mb-toc a.is-current {
+    background-color: rgba(255, 255, 255, .12);
+    text-decoration: none;
+}
+
+.mb-article-page .mb-toc-box .mb-toc a.is-current {
+    color: #ffce9f;
+    box-shadow: inset 3px 0 #ff9a45;
+    font-weight: 650;
+}
+
+.mb-article-page .mb-mobile-toc .mb-toc a.is-current {
+    background: #e5eef9;
+    color: #083b77;
+    box-shadow: inset 3px 0 #e65b00;
+    font-weight: 650;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mb-article-page .mb-toc a { transition: none; }
+}

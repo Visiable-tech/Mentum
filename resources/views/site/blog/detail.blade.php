@@ -33,6 +33,7 @@
     'pageOgImage' => $articleCover,
     'pageStructuredData' => $articleSchema,
 ])
+<link rel="stylesheet" href="{{ asset('css/mentum-blog-toc.css') }}?v=13a">
 <main class="mb-scope mb-article-page">
     <section class="mb-banner mb-banner-small">
         <div class="container">
@@ -102,4 +103,7 @@
         @endif
     </div>
 </main>
+@if(!empty($articleContent['toc']))
+    <script src="{{ asset('js/mentum-blog-toc.js') }}?v=13a" defer></script>
+@endif
 @include('site.common.footer')
