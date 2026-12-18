@@ -55,6 +55,17 @@ if(isset($cmsSeo['index'])) $pageRobots = $cmsSeo['index'].', '.($cmsSeo['follow
 @if(!empty($pageStructuredData))
     <script type="application/ld+json">{!! json_encode($pageStructuredData, JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT|JSON_UNESCAPED_SLASHES) !!}</script>
 @endif
+
+
+
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K8F9FCS4"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+</script>
+
+<meta name="google-site-verification" content="ykTz41YThzNFXbtB_WVv2fmz7yrKcLBnCzTMZKhzLck" />
 </head>
 
 <body>@if(session('success'))<div class="alert alert-success">{{ session('success') }}</div>@endif @if($errors->any())<div class="alert alert-danger">{{ $errors->first() }}</div>@endif

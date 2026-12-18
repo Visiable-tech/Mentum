@@ -49,6 +49,17 @@ if(isset($cmsSeo['index'])) $pageRobots = $cmsSeo['index'].', '.($cmsSeo['follow
 <meta name="twitter:title" content="{{ ($cmsSeo['twitter_title'] ?? '') ?: (($cmsSeo['og_title'] ?? '') ?: ($pageTitle ?? 'Mentum Howrah')) }}">
 <meta name="twitter:description" content="{{ ($cmsSeo['twitter_description'] ?? '') ?: (($cmsSeo['og_description'] ?? '') ?: ($pageDescription ?? 'Mentum Education')) }}">
 <meta name="twitter:image" content="{{ ($cmsSeo['og_image'] ?? '') ?: asset('images/mentum-logo.png') }}">
+
+
+
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K8F9FCS4"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+</script>
+
+<meta name="google-site-verification" content="ykTz41YThzNFXbtB_WVv2fmz7yrKcLBnCzTMZKhzLck" />
 </head>
 
 <body>@if(session('success'))<div class="alert alert-success">{{ session('success') }}</div>@endif @if($errors->any())<div class="alert alert-danger">{{ $errors->first() }}</div>@endif
