@@ -230,7 +230,7 @@ $new_date = $date->format('d M Y');
 
     <link rel="stylesheet" href="{{ asset('css/howrah-centre.css') }}">
 <div class="hc mentum-home-classroom" style="padding-bottom:0"><div class="container">
-@include('site.common.classroom-courses')
+@include('site.classroom-programs.home')
 </div></div>
 
     @php($verifiedReviews=array_filter(\App\Support\WebsiteGlobal::settings()['testimonials'],fn($r)=>!empty($r['published'])))

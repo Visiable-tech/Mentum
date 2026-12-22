@@ -23,6 +23,7 @@
     <div class="blog-nav-items">
         @can('courses.view')<a href="{{ route('courses.index') }}">All Courses & Batches</a>@endcan
         @can('courses.manage')<a href="{{ route('courses.create') }}">Add New Course</a>@endcan
+        @can('courses.manage') @can('leads.view')<a href="{{ route('courses.registrations') }}">Classroom Registrations</a>@endcan @endcan
     </div>
 </details>
 @endcanany @can('leads.view')<a href="{{ url('/admin/leads') }}"><span class="nav-symbol">✉</span> Admission enquiries</a>@endcan @can('users.manage')<a href="{{ url('/admin/users') }}"><span class="nav-symbol">♙</span> Users & roles</a>@endcan  @can('cms.manage')<small>CONTENT MANAGEMENT</small>

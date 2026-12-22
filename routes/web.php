@@ -12,17 +12,14 @@ use Spatie\Permission\Models\Role;
 |--------------------------------------------------------------------------
 */
 $catalog = fn () => DB::table('batches')->where('active', true) ->pluck('content', 'slug')->map(fn ($value) => json_decode($value, true))->all();
-foreach (['' => 'index', 'about' => 'about', 'contact' => 'contact', 'msat' => 'msat', 'know-scholarship' => 'know-scholarship', 'classroom' => 'classroom'] as $url => $page) {
+foreach (['' => 'index', 'about' => 'about', 'contact' => 'contact', 'msat' => 'msat', 'know-scholarship' => 'know-scholarship'] as $url => $page) {
     Route::get('/'.$url, function () use ($page, $catalog) {
         return view('site.'.$page, ['catalogData' => $catalog()]);
     }
     );
     Route::permanentRedirect('/'.($url ?: 'index').'.php', '/'.$url);
 }
-Route::get('/classroom/{batch}', function (string $batch) use ($catalog) {
-    $data = $catalog(); abort_unless(isset($data[$batch]), 404); return view('site.batch-details', ['catalogData' => $data, 'batchSlug' => $batch]);
-}
-)->name('classroom.batch');
+require __DIR__.'/classroom-programs.php';
 Route::get('/batch-details.php', function (Request $request) use ($catalog) {
     $batch = $request->query('batch'); abort_unless(is_string($batch) && isset($catalog()[$batch]), 404); return redirect()->route('classroom.batch', ['batch' => $batch], 301);
 }

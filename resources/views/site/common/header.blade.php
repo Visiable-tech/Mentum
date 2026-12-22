@@ -66,6 +66,9 @@ gtag('js', new Date());
 </script>
 
 <meta name="google-site-verification" content="ykTz41YThzNFXbtB_WVv2fmz7yrKcLBnCzTMZKhzLck" />
+{{-- mentum-classroom-head --}}
+<link rel="stylesheet" href="{{ asset('css/mentum-classroom.css') }}?v=14d">
+<script src="{{ asset('js/mentum-classroom.js') }}?v=14d" defer></script>
 </head>
 
 <body>@if(session('success'))<div class="alert alert-success">{{ session('success') }}</div>@endif @if($errors->any())<div class="alert alert-danger">{{ $errors->first() }}</div>@endif
@@ -84,7 +87,9 @@ gtag('js', new Date());
                     <ul class="links">
 @php($seenGroups=[])
 @foreach($globalSite['header_links'] as $link)
-@if(empty($link['group']))<li><a href="{{ $link['url'] }}">{{ $link['label'] }}</a></li>
+@if(empty($link['group']) && in_array(rtrim(parse_url($link['url'],PHP_URL_PATH)??'','/'),['/classroom','/classroom.php'],true))
+    @include('site.classroom-programs.nav')
+@elseif(empty($link['group']))<li><a href="{{ $link['url'] }}">{{ $link['label'] }}</a></li>
 @elseif(!in_array($link['group'],$seenGroups,true))
 @php($seenGroups[]=$link['group'])
 <li><a href="#" class="js-arrow">{{ $link['group'] }} <i class="bx bxs-chevron-down arrow"></i></a><ul class="js-sub-menu sub-menu">

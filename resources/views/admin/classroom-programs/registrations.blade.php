@@ -1,0 +1,17 @@
+@extends('admin.layout')
+@section('content')
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3"><div><h1>Classroom registrations</h1><p class="text-secondary">Admission requests — no online payments collected.</p></div><a class="btn btn-outline-primary" href="{{ route('courses.index') }}">All programmes</a></div>
+<div class="card p-3">
+    <form method="get" class="row g-2 mb-3"><div class="col-md-6"><input class="form-control" name="q" value="{{ request('q') }}" placeholder="Search student, mobile or reference"></div><div class="col-md-4"><select class="form-select" name="status"><option value="">All statuses</option>@foreach(['pending','contacted','confirmed','cancelled'] as $s)<option value="{{ $s }}" @selected(request('status')===$s)>{{ ucfirst($s) }}</option>@endforeach</select></div><div class="col-md-2"><button class="btn btn-outline-primary w-100">Filter</button></div></form>
+    <div class="table-responsive"><table class="table table-hover align-middle"><thead><tr><th>Student</th><th>Programme</th><th>Fee snapshot</th><th>Submitted</th><th>Status / details</th></tr></thead><tbody>
+    @forelse($rows as $r)
+        @php($fee=json_decode($r->fee_snapshot??'null',true))
+        <tr><td><strong>{{ $r->student_name }}</strong><br>{{ $r->mobile }}<br><small>{{ $r->email }}</small></td><td>{{ $r->program }}<br><small>{{ $r->session_label }}</small></td><td>@if($fee){{ \App\Support\ClassroomPrograms::money($fee['total_paise']) }}<br><small>{{ $fee['label'] }}</small>@else Pending fee confirmation @endif</td><td>{{ \Illuminate\Support\Carbon::parse($r->created_at)->format('d M Y') }}</td><td>
+            <form method="post" class="d-flex gap-1" action="{{ route('courses.registration.status',$r->id) }}">@csrf<select class="form-select form-select-sm" name="status" aria-label="Registration status">@foreach(['pending','contacted','confirmed','cancelled'] as $s)<option value="{{ $s }}" @selected($r->status===$s)>{{ ucfirst($s) }}</option>@endforeach</select><button class="btn btn-sm btn-primary">Save</button></form>
+            <details class="mt-2"><summary>View details</summary><dl class="small mt-2"><dt>Reference</dt><dd>{{ $r->reference }}</dd><dt>Guardian number</dt><dd>{{ $r->guardian_mobile ?: '—' }}</dd><dt>Gender / DOB</dt><dd>{{ $r->gender ?: '—' }} / {{ $r->dob ?: '—' }}</dd><dt>Board / medium</dt><dd>{{ $r->board }} / {{ $r->medium }}</dd><dt>Centre / mode</dt><dd>{{ $r->centre }} / {{ $r->mode }}</dd><dt>City / State</dt><dd>{{ $r->city }}, {{ $r->state }}</dd>@if($fee)<dt>Fee breakdown</dt><dd>Admission {{ \App\Support\ClassroomPrograms::money($fee['admission_paise']) }} · Tuition {{ \App\Support\ClassroomPrograms::money($fee['tuition_paise']) }} · Registration {{ \App\Support\ClassroomPrograms::money($fee['registration_paise']) }} @if(!empty($fee['coupon'])) · Coupon {{ $fee['coupon'] }}: −{{ \App\Support\ClassroomPrograms::money($fee['discount_paise']) }} @endif</dd>@endif</dl></details>
+        </td></tr>
+    @empty<tr><td colspan="5">No registration requests found.</td></tr>@endforelse
+    </tbody></table></div>
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2"><span class="text-secondary">Showing {{ $rows->firstItem()??0 }}–{{ $rows->lastItem()??0 }} of {{ $rows->total() }} registrations</span>{{ $rows->links('pagination::bootstrap-5') }}</div>
+</div>
+@endsection
