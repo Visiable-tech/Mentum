@@ -27,14 +27,14 @@ class ClassroomProgramAdminController extends Controller
         if (!$entry) { $p['title']=''; $p['class']=''; $p['exam']=''; $p['description']=''; $p['tagline']=''; }
         $fees=$entry ? Programs::fees((int)$id,false)->map(fn($f)=>['id'=>$f->id,'label'=>$f->label,'session_label'=>$f->session_label,
             'admission'=>$f->admission_paise/100,'tuition'=>$f->tuition_paise/100,'registration'=>$f->registration_paise/100,'notes'=>$f->notes,'approved'=>(int)$f->approved])->all() : [];
-        $dates=$entry ? Programs::dates((int)$id,false)->map(fn($d)=>(array)$d)->all() : [];
         $coupons=$entry ? DB::table('classroom_coupons')->where('batch_id',$id)->orderBy('id')->get()->map(fn($c)=>['id'=>$c->id,'code'=>$c->code,'discount'=>$c->discount_paise/100,'valid_until'=>$c->valid_until,'active'=>(int)$c->active])->all() : [];
-        return view('admin.classroom-programs.form',compact('entry','p','fees','dates','coupons'));
+        return view('admin.classroom-programs.form',compact('entry','p','fees','coupons'));
     }
 
     public function save(Request $r,$id=null) {
         $entry=$id ? DB::table('batches')->where('id',$id)->first() : null;
         abort_if($id && !$entry,404);
+        if (!$r->boolean('fee_rows_complete')) return back()->withErrors(['fees'=>'The form submission was incomplete. Reopen the programme editor and try again. No data was saved.']);
         $rules=[
             'slug'=>['required','regex:/^[a-z0-9][a-z0-9_-]*$/D','max:120','not_in:registration',Rule::unique('batches','slug')->ignore($id)],
             'title'=>'required|string|max:255','exam'=>['required',Rule::in(Programs::STREAMS)],'class'=>['required',Rule::in(Programs::CLASSES)],
@@ -45,10 +45,8 @@ class ClassroomProgramAdminController extends Controller
             'hero_upload'=>'nullable|image|mimes:jpg,jpeg,png,webp|max:5120','planner_url'=>'nullable|string|max:1000',
             'planner_intro'=>'nullable|string|max:3000','fee_notes'=>'nullable|string|max:3000','teaching_intro'=>'nullable|string|max:3000',
             'digital_intro'=>'nullable|string|max:3000','scholarship_title'=>'nullable|string|max:150','scholarship_text'=>'nullable|string|max:1000',
-            'fees'=>'nullable|array|max:30','fees.*.id'=>'nullable|integer','fees.*.label'=>'required|string|max:150','fees.*.session_label'=>'nullable|string|max:40',
+            'fee_rows_complete'=>'required|in:1','fees'=>'nullable|array|max:30','fees.*.id'=>'nullable|integer','fees.*.label'=>'required|string|max:150','fees.*.session_label'=>'nullable|string|max:40',
             'fees.*.notes'=>'nullable|string|max:1000','fees.*.approved'=>'required|boolean',
-            'dates'=>'nullable|array|max:40','dates.*.id'=>'nullable|integer','dates.*.label'=>'required|string|max:150','dates.*.starts_on'=>'required|date_format:Y-m-d',
-            'dates.*.session_label'=>'nullable|string|max:40','dates.*.active'=>'required|boolean',
             'coupons'=>'nullable|array|max:30','coupons.*.id'=>'nullable|integer','coupons.*.code'=>'required|string|max:40|regex:/^[A-Za-z0-9_-]+$/D',
             'coupons.*.discount'=>'required|numeric|min:0.01|max:10000000|regex:/^\d+(?:\.\d{1,2})?$/D','coupons.*.valid_until'=>'nullable|date_format:Y-m-d','coupons.*.active'=>'required|boolean',
         ];
@@ -105,9 +103,8 @@ class ClassroomProgramAdminController extends Controller
                 'batch_id'=>$id,'code'=>strtoupper($coupon['code']),'discount_paise'=>(int)round((float)$coupon['discount']*100),
                 'valid_until'=>$coupon['valid_until']??null,'active'=>(bool)$coupon['active'],'created_at'=>now(),'updated_at'=>now(),
             ]);
-            $this->syncRows('classroom_batch_dates',$id,$d['dates']??[],fn($f)=>['label'=>$f['label'],'starts_on'=>$f['starts_on'],'session_label'=>$f['session_label']??null,'active'=>(bool)$f['active']]);
         });
-        return redirect()->route('courses.index')->with('success','Programme saved.');
+        return redirect()->route('courses.index')->with('success','Programme saved. Published fee rows are visible on the website.');
     }
 
     private function syncRows(string $table,int $id,array $rows,callable $map): void {
@@ -116,7 +113,7 @@ class ClassroomProgramAdminController extends Controller
             $values=$map($row)+['updated_at'=>now()];
             if(!empty($row['id'])) {
                 $key=(int)$row['id'];
-                if(in_array($key,$keep,true) || !DB::table($table)->where('batch_id',$id)->where('id',$key)->exists()) throw ValidationException::withMessages(['rows'=>'A fee or batch date row is invalid. Reload the programme.']);
+                if(in_array($key,$keep,true) || !DB::table($table)->where('batch_id',$id)->where('id',$key)->exists()) throw ValidationException::withMessages(['rows'=>'A fee row is invalid. Reload the programme.']);
                 DB::table($table)->where('batch_id',$id)->where('id',$key)->update($values);
             } else $key=DB::table($table)->insertGetId($values+['batch_id'=>$id,'created_at'=>now()]);
             $keep[]=$key;

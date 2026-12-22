@@ -33,7 +33,7 @@
     </section>
     <div class="mc-section-nav">
         <div class="container mc-section-links" role="navigation" aria-label="Programme sections">
-            <a href="#mc-overview" class="active" aria-current="location">Overview</a><a href="#mc-planner">Planner</a><a href="#mc-fees">Fees &amp; batches</a><a href="#mc-teaching">Teaching</a><a href="#mc-digital">Learning support</a><a href="#mc-results">Results &amp; reviews</a><a href="#mc-faqs">FAQs</a>
+            <a href="#mc-overview" class="active" aria-current="location">Overview</a><a href="#mc-planner">Planner</a><a href="#mc-fees">Course fees</a><a href="#mc-teaching">Teaching</a><a href="#mc-digital">Learning support</a><a href="#mc-results">Results &amp; reviews</a><a href="#mc-faqs">FAQs</a>
         </div>
     </div>
     <div class="container mc-content-layout mc-spaced">
@@ -49,24 +49,9 @@
                 <div class="mc-heading"><div><span class="mc-eyebrow">Academic plan</span><h2>Your learning roadmap</h2></div>@if(\App\Support\ClassroomPrograms::safeUrl($pr['planner_url']))<a class="mc-outline" href="{{ $pr['planner_url'] }}">View planner PDF →</a>@endif</div><p>{{ $pr['planner_intro'] }}</p>
                 @include('site.classroom-programs.rows',['items'=>$pr['planner']])
             </section>
-            <section class="mc-section" id="mc-fees">
-                <h2>Course fees &amp; upcoming batches</h2>
-                @if($fees->isEmpty())<div class="mc-empty">Contact the Mentum centre for the current programme fee structure.</div>
-                @else
-                <div class="mc-fees-grid">@foreach($fees as $f)
-                    <article class="mc-fee"><h3>{{ $f->label }}</h3>@if($f->session_label)<p>{{ $f->session_label }}</p>@endif
-                        <dl><dt>Admission fee</dt><dd>{{ \App\Support\ClassroomPrograms::money($f->admission_paise) }}</dd><dt>Tuition fee</dt><dd>{{ \App\Support\ClassroomPrograms::money($f->tuition_paise) }}</dd><dt>Registration fee</dt><dd>{{ \App\Support\ClassroomPrograms::money($f->registration_paise) }}</dd></dl>
-                        <div class="mc-fee-total"><span>Total</span><strong>{{ \App\Support\ClassroomPrograms::money(\App\Support\ClassroomPrograms::total($f)) }}</strong></div>
-                        @if($f->notes)<p>{{ $f->notes }}</p>@endif
-                        <a class="mc-primary" href="{{ route('classroom.registration',['program'=>$pr['slug'],'fee'=>$f->id]) }}">Register</a>
-                    </article>
-                @endforeach</div>
-                @endif
-                @if($pr['fee_notes'])<p class="mc-note">{{ $pr['fee_notes'] }}</p>@endif
-                <h3 class="mc-subheading">Upcoming batch dates</h3>
-                @forelse($dates as $date)
-                <div class="mc-date"><time datetime="{{ $date->starts_on }}">{{ \Illuminate\Support\Carbon::parse($date->starts_on)->format('d M Y') }}</time><div><strong>{{ $date->label }}</strong>@if($date->session_label)<p>{{ $date->session_label }}</p>@endif</div><a href="{{ route('classroom.registration',['program'=>$pr['slug']]) }}">Register →</a></div>
-                @empty <div class="mc-empty">New batch dates will be announced by the centre.</div> @endforelse
+            <section class="mc-section mc-course-fees" id="mc-fees">
+                <h2>Course fees</h2>
+                @include('site.classroom-programs.fees',['fees'=>$fees,'pr'=>$pr])
             </section>
             <section class="mc-section" id="mc-teaching"><h2>How we teach</h2><p>{{ $pr['teaching_intro'] }}</p>@include('site.classroom-programs.rows',['items'=>$pr['teaching']])</section>
             <section class="mc-section" id="mc-digital"><h2>Digital learning &amp; academic support</h2><p>{{ $pr['digital_intro'] }}</p>@include('site.classroom-programs.rows',['items'=>$pr['digital']])</section>

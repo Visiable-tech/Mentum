@@ -5,7 +5,7 @@
     @if($errors->any())<div class="alert alert-danger"><ul class="mb-0">@foreach($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>@endif
     <form method="post" id="mc-admin-form" enctype="multipart/form-data" action="{{ route('courses.save',[$entry?->id]) }}">
         @csrf
-        <div class="mc-admin-jump"><a href="#mc-basic">Programme</a><a href="#mc-highlights">Highlights</a><a href="#mc-planner-admin">Planner</a><a href="#mc-fees-admin">Fees / dates</a><a href="#mc-teaching-admin">Teaching &amp; digital</a><a href="#mc-results-admin">Results &amp; reviews</a><a href="#mc-faq-admin">FAQ / scholarship</a><a href="#mc-seo-admin">SEO</a></div>
+        <div class="mc-admin-jump"><a href="#mc-basic">Programme</a><a href="#mc-highlights">Highlights</a><a href="#mc-planner-admin">Planner</a><a href="#mc-fees-admin">Course fees</a><a href="#mc-teaching-admin">Teaching &amp; digital</a><a href="#mc-results-admin">Results &amp; reviews</a><a href="#mc-faq-admin">FAQ / scholarship</a><a href="#mc-seo-admin">SEO</a></div>
         <section class="card p-4 mb-3" id="mc-basic">
             <h2 class="h4 mb-3">Programme and banner</h2>
             <div class="row g-3">
@@ -25,12 +25,13 @@
         @php($sectionFields=[['Title / heading','text',true],['Description','rich'],['Image URL (optional)','text']])
         <section id="mc-highlights" class="card p-4 mb-3"><h2 class="h4">Course highlights</h2>@include('admin.classroom-programs.repeater',['name'=>'highlights','items'=>old('highlights',session()->hasOldInput()?[]:$p['highlights']),'fields'=>$sectionFields,'rowLabel'=>'highlight'])</section>
         <section id="mc-planner-admin" class="card p-4 mb-3"><h2 class="h4">Academic planner</h2><p class="text-secondary">Enter approved lecture counts, subject breakdown, practice questions, tests, and schedule information.</p><label class="form-label">Planner introduction<textarea class="form-control" name="planner_intro" rows="2">{{ old('planner_intro',$p['planner_intro']) }}</textarea></label><label class="form-label">Planner PDF URL<input class="form-control" name="planner_url" value="{{ old('planner_url',$p['planner_url']) }}"></label>@include('admin.classroom-programs.repeater',['name'=>'planner','items'=>old('planner',session()->hasOldInput()?[]:$p['planner']),'fields'=>$sectionFields,'rowLabel'=>'planner item'])</section>
-        <section id="mc-fees-admin" class="card p-4 mb-3"><h2 class="h4">Fee structure</h2><p class="text-secondary">Only fee rows marked approved are shown on the website. Enter INR amounts approved by your client.</p>
-            @include('admin.classroom-programs.repeater',['name'=>'fees','items'=>old('fees',session()->hasOldInput()?[]:$fees),'fields'=>['id'=>['ID','hidden'],'label'=>['Fee option / programme duration','text',true],'session_label'=>['Session','text'],'admission'=>['Admission fee (INR)','number',true],'tuition'=>['Tuition fee (INR)','number',true],'registration'=>['Registration fee (INR)','number',true],'notes'=>['Fee terms / notes','textarea'],'approved'=>['Approved for public display','checkbox']],'rowLabel'=>'fee option'])
-            <label class="form-label w-100 mt-3">General fee terms<textarea class="form-control" name="fee_notes" rows="3">{{ old('fee_notes',$p['fee_notes']) }}</textarea></label>
+        <section id="mc-fees-admin" class="card p-4 mb-3">
+            <h2 class="h4">Fee structure</h2>
+            <p class="text-secondary">Enter amounts in rupees (for example, 15000). Set Visibility to Published for the rows you want to show, then save the programme. Draft rows are not visible to students.</p>
+            @include('admin.classroom-programs.fee-editor',['items'=>old('fees',session()->hasOldInput()?[]:$fees)])
+            <label class="form-label w-100 mt-3">General fee terms<textarea class="form-control" name="fee_notes" rows="3" placeholder="Enter confirmed fee terms, validity, kit fee or tax information if applicable.">{{ old('fee_notes',$p['fee_notes']) }}</textarea></label>
             <hr><h2 class="h4">Registration coupons</h2><p class="text-secondary">Optional fixed discounts on approved course totals. A coupon is usable only when active and not expired.</p>
             @include('admin.classroom-programs.repeater',['name'=>'coupons','items'=>old('coupons',session()->hasOldInput()?[]:$coupons),'fields'=>['id'=>['ID','hidden'],'code'=>['Coupon code','text',true],'discount'=>['Discount (INR)','number',true],'valid_until'=>['Valid until (optional)','date'],'active'=>['Activate coupon','checkbox']],'rowLabel'=>'coupon'])
-            <hr><h2 class="h4">Upcoming batches</h2>@include('admin.classroom-programs.repeater',['name'=>'dates','items'=>old('dates',session()->hasOldInput()?[]:$dates),'fields'=>['id'=>['ID','hidden'],'label'=>['Batch / timing information','text',true],'starts_on'=>['Start date','date',true],'session_label'=>['Session','text'],'active'=>['Publish this date','checkbox']],'rowLabel'=>'batch date'])
         </section>
         <section class="card p-4 mb-3" id="mc-teaching-admin"><h2 class="h4">Teaching methodology</h2><label class="form-label">Introduction<textarea class="form-control" name="teaching_intro" rows="2">{{ old('teaching_intro',$p['teaching_intro']) }}</textarea></label>@include('admin.classroom-programs.repeater',['name'=>'teaching','items'=>old('teaching',session()->hasOldInput()?[]:$p['teaching']),'fields'=>$sectionFields,'rowLabel'=>'method'])
             <hr><h2 class="h4">Digital learning and support</h2><label class="form-label">Introduction<textarea class="form-control" name="digital_intro" rows="2">{{ old('digital_intro',$p['digital_intro']) }}</textarea></label>@include('admin.classroom-programs.repeater',['name'=>'digital','items'=>old('digital',session()->hasOldInput()?[]:$p['digital']),'fields'=>$sectionFields,'rowLabel'=>'support item'])
@@ -43,11 +44,12 @@
         </section>
         <section class="card p-4 mb-3" id="mc-seo-admin"><h2 class="h4">Search engine settings</h2><label class="form-label">SEO title<input class="form-control" name="seo_title" value="{{ old('seo_title',$p['seo_title']) }}"></label><label class="form-label">SEO description<textarea class="form-control" name="seo_description" rows="3">{{ old('seo_description',$p['seo_description']) }}</textarea></label></section>
         <div class="mc-admin-save card p-3 d-flex flex-row flex-wrap justify-content-between gap-2 align-items-center"><label><input type="hidden" name="active" value="0"><input type="checkbox" name="active" value="1" @checked(old('active',$p['active']))> Publish on website</label><div><a class="btn btn-outline-secondary" href="{{ route('courses.index') }}">Cancel</a> <button class="btn btn-primary" type="submit">Save programme</button></div></div>
+        <input type="hidden" name="fee_rows_complete" value="1">
     </form>
 </div>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/summernote@0.9.1/dist/summernote-lite.min.css">
 <style>.mc-admin-jump{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.mc-admin-jump a{background:#eaf0f7;color:#143b64;border-radius:6px;padding:8px 12px;text-decoration:none}.mc-admin .form-label{width:100%}.mc-admin-row{background:#f7f9fc}.mc-admin-save{position:sticky;bottom:0;z-index:5;box-shadow:0 -5px 15px #152f4e12}.mc-admin section{scroll-margin-top:20px}</style>
 <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/summernote@0.9.1/dist/summernote-lite.min.js" defer></script>
-<script src="{{ asset('js/mentum-classroom-admin.js') }}" defer></script>
+<script src="{{ asset('js/mentum-classroom-admin.js') }}?v=14f" defer></script>
 @endsection

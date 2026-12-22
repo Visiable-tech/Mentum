@@ -20,7 +20,7 @@ class ClassroomProgramController extends Controller
     }
     public function detail(string $batch) {
         $program = Programs::find($batch);
-        return view('site.classroom-programs.detail', ['program'=>$program,'programs'=>Programs::all(),'fees'=>Programs::fees($program['id']),'dates'=>Programs::dates($program['id'])]);
+        return view('site.classroom-programs.detail', ['program'=>$program,'fees'=>Programs::fees($program['id'])]);
     }
     public function registration(Request $r) {
         $programs = Programs::all();

@@ -307,3 +307,22 @@ header nav .navbar .links .mc-nav[open] > .mc-nav-toggle .mc-nav-caret {
 @media(prefers-reduced-motion:reduce) {
     header nav .navbar .links .mc-nav > .mc-nav-toggle .mc-nav-caret { transition:none; }
 }
+
+/* Phase 14F — Accessible comparison table for published fee options. */
+.mc-course-fees { min-width:0; max-width:100%; }
+.mc-course-fees .mc-fees-mode { color:var(--navy); margin:0 0 18px; }
+.mc-fee-table-wrap { overflow-x:auto; border:1px solid var(--line); border-radius:12px; }
+.mc-fee-table-wrap:focus-visible { outline:3px solid #fdad58; outline-offset:3px; }
+.mc-fee-table { width:100%; min-width:540px; border-collapse:collapse; text-align:left; font-variant-numeric:tabular-nums; }
+.mc-fee-table th,.mc-fee-table td { padding:clamp(12px,2vw,20px); vertical-align:middle; border-bottom:1px solid var(--line); }
+.mc-fee-table thead th { background:#102e50; color:#fff; font-size:.91rem; font-weight:650; }
+.mc-fee-table thead th:not(:first-child),.mc-fee-table tbody td:not([colspan]) { text-align:right; }
+.mc-fee-table tbody th { font-weight:700; color:var(--navy); }
+.mc-fee-table tbody th small { display:block; color:#557086; font-weight:500; margin-top:4px; }
+.mc-fee-table tbody tr:nth-child(odd) { background:#f4f7fc; }
+.mc-fee-table tbody tr:last-child > * { border-bottom:0; }
+.mc-fee-table .mc-fee-amount-total { color:var(--navy); font-weight:800; background:#fff2e6; white-space:nowrap; }
+.mc-fee-table .mc-fee-row-note td { white-space:pre-line; font-size:.85rem; color:#4c6378; overflow-wrap:anywhere; }
+.mc-fee-terms { white-space:pre-line; overflow-wrap:anywhere; color:#4c6378; margin-top:16px; font-size:.9rem; }
+.mc-fee-register { margin-top:20px; display:flex; justify-content:flex-end; }
+@media(max-width:650px){ .mc-fee-register .mc-primary{ width:100%; } }

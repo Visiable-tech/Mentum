@@ -74,7 +74,21 @@ class ClassroomPrograms
     public static function dates(int $id, bool $active = true) {
         return DB::table('classroom_batch_dates')->where('batch_id',$id)->when($active,fn($q)=>$q->where('active',true)->whereDate('starts_on','>=',now('Asia/Kolkata')->toDateString()))->orderBy('starts_on')->get();
     }
-    public static function money(int $paise): string { return '₹'.number_format($paise/100, $paise%100 ? 2 : 0); }
+    public static function money(int $paise): string {
+        $negative=$paise<0;
+        $paise=abs($paise);
+        $whole=(string)intdiv($paise,100);
+        $tail=substr($whole,-3);
+        $head=substr($whole,0,-3);
+        $groups=[];
+        while (strlen($head)>2) {
+            array_unshift($groups,substr($head,-2));
+            $head=substr($head,0,-2);
+        }
+        if ($head!=='') array_unshift($groups,$head);
+        $groups[]=$tail;
+        return ($negative?'-':'').'₹'.implode(',',$groups).($paise%100 ? '.'.str_pad((string)($paise%100),2,'0',STR_PAD_LEFT) : '');
+    }
     public static function total($fee): int { return (int)$fee->admission_paise+(int)$fee->tuition_paise+(int)$fee->registration_paise; }
 
     public static function discount(int $batch, string $code, int $total): array {
