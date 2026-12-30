@@ -74,6 +74,13 @@
             const setAlt=()=>hero.alt=mq.matches?hero.dataset.mobileAlt:hero.dataset.desktopAlt;
             mq.addEventListener('change',setAlt);setAlt();
         }
+        // Default to the generic silhouette if a supplied testimonial photo cannot load.
+        for(const photo of main.querySelectorAll('[data-mv-review-photo]')){
+            const fallback=()=>{photo.hidden=true;const avatar=photo.parentElement.querySelector('[data-mv-review-avatar]');if(avatar)avatar.hidden=false;};
+            photo.addEventListener('error',fallback);
+            if(photo.complete && !photo.naturalWidth)fallback();
+        }
+        initResults(main);
         const reviews=main.querySelector('[data-mv-reviews]');
         if(reviews){
             const slides=Array.from(reviews.querySelectorAll('[data-mv-review]'));
@@ -85,6 +92,48 @@
                 slides.forEach((slide,i)=>slide.hidden=i!==index);
             });
         }
+    }
+    function initResults(main){
+        const root=main.querySelector('[data-mv-results]');
+        const track=root?.querySelector('[data-mv-result-track]');
+        const slides=Array.from(track?.querySelectorAll('[data-mv-result-slide]')||[]);
+        const controls=root?.querySelector('[data-mv-result-controls]');
+        if(!track||slides.length<2||!controls)return;
+        const count=controls.querySelector('[data-mv-result-count]'),pause=controls.querySelector('[data-mv-result-pause]');
+        const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
+        let paused=motion.matches, hovering=false, focused=false, visible=!window.IntersectionObserver, nextIndex=0;
+        let timer=null;
+        const position=()=>Math.max(0,Math.min(slides.length-1,Math.round(track.scrollLeft/(track.clientWidth||1))));
+        const updateCount=()=>{if(count)count.textContent=(position()+1)+' / '+slides.length;};
+        const move=step=>{
+            nextIndex=(position()+step+slides.length)%slides.length;
+            track.scrollTo({left:nextIndex*track.clientWidth,behavior:motion.matches?'auto':'smooth'});
+        };
+        function syncTimer(){
+            if(timer!==null){window.clearInterval(timer);timer=null;}
+            if(!paused&&!hovering&&!focused&&visible&&!document.hidden&&!motion.matches)timer=window.setInterval(()=>move(1),5000);
+        }
+        function updatePause(){
+            pause.textContent=paused?'Play':'Pause';
+            pause.setAttribute('aria-label',paused?'Start automatic slide rotation':'Pause automatic slide rotation');
+            pause.disabled=motion.matches;
+        }
+        track.addEventListener('scroll',updateCount,{passive:true});
+        controls.addEventListener('click',e=>{
+            const step=e.target.closest('[data-mv-result-step]');
+            if(step){move(Number(step.dataset.mvResultStep));syncTimer();}
+            if(e.target.closest('[data-mv-result-pause]')&&!motion.matches){paused=!paused;updatePause();syncTimer();}
+        });
+        // Pause while someone reads, swipes, tabs through controls, or leaves the page.
+        root.addEventListener('pointerenter',()=>{hovering=true;syncTimer();});
+        root.addEventListener('pointerleave',()=>{hovering=false;syncTimer();});
+        root.addEventListener('focusin',()=>{focused=true;syncTimer();});
+        root.addEventListener('focusout',e=>{if(!root.contains(e.relatedTarget)){focused=false;syncTimer();}});
+        document.addEventListener('visibilitychange',syncTimer);
+        motion.addEventListener('change',()=>{if(motion.matches)paused=true;updatePause();syncTimer();});
+        if(window.IntersectionObserver)new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;syncTimer();},{threshold:0.2}).observe(root);
+        controls.hidden=false;
+        updatePause();updateCount();syncTimer();
     }
     if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();

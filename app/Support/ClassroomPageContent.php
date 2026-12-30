@@ -7,7 +7,8 @@ final class ClassroomPageContent
 {
     public const SECTIONS = [
         'highlights'=>'Course highlights', 'planner'=>'Planner', 'teaching'=>'Classroom teaching',
-        'digital'=>'Study beyond classroom', 'app_features'=>'Online learning app', 'testimonials'=>'Student reviews',
+        'digital'=>'Retired learning support (preserved)', 'app_features'=>'Online learning app',
+        'result_banners'=>'Student result banners', 'testimonials'=>'Student reviews',
     ];
     // [Admin label, type, default]. Image fields each have an independently editable alt field.
     public const GROUPS = [
@@ -42,7 +43,8 @@ final class ClassroomPageContent
             'tab_planner'=>['Planner tab','text','Planner'],
             'tab_fees'=>['Fee tab','text','Fee structure'],
             'tab_teaching'=>['Teaching tab','text','Teaching approach'],
-            'tab_digital'=>['Learning support tab','text','Learning support'],
+            'tab_digital'=>['Learning app tab','text','Learning app'],
+            'tab_results'=>['Optional results tab','text','Results'],
             'tab_reviews'=>['Optional reviews tab','text',''],
             'description_title'=>['Description heading','text','Course description'],
             'description'=>['Course description','rich',''],
@@ -65,7 +67,7 @@ final class ClassroomPageContent
             'fees_col_registration'=>['Registration column','text','Registration fee'],
             'fees_col_total'=>['Total column','text','Total fee'],
             'fees_empty'=>['No fees message','textarea','Contact the Mentum centre for the current programme fee structure.'],
-            'fee_notes'=>['Fee terms / validity / notes','rich','Contact the centre for the approved fee schedule and applicable terms.'],
+            'fee_notes'=>['Additional general fee terms (optional)','rich','Contact the centre for the approved fee schedule and applicable terms.'],
             'fees_button_label'=>['Fee action label','text','Register now'], 'fees_button_url'=>['Fee action URL (blank = registration)','url',''],
             'dates_button_label'=>['Batch dates button','text','View batch dates'],
             'dates_title'=>['Batch dates heading','text','Upcoming batch dates'], 'dates_empty'=>['No dates message','text','New batch dates will be announced by the centre.'],
@@ -81,6 +83,10 @@ final class ClassroomPageContent
         'app_features'=>[
             'app_kicker'=>['Banner caption','text','Digital learning'], 'app_title'=>['Section title','text','Learn with the Mentum learning app'],
             'app_intro'=>['Introduction','textarea',''], 'app_image'=>['Section banner image','image','/assets/mentum-classroom-v2/learning-illustration.jpg'], 'app_alt'=>['Banner alt text','text','Illustrative learning app dashboard, not an actual Mentum screenshot'],
+        ],
+        'result_banners'=>[
+            'results_enabled'=>['Show student results when banners are available','boolean',true],
+            'results_title'=>['Result section heading','text','Student results'],
         ],
         'testimonials'=>[
             'testimonials_title'=>['Heading','text','Why students choose Mentum'],
@@ -115,6 +121,7 @@ final class ClassroomPageContent
         }
         $p['session_label']=''; $p['target_year']=null;
         foreach(self::SECTIONS as $key=>$label) $p[$key]=self::rows($base[$key]??[]);
+        $p['fee_note_lines']=[];
         // Draft, neutral copy (no unverified lecture counts, fees, ranks or app capabilities).
         if (!$p['app_features']) $p['app_features']=self::rows([
             ['Access to video lectures','Ask the centre about available live sessions and recorded lessons for your programme.'],
@@ -152,6 +159,13 @@ final class ClassroomPageContent
             if(!array_key_exists('hero_mobile_image',$legacy)) { $p['hero_mobile_image']=''; $p['hero_mobile_alt']=''; }
         }
         return $p;
+    }
+
+    /** Only deliberately published, valid result artwork can appear on the course page. */
+    public static function visibleResultBanners(array $p): array {
+        if (empty($p['results_enabled'])) return [];
+        return array_values(array_filter(self::rows($p['result_banners']??[]),fn($row)=>
+            ClassroomPrograms::safeUrl($row['image']) && trim($row['alt'])!==''));
     }
 
     public static function legacyFromV2(array $p): array {

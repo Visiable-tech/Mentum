@@ -3,14 +3,19 @@
     $cover=\App\Support\ClassroomPrograms::safeUrl($pr['hero_image']);
     $mobileCover=\App\Support\ClassroomPrograms::safeUrl($pr['hero_mobile_image']);
     $registration=route('classroom.registration',['program'=>$pr['slug']]);
-    $tabs=['overview'=>$pr['tab_overview'],'planner'=>$pr['tab_planner'],'fees'=>$pr['tab_fees'],'teaching'=>$pr['tab_teaching'],'digital'=>$pr['tab_digital'],'reviews'=>$pr['tab_reviews']];
+    $showApp=($pr['app_image'] || $pr['app_intro'] || count($pr['app_features']));
+    $resultBanners=\App\Support\ClassroomPageContent::visibleResultBanners($pr);
+    $tabs=['overview'=>$pr['tab_overview'],'planner'=>$pr['tab_planner'],'fees'=>$pr['tab_fees'],'teaching'=>$pr['tab_teaching']];
+    if($showApp) $tabs['app']=$pr['tab_digital'];
+    if(count($resultBanners)) $tabs['results']=$pr['tab_results'];
+    $tabs['reviews']=$pr['tab_reviews'];
 @endphp
 @include('site.common.header',[
     'pageTitle'=>$pr['seo_title'] ?: $pr['title'].' | Mentum Howrah',
     'pageDescription'=>$pr['seo_description'] ?: \Illuminate\Support\Str::limit(strip_tags($pr['description']),160),
     'pageCanonical'=>route('classroom.batch',$pr['slug'])
 ])
-<link rel="stylesheet" href="{{ asset('css/mentum-classroom-v2.css') }}?v=15.1">
+<link rel="stylesheet" href="{{ asset('css/mentum-classroom-v2.css') }}?v=16.1">
 <main class="mc-v2">
     <section class="mv-hero{{ ($cover||$mobileCover)?' mv-artwork':'' }}{{ ($cover||$mobileCover)&&!$pr['hero_show_text']?' mv-full-art':'' }}">
         @if($cover || $mobileCover)
@@ -84,21 +89,25 @@
                     </details>
                 </section>
                 @include('site.classroom-programs.feature-section',['key'=>'teaching','id'=>'mv-teaching','variant'=>'navy'])
-                @include('site.classroom-programs.feature-section',['key'=>'digital','id'=>'mv-digital','variant'=>'light'])
-                @if($pr['app_image'] || $pr['app_intro'] || count($pr['app_features']))
+                @if($showApp)
                     @include('site.classroom-programs.feature-section',['key'=>'app','id'=>'mv-app','variant'=>'app','items'=>$pr['app_features']])
+                @endif
+                @if(count($resultBanners))
+                    @include('site.classroom-programs.results',['banners'=>$resultBanners])
                 @endif
                 <section class="mv-reviews" id="mv-reviews" data-mv-reviews>
                     <h2>{{ $pr['testimonials_title'] }}</h2>
                     @forelse($pr['testimonials'] as $review)
                         <article data-mv-review @if(!$loop->first) hidden @endif>
-                            @if(\App\Support\ClassroomPrograms::safeUrl($review['image']))<img class="mv-review-photo" src="{{ $review['image'] }}" alt="{{ $review['alt'] }}" loading="lazy">@else<span class="mv-quote" aria-hidden="true">“</span>@endif
+                            @php($photo=\App\Support\ClassroomPrograms::safeUrl($review['image']))
+                            @if($photo)<img class="mv-review-photo" data-mv-review-photo src="{{ $photo }}" alt="{{ $review['alt'] }}" loading="lazy">@endif
+                            <span class="mv-review-avatar" data-mv-review-avatar aria-hidden="true" @if($photo) hidden @endif></span>
                             <h3>{{ $review['title'] }}</h3>
                             @if($review['subtitle'])<p class="mv-review-role">{{ $review['subtitle'] }}</p>@endif
                             <div class="mv-rich">{!! \App\Support\BlogHtml::clean($review['text']) !!}</div>
                         </article>
                     @empty
-                        <span class="mv-quote" aria-hidden="true">“</span><h3>{{ $pr['testimonials_empty'] }}</h3><p>{{ $pr['testimonials_empty_text'] }}</p>
+                        <span class="mv-review-avatar" aria-hidden="true"></span><h3>{{ $pr['testimonials_empty'] }}</h3><p>{{ $pr['testimonials_empty_text'] }}</p>
                     @endforelse
                     @if(count($pr['testimonials'])>1)<div class="mv-review-controls"><button type="button" data-mv-review-step="-1" aria-label="Previous testimonial">‹</button><button type="button" data-mv-review-step="1" aria-label="Next testimonial">›</button></div>@endif
                 </section>
@@ -115,5 +124,5 @@
         </div>
     </div>
 </main>
-<script src="{{ asset('js/mentum-classroom-v2.js') }}?v=15.1" defer></script>
+<script src="{{ asset('js/mentum-classroom-v2.js') }}?v=16.1" defer></script>
 @include('site.common.footer')

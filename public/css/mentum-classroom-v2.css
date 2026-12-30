@@ -155,3 +155,21 @@ body:has(> .mc-v2)>header,body>header.mv-sticky-header{position:sticky!important
  .mc-v2 .mv-full-art .mv-hero-layout{grid-area:2/1}
  .mc-v2 .mv-artwork:not(.mv-full-art) .mv-hero-picture img{max-height:320px;object-fit:cover;object-position:center}
 }
+
+/* Phase 16A: per-programme fee notes, generic avatars and result banners. */
+.mc-v2 .mv-review-avatar{position:relative;display:block;width:65px;height:65px;margin:12px auto;border-radius:50%;overflow:hidden;background:#dce9f6}
+.mc-v2 .mv-review-avatar::before,.mc-v2 .mv-review-avatar::after{content:"";position:absolute;left:50%;transform:translateX(-50%);background:var(--mv-navy)}
+.mc-v2 .mv-review-avatar::before{width:21px;height:21px;top:11px;border-radius:50%}
+.mc-v2 .mv-review-avatar::after{width:41px;height:31px;top:36px;border-radius:50% 50% 0 0}
+.mc-v2 .mv-fee-note-lines{list-style:none;margin:15px 0 0;padding:0 8px;color:var(--mv-deep);font-size:15px;line-height:1.6}
+.mc-v2 .mv-fee-note-lines li{position:relative;padding-left:19px;margin:8px 0;overflow-wrap:anywhere}
+.mc-v2 .mv-fee-note-lines li::before{content:"*";position:absolute;left:0;top:0;color:#ce590a;font-weight:750}
+.mc-v2 .mv-results{background:#f7faff}
+.mc-v2 .mv-results h2{margin:0 0 16px}
+.mc-v2 .mv-results-track{position:relative;display:flex;align-items:center;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;border-radius:9px;background:white}
+.mc-v2 .mv-result-slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always}
+.mc-v2 .mv-result-slide img{display:block;width:100%;height:auto;max-height:680px;object-fit:contain}
+.mc-v2 .mv-results-controls{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:15px}
+.mc-v2 .mv-results-controls button{background:var(--mv-navy);color:white;border:0;border-radius:7px;min-width:38px;min-height:38px;padding:6px 12px;cursor:pointer;font:inherit;font-weight:650}
+.mc-v2 .mv-results-controls [data-mv-result-step]{font-size:24px;line-height:1}
+.mc-v2 .mv-results-controls [data-mv-result-count]{font-size:13px;color:var(--mv-muted);font-variant-numeric:tabular-nums}

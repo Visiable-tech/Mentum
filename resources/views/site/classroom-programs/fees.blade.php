@@ -22,6 +22,14 @@
             </table>
         </div>
     @endif
-    @if($pr['fees_button_label'])<div class="mv-fee-action"><a class="mv-btn" href="{{ \App\Support\ClassroomPrograms::safeUrl($pr['fees_button_url']) ?: route('classroom.registration',['program'=>$pr['slug']]) }}">{{ $pr['fees_button_label'] }}</a></div>@endif
+    @php($feeAction=\App\Support\ClassroomFeeAction::resolve($pr))
+    @if($feeAction['label'])<div class="mv-fee-action"><a class="mv-btn" href="{{ $feeAction['url'] }}">{{ $feeAction['label'] }}</a></div>@endif
 </div>
+@if(count($pr['fee_note_lines']??[]))
+    <ul class="mv-fee-note-lines">
+        @foreach($pr['fee_note_lines'] as $note)
+            @if(!empty($note['text']))<li>{{ $note['text'] }}</li>@endif
+        @endforeach
+    </ul>
+@endif
 @if($pr['fee_notes'])<div class="mv-fee-terms mv-rich">{!! \App\Support\BlogHtml::clean($pr['fee_notes']) !!}</div>@endif

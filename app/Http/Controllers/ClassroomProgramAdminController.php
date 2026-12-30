@@ -44,6 +44,9 @@ class ClassroomProgramAdminController extends Controller
             'seo_title'=>'nullable|string|max:255','seo_description'=>'nullable|string|max:500','active'=>'required|boolean',
             'target_year'=>'nullable|integer|min:2000|max:2100','session_label'=>'nullable|string|max:40',
             'page_v2_complete'=>'required|in:1','upload_count'=>'nullable|integer|min:0|max:200',
+            'fee_notes_complete'=>'nullable|in:1','results_complete'=>'nullable|in:1',
+            'fee_note_lines'=>'nullable|array|max:30',
+            'fee_note_lines.*.text'=>['required','string','max:500','not_regex:/[\r\n]/'],
             'dates_complete'=>'nullable|in:1','dates'=>'nullable|array|max:30','dates.*.id'=>'nullable|integer',
             'dates.*.label'=>'required|string|max:150','dates.*.starts_on'=>'required|date_format:Y-m-d',
             'dates.*.session_label'=>'nullable|string|max:40','dates.*.active'=>'required|boolean',
@@ -54,6 +57,7 @@ class ClassroomProgramAdminController extends Controller
         ];
         foreach(['admission','tuition','registration'] as $k) $rules['fees.*.'.$k]='required|numeric|min:0|max:10000000|regex:/^\d+(?:\.\d{1,2})?$/D';
         foreach(Pages::fields() as $key=>$field) {
+            if(array_key_exists($key,Pages::GROUPS['digital'])) continue; // retired section: preserve its stored data
             $rules[$key]=match($field[1]) {
                 'boolean'=>'nullable|boolean',
                 'rich'=>'nullable|string|max:30000',
@@ -65,6 +69,7 @@ class ClassroomProgramAdminController extends Controller
             if($field[1]==='pdf') $rules[$key.'_upload']='nullable|file|mimes:pdf|max:15360';
         }
         foreach(Pages::SECTIONS as $key=>$label) {
+            if($key==='digital') continue;
             $rules[$key]='nullable|array|max:30';
             $rules[$key.'.*.title']='required|string|max:500';
             $rules[$key.'.*.text']='nullable|string|max:15000';
@@ -82,6 +87,7 @@ class ClassroomProgramAdminController extends Controller
         $uploads=[];
         $pending=[];
         foreach(Pages::fields() as $key=>$field) {
+            if(array_key_exists($key,Pages::GROUPS['digital'])) continue; // retired section: preserve its stored data
             // Missing optional fields retain current values; an explicitly cleared field remains empty.
             if(array_key_exists($key,$d)) $profile[$key]=match($field[1]) {
                 'boolean'=>(bool)$d[$key], 'rich'=>BlogHtml::clean($d[$key]??''), default=>$d[$key]??'',
@@ -92,15 +98,21 @@ class ClassroomProgramAdminController extends Controller
             if($r->hasFile($key.'_upload')) $pending[]=[$key,$r->file($key.'_upload')];
         }
         foreach(Pages::IMAGE_ALTS as $key=>$alt) {
+            if($key==='digital_image') continue;
             if((!empty($profile[$key]) || $r->hasFile($key.'_upload')) && trim((string)($profile[$alt]??''))==='') {
                 throw ValidationException::withMessages([$alt=>'Enter alt text for this image.']);
             }
         }
         foreach(['target_year','session_label'] as $key) if(array_key_exists($key,$d)) $profile[$key]=$d[$key]??'';
+        if($r->boolean('fee_notes_complete')) {
+            $profile['fee_note_lines']=array_values(array_map(fn($row)=>['text'=>trim($row['text'])],$d['fee_note_lines']??[]));
+        }
         foreach(Pages::SECTIONS as $key=>$label) {
+            if($key==='digital' || ($key==='result_banners' && !$r->boolean('results_complete'))) continue;
             $profile[$key]=[];
             foreach($d[$key]??[] as $index=>$row) {
                 $image=$row['image']??'';
+                if($key==='result_banners' && !$image && !$r->hasFile($key.'.'.$index.'.upload')) throw ValidationException::withMessages([$key.'.'.$index.'.image'=>'Upload a result banner or enter its image URL.']);
                 if ($image && !Programs::safeUrl($image)) throw ValidationException::withMessages([$key.'.'.$index.'.image'=>'Use a site-relative image URL or HTTPS URL.']);
                 if (($image || $r->hasFile($key.'.'.$index.'.upload')) && empty(trim($row['alt']??''))) throw ValidationException::withMessages([$key.'.'.$index.'.alt'=>'Enter alt text for this image.']);
                 $i=count($profile[$key]);
