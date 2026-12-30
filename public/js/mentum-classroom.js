@@ -1,38 +1,5 @@
 (function () {
     "use strict";
-    // Keep the original image aspect ratio. If the artwork is too short
-    // for the overlaid counselling card at a desktop width, stack the card
-    // rather than crop the art or obscure content outside the banner.
-    function initArtwork(hero) {
-        const artwork = hero.querySelector('.mc-hero-artwork');
-        const image = artwork?.querySelector('img');
-        const card = hero.querySelector('.mc-hero-form');
-        if (!image || !card) return;
-        const fit = () => {
-            if (!image.naturalWidth || !hero.classList.contains('mc-has-artwork')) return;
-            const margins = getComputedStyle(card);
-            const needed = card.getBoundingClientRect().height + (parseFloat(margins.marginTop) || 0) + (parseFloat(margins.marginBottom) || 0);
-            const available = image.getBoundingClientRect().height;
-            hero.classList.toggle('mc-art-stacked', window.innerWidth > 1100 && available + 1 < needed);
-        };
-        const failed = () => {
-            artwork.hidden = true;
-            hero.classList.remove('mc-has-artwork', 'mc-art-stacked');
-        };
-        image.addEventListener('load', fit);
-        image.addEventListener('error', failed);
-        if (image.complete) {
-            if (image.naturalWidth) fit();
-            else failed();
-        }
-        window.addEventListener('resize', fit, {passive: true});
-        if ('ResizeObserver' in window) {
-            const observer = new ResizeObserver(fit);
-            observer.observe(image);
-            observer.observe(card);
-        }
-    }
-
     function initClassroomMenu(menu) {
         const groups = Array.from(menu.querySelectorAll('.mc-nav-group'));
         const rootPanel = menu.querySelector('.mc-nav-menu');
@@ -125,98 +92,6 @@
         }, {passive:true});
     }
 
-    // The original Mentum footer toggles header.fixedheader on scroll.
-    // A detail-page-only sticky header keeps its space in the normal flow.
-    // Measure both bars, not a hardcoded desktop height, for anchor offsets.
-    function initProgrammeSections(main) {
-        const tabs = main.querySelector('.mc-section-nav');
-        const strip = main.querySelector('.mc-section-links');
-        if (!tabs || !strip) return;
-        const entries = Array.from(strip.querySelectorAll('a[href^="#"]')).map(link => ({
-            link,
-            section: document.getElementById(link.hash.slice(1))
-        })).filter(item => item.section);
-        if (!entries.length) return;
-
-        const header = document.querySelector('body > header');
-        if (header) header.classList.add('mc-program-sticky-header');
-        let headerHeight = -1;
-        let tabsHeight = -1;
-        let current = null;
-        let frame = null;
-
-        function measure() {
-            let offset = 0;
-            if (header) {
-                const style = getComputedStyle(header);
-                const rect = header.getBoundingClientRect();
-                if (style.display !== 'none' && ['sticky', 'fixed'].includes(style.position)) {
-                    offset = Math.ceil(rect.height + Math.max(0, parseFloat(style.top) || 0));
-                }
-            }
-            const barHeight = Math.ceil(tabs.getBoundingClientRect().height);
-            if (headerHeight !== offset) {
-                headerHeight = offset;
-                main.style.setProperty('--mc-header-offset', offset + 'px');
-            }
-            if (tabsHeight !== barHeight) {
-                tabsHeight = barHeight;
-                main.style.setProperty('--mc-tabs-height', barHeight + 'px');
-            }
-        }
-
-        function select(entry) {
-            if (entry === current) return;
-            current = entry;
-            entries.forEach(({link}) => {
-                const active = link === entry.link;
-                link.classList.toggle('active', active);
-                if (active) link.setAttribute('aria-current', 'location');
-                else link.removeAttribute('aria-current');
-            });
-            // Reveal the active tab on narrow screens without scrolling the
-            // document or taking keyboard focus away from the user.
-            const bounds = strip.getBoundingClientRect();
-            const item = entry.link.getBoundingClientRect();
-            if (item.left < bounds.left + 8) strip.scrollLeft += item.left - bounds.left - 8;
-            else if (item.right > bounds.right - 8) strip.scrollLeft += item.right - bounds.right + 8;
-        }
-
-        function update() {
-            frame = null;
-            measure();
-            // Native anchors use the same measured scroll-margin plus a
-            // small reading gap. Track the section nearest that line.
-            const line = Math.max(headerHeight + tabsHeight, tabs.getBoundingClientRect().bottom) + 20;
-            let active = entries[0];
-            for (const entry of entries) {
-                if (entry.section.getBoundingClientRect().top <= line) active = entry;
-                else break;
-            }
-            select(active);
-        }
-
-        function schedule() {
-            if (frame !== null) return;
-            frame = window.requestAnimationFrame(update);
-        }
-
-        window.addEventListener('scroll', schedule, {passive: true});
-        window.addEventListener('resize', schedule, {passive: true});
-        window.addEventListener('load', schedule);
-        window.addEventListener('hashchange', schedule);
-        if ('ResizeObserver' in window) {
-            const observer = new ResizeObserver(schedule);
-            if (header) observer.observe(header);
-            observer.observe(tabs);
-        }
-        if (header && 'MutationObserver' in window) {
-            const observer = new MutationObserver(schedule);
-            observer.observe(header, {attributes: true, attributeFilter: ['class', 'style']});
-        }
-        update();
-    }
-
     function init() {
         document.querySelectorAll('.mc-home').forEach(home => {
             const filters = home.querySelectorAll('[data-mc-filter]');
@@ -226,9 +101,6 @@
             }));
         });
         document.querySelectorAll('.mc-nav').forEach(initClassroomMenu);
-        document.querySelectorAll('.mc-full-hero.mc-has-artwork').forEach(initArtwork);
-        const main = document.querySelector('.mc-program');
-        if (main) initProgrammeSections(main);
         const form = document.getElementById('mc-registration-form');
         if (!form) return;
         const stream = document.getElementById('mc-reg-stream'), year = document.getElementById('mc-reg-class'), program = document.getElementById('mc-reg-program'), fee = document.getElementById('mc-reg-fee');

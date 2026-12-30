@@ -1,9 +1,10 @@
-<div class="mc-feature-grid">
-    @foreach($items as $item)
-        <article class="mc-feature">
-            @if(!empty($item[2]) && \App\Support\ClassroomPrograms::safeUrl($item[2]))<img loading="lazy" src="{{ $item[2] }}" alt="{{ $item[0] }}">@endif
-            <h3>{{ $item[0] }}</h3>
-            <div class="mc-rich">{!! \App\Support\BlogHtml::clean($item[1]??'') !!}</div>
-        </article>
-    @endforeach
-</div>
+@foreach($items as $item)
+    <article class="mv-row mv-row-{{ $variant }}">
+        @if(\App\Support\ClassroomPrograms::safeUrl($item['image']))
+            <img class="mv-row-image" src="{{ $item['image'] }}" alt="{{ $item['alt'] }}" loading="lazy">
+        @else
+            <span class="mv-icon" aria-hidden="true">{{ ['▤','◎','▥','✓','▷','▧'][$loop->index%6] }}</span>
+        @endif
+        <div><h3>{{ $item['title'] }}</h3>@if($item['subtitle'])<p>{{ $item['subtitle'] }}</p>@endif<div class="mv-rich">{!! \App\Support\BlogHtml::clean($item['text']) !!}</div></div>
+    </article>
+@endforeach

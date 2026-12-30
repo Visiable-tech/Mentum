@@ -56,6 +56,8 @@
             if(add||remove)syncFeeRows();
         });
         form.addEventListener('submit',()=>{
+            const count=form.querySelector('[name=upload_count]');
+            if(count)count.value=Array.from(form.querySelectorAll('input[type=file]')).reduce((n,input)=>n+(input.files?.length||0),0);
             if(window.jQuery?.fn?.summernote)form.querySelectorAll('textarea.mc-admin-rich').forEach(el=>{const $el=window.jQuery(el);if($el.next('.note-editor').length)el.value=$el.summernote('code');});
         });
     }

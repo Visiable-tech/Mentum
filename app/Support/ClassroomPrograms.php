@@ -3,17 +3,12 @@
 namespace App\Support;
 
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Schema;
 
 class ClassroomPrograms
 {
     public const STREAMS = ['IIT-JEE','NEET','Foundation','Board'];
     public const CLASSES = ['7','8','9','10','11','12','Dropper'];
-    public const SECTIONS = [
-        'highlights'=>'Course highlights', 'planner'=>'Academic planner', 'teaching'=>'Teaching methodology',
-        'digital'=>'Digital learning and support', 'results'=>'Results and achievements',
-        'testimonials'=>'Student testimonials', 'faqs'=>'Frequently asked questions',
-    ];
+    public const SECTIONS = ClassroomPageContent::SECTIONS;
 
     public static function classLabel($class): string {
         return $class === 'Dropper' ? 'Class 12 pass / Dropper' : 'Class '.$class;
@@ -47,17 +42,23 @@ class ClassroomPrograms
             'highlights'=>[['Concept-based learning','Develop a clear understanding of important topics.'],['Structured practice','Apply concepts through regular problem solving.'],['Assessment and revision','Review progress and revisit areas needing attention.']],
             'planner'=>[['Syllabus plan','Discuss the chapter sequence and completion plan with the centre.'],['Practice and revision','Set learning milestones and revision goals.'],['Test schedule','Check the programme assessment plan before enrolling.']],
             'teaching'=>[['Classroom instruction','Learn through guided concept discussion and worked examples.'],['Question practice','Practise a range of questions to strengthen application skills.'],['Doubt support','Discuss difficult concepts with the academic team.']],
-            'digital'=>[['Online examination practice','Ask about CBT practice tests assigned to your programme.'],['Learning progress','Review available test results and discuss improvement areas with your mentors.'],['Academic guidance','Contact the centre to learn what digital resources and doubt support are available.']], 'results'=>[], 'testimonials'=>[], 'faqs'=>[],
+            'digital'=>[['Online examination practice','Ask about CBT practice tests assigned to your programme.'],['Learning progress','Review available test results and discuss improvement areas with your mentors.'],['Academic guidance','Contact the centre to learn what digital resources and doubt support are available.']], 'testimonials'=>[],
         ];
-        if ($profile !== null) $starter = array_replace($starter, $profile);
-        return $starter + ['id'=>(int)$row->id,'slug'=>$row->slug,'title'=>$title,'exam'=>$stream,'class'=>$class,'active'=>(bool)$row->active,
+        $metadata=['id'=>(int)$row->id,'slug'=>$row->slug,'title'=>$title,'exam'=>$stream,'class'=>$class,'active'=>(bool)$row->active,
             'duration'=>$legacy['duration']??'', 'subjects'=>$legacy['subjects']??'', 'hours'=>$legacy['hours']??'',
             'seo_title'=>$legacy['seo_title']??'', 'seo_description'=>$legacy['seo_description']??''];
+        $defaults=ClassroomPageContent::defaults($starter+$metadata);
+        return $metadata + array_replace($defaults, array_intersect_key($profile??[], $defaults));
+    }
+
+    public static function forRow($row): array {
+        $content=DB::table('classroom_page_contents')->where('batch_id',$row->id)->value('content');
+        return self::fromRow($row,json_decode($content??'null',true));
     }
 
     public static function all(bool $activeOnly = true): \Illuminate\Support\Collection {
         $rows = DB::table('batches')->when($activeOnly, fn($q)=>$q->where('active',true))->orderBy('id')->get();
-        $profiles = Schema::hasTable('classroom_program_profiles') ? DB::table('classroom_program_profiles')->pluck('content','batch_id') : collect();
+        $profiles = DB::table('classroom_page_contents')->pluck('content','batch_id');
         return $rows->map(fn($row)=>self::fromRow($row, json_decode($profiles[$row->id]??'null',true)))
             ->sortBy(fn($p)=>sprintf('%02d-%02d-%s',array_search($p['exam'],self::STREAMS,true),array_search($p['class'],self::CLASSES,true),$p['title']))->values();
     }

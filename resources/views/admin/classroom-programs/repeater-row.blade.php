@@ -12,6 +12,11 @@
                 <label class="form-label">{{ $field[0] }}
                 @if(in_array($field[1],['textarea','rich']))
                     <textarea class="form-control {{ $field[1]==='rich'?'mc-admin-rich':'' }}" name="{{ $fieldName }}" rows="3">{{ $item[$key]??'' }}</textarea>
+                @elseif($field[1]==='file')
+                    <input class="form-control" type="file" accept="image/jpeg,image/png,image/webp" name="{{ $fieldName }}">
+                    @if(\App\Support\ClassroomPrograms::safeUrl($item['image']??null))
+                    <img src="{{ $item['image'] }}" alt="{{ $item['alt']??'' }}" class="rounded mt-2" style="max-width:100%;max-height:100px" loading="lazy">
+                    @endif
                 @else
                     <input class="form-control" type="{{ $field[1] }}" name="{{ $fieldName }}" value="{{ $item[$key]??($field[1]==='number'?'0':'') }}" @if($field[1]==='number') min="0" max="10000000" step="0.01" @endif @if(!empty($field[2])) required @endif>
                 @endif

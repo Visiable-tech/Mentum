@@ -19,9 +19,34 @@ class ClassroomProgramController extends Controller
         return view('site.classroom-programs.index',compact('programs','selection'));
     }
     public function detail(string $batch) {
-        $program = Programs::find($batch);
-        return view('site.classroom-programs.detail', ['program'=>$program,'fees'=>Programs::fees($program['id'])]);
+        $programs=Programs::all();
+        $program=$programs->firstWhere('slug',$batch);
+        abort_unless($program,404);
+        return view('site.classroom-programs.detail', ['program'=>$program,'programs'=>$programs,'fees'=>Programs::fees($program['id']),'dates'=>Programs::dates($program['id'])]);
     }
+    /** Classroom counselling uses the existing admission enquiry table and list. */
+    public function enquire(Request $r,string $batch) {
+        $source=Programs::find($batch);
+        $d=$r->validate([
+            'std_name'=>'required|string|max:150','std_ph'=>'required|string|regex:/^[+0-9 ()-]{7,20}$/',
+            'std_email'=>'nullable|email|max:190','std_class'=>'required|string|max:20','batch_id'=>'required|integer',
+            'std_state'=>'nullable|string|max:150',
+        ]);
+        $row=DB::table('batches')->where('id',$d['batch_id'])->where('active',true)->first();
+        $selected=$row?Programs::forRow($row):null;
+        if(!$selected || $selected['class']!==$d['std_class']) throw ValidationException::withMessages(['batch_id'=>'Select an available course for the selected class.']);
+        $states=array_filter(array_map('trim',preg_split('/\R/',(string)$source['enquiry_states'])));
+        if(!empty($d['std_state']) && !in_array($d['std_state'],$states,true)) throw ValidationException::withMessages(['std_state'=>'Select an available state.']);
+        DB::table('leads')->insert([
+            'name'=>$d['std_name'],'mobile'=>$d['std_ph'],'email'=>$d['std_email']??null,
+            'student_class'=>$selected['class'],'course'=>$selected['title'],
+            'message'=>!empty($d['std_state'])?'State: '.$d['std_state']:null,
+            'source_page'=>Str::limit(route('classroom.batch',$source['slug']),255,''),
+            'created_at'=>now(),'updated_at'=>now(),
+        ]);
+        return redirect()->route('classroom.batch',$source['slug'])->with('success',$source['enquiry_success']);
+    }
+
     public function registration(Request $r) {
         $programs = Programs::all();
         $slug=$r->query('program');
@@ -49,8 +74,7 @@ class ClassroomProgramController extends Controller
         DB::transaction(function() use ($d, &$ref) {
             $row=DB::table('batches')->where('id',$d['batch_id'])->where('active',true)->lockForUpdate()->first();
             if (!$row) throw ValidationException::withMessages(['batch_id'=>'This programme is no longer accepting registrations.']);
-            $profile = DB::table('classroom_program_profiles')->where('batch_id',$row->id)->first();
-            $p=Programs::fromRow($row,json_decode($profile->content??'null',true));
+            $p=Programs::forRow($row);
             // Registration is an admission request. Without a selected fee,
             // leave the snapshot pending rather than assign a fee automatically.
             $fee=isset($d['fee_id']) ? Programs::fees($p['id'])->firstWhere('id',$d['fee_id']) : null;

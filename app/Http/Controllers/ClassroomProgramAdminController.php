@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Support\ClassroomPrograms as Programs;
 use App\Support\BlogHtml;
+use App\Support\ClassroomPageContent as Pages;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
@@ -22,81 +24,123 @@ class ClassroomProgramAdminController extends Controller
         $entry=$id ? DB::table('batches')->where('id',$id)->first() : null;
         abort_if($id && !$entry,404);
         $base=$entry ?: (object)['id'=>0,'slug'=>'','content'=>'{}','active'=>false];
-        $profile=$entry ? DB::table('classroom_program_profiles')->where('batch_id',$id)->first() : null;
-        $p=Programs::fromRow($base,json_decode($profile->content??'null',true));
+        $p=$entry ? Programs::forRow($entry) : Programs::fromRow($base);
         if (!$entry) { $p['title']=''; $p['class']=''; $p['exam']=''; $p['description']=''; $p['tagline']=''; }
         $fees=$entry ? Programs::fees((int)$id,false)->map(fn($f)=>['id'=>$f->id,'label'=>$f->label,'session_label'=>$f->session_label,
             'admission'=>$f->admission_paise/100,'tuition'=>$f->tuition_paise/100,'registration'=>$f->registration_paise/100,'notes'=>$f->notes,'approved'=>(int)$f->approved])->all() : [];
         $coupons=$entry ? DB::table('classroom_coupons')->where('batch_id',$id)->orderBy('id')->get()->map(fn($c)=>['id'=>$c->id,'code'=>$c->code,'discount'=>$c->discount_paise/100,'valid_until'=>$c->valid_until,'active'=>(int)$c->active])->all() : [];
-        return view('admin.classroom-programs.form',compact('entry','p','fees','coupons'));
+        $dates=$entry ? Programs::dates((int)$id,false)->map(fn($d)=>['id'=>$d->id,'label'=>$d->label,'starts_on'=>$d->starts_on,'session_label'=>$d->session_label,'active'=>(int)$d->active])->all() : [];
+        return view('admin.classroom-programs.form',compact('entry','p','fees','coupons','dates'));
     }
 
     public function save(Request $r,$id=null) {
         $entry=$id ? DB::table('batches')->where('id',$id)->first() : null;
         abort_if($id && !$entry,404);
-        if (!$r->boolean('fee_rows_complete')) return back()->withErrors(['fees'=>'The form submission was incomplete. Reopen the programme editor and try again. No data was saved.']);
+        if (!$r->boolean('fee_rows_complete') || !$r->boolean('page_v2_complete')) return back()->withErrors(['fees'=>'The form submission was incomplete. Reopen the programme editor and try again. No data was saved.']);
         $rules=[
             'slug'=>['required','regex:/^[a-z0-9][a-z0-9_-]*$/D','max:120','not_in:registration',Rule::unique('batches','slug')->ignore($id)],
             'title'=>'required|string|max:255','exam'=>['required',Rule::in(Programs::STREAMS)],'class'=>['required',Rule::in(Programs::CLASSES)],
             'duration'=>'nullable|string|max:100','subjects'=>'nullable|string|max:255','hours'=>'nullable|string|max:50',
             'seo_title'=>'nullable|string|max:255','seo_description'=>'nullable|string|max:500','active'=>'required|boolean',
-            'batch_name'=>'nullable|string|max:100','target_year'=>'nullable|integer|min:2026|max:2100','session_label'=>'nullable|string|max:40',
-            'tagline'=>'nullable|string|max:500','description'=>'nullable|string|max:30000','hero_image'=>'nullable|string|max:1000',
-            'hero_upload'=>'nullable|image|mimes:jpg,jpeg,png,webp|max:5120','planner_url'=>'nullable|string|max:1000',
-            'planner_intro'=>'nullable|string|max:3000','fee_notes'=>'nullable|string|max:3000','teaching_intro'=>'nullable|string|max:3000',
-            'digital_intro'=>'nullable|string|max:3000','scholarship_title'=>'nullable|string|max:150','scholarship_text'=>'nullable|string|max:1000',
+            'target_year'=>'nullable|integer|min:2000|max:2100','session_label'=>'nullable|string|max:40',
+            'page_v2_complete'=>'required|in:1','upload_count'=>'nullable|integer|min:0|max:200',
+            'dates_complete'=>'nullable|in:1','dates'=>'nullable|array|max:30','dates.*.id'=>'nullable|integer',
+            'dates.*.label'=>'required|string|max:150','dates.*.starts_on'=>'required|date_format:Y-m-d',
+            'dates.*.session_label'=>'nullable|string|max:40','dates.*.active'=>'required|boolean',
             'fee_rows_complete'=>'required|in:1','fees'=>'nullable|array|max:30','fees.*.id'=>'nullable|integer','fees.*.label'=>'required|string|max:150','fees.*.session_label'=>'nullable|string|max:40',
             'fees.*.notes'=>'nullable|string|max:1000','fees.*.approved'=>'required|boolean',
             'coupons'=>'nullable|array|max:30','coupons.*.id'=>'nullable|integer','coupons.*.code'=>'required|string|max:40|regex:/^[A-Za-z0-9_-]+$/D',
             'coupons.*.discount'=>'required|numeric|min:0.01|max:10000000|regex:/^\d+(?:\.\d{1,2})?$/D','coupons.*.valid_until'=>'nullable|date_format:Y-m-d','coupons.*.active'=>'required|boolean',
         ];
         foreach(['admission','tuition','registration'] as $k) $rules['fees.*.'.$k]='required|numeric|min:0|max:10000000|regex:/^\d+(?:\.\d{1,2})?$/D';
-        foreach(Programs::SECTIONS as $key=>$label) {
+        foreach(Pages::fields() as $key=>$field) {
+            $rules[$key]=match($field[1]) {
+                'boolean'=>'nullable|boolean',
+                'rich'=>'nullable|string|max:30000',
+                'textarea'=>'nullable|string|max:4000',
+                'image','url','pdf'=>'nullable|string|max:1000',
+                default=>'nullable|string|max:500',
+            };
+            if($field[1]==='image') $rules[$key.'_upload']='nullable|image|mimes:jpg,jpeg,png,webp|max:5120';
+            if($field[1]==='pdf') $rules[$key.'_upload']='nullable|file|mimes:pdf|max:15360';
+        }
+        foreach(Pages::SECTIONS as $key=>$label) {
             $rules[$key]='nullable|array|max:30';
-            $rules[$key.'.*.0']='required|string|max:200';
-            $rules[$key.'.*.1']='nullable|string|max:10000';
-            $rules[$key.'.*.2']='nullable|string|max:1000';
+            $rules[$key.'.*.title']='required|string|max:500';
+            $rules[$key.'.*.text']='nullable|string|max:15000';
+            $rules[$key.'.*.image']='nullable|string|max:1000';
+            $rules[$key.'.*.alt']='nullable|string|max:500';
+            $rules[$key.'.*.subtitle']='nullable|string|max:500';
+            $rules[$key.'.*.upload']='nullable|image|mimes:jpg,jpeg,png,webp|max:5120';
         }
         $d=$r->validate($rules);
         if ($entry && $d['slug']!==$entry->slug) throw ValidationException::withMessages(['slug'=>'Existing slugs are preserved to keep published URLs working.']);
-        foreach(['hero_image','planner_url'] as $k) if(!empty($d[$k]) && !Programs::safeUrl($d[$k])) throw ValidationException::withMessages([$k=>'Use a site-relative URL or an HTTPS URL.']);
         $codes=array_map(fn($c)=>strtoupper($c['code']),$d['coupons']??[]);
         if(count($codes)!==count(array_unique($codes))) throw ValidationException::withMessages(['coupons'=>'Coupon codes must be unique within a programme.']);
-        $profile=[];
-        foreach(['batch_name','target_year','session_label','tagline','hero_image','planner_url','planner_intro','fee_notes','teaching_intro','digital_intro','scholarship_title','scholarship_text'] as $k) $profile[$k]=$d[$k]??'';
-        $profile['description']=BlogHtml::clean($d['description']??'');
-        foreach(Programs::SECTIONS as $key=>$label) {
-            $profile[$key]=[];
-            foreach($d[$key]??[] as $row) {
-                $image=$row[2]??null;
-                if ($image && !Programs::safeUrl($image)) throw ValidationException::withMessages([$key=>'Use a site-relative image URL or HTTPS URL.']);
-                $profile[$key][]=[$row[0],BlogHtml::clean($row[1]??''),$image??''];
+        $base=$entry?Programs::forRow($entry):Programs::fromRow((object)['id'=>0,'slug'=>$d['slug'],'content'=>json_encode(array_intersect_key($d,array_flip(['title','exam','class','duration','subjects','hours']))),'active'=>false]);
+        $profile=array_intersect_key($base,Pages::defaults($base));
+        $uploads=[];
+        $pending=[];
+        foreach(Pages::fields() as $key=>$field) {
+            // Missing optional fields retain current values; an explicitly cleared field remains empty.
+            if(array_key_exists($key,$d)) $profile[$key]=match($field[1]) {
+                'boolean'=>(bool)$d[$key], 'rich'=>BlogHtml::clean($d[$key]??''), default=>$d[$key]??'',
+            };
+            if(in_array($field[1],['image','url','pdf'],true) && !empty($profile[$key]) && !Programs::safeUrl($profile[$key])) {
+                throw ValidationException::withMessages([$key=>'Use a site-relative URL or an HTTPS URL.']);
+            }
+            if($r->hasFile($key.'_upload')) $pending[]=[$key,$r->file($key.'_upload')];
+        }
+        foreach(Pages::IMAGE_ALTS as $key=>$alt) {
+            if((!empty($profile[$key]) || $r->hasFile($key.'_upload')) && trim((string)($profile[$alt]??''))==='') {
+                throw ValidationException::withMessages([$alt=>'Enter alt text for this image.']);
             }
         }
-
-        if($r->hasFile('hero_upload')) {
-            $path=$r->file('hero_upload')->store('publications','public');
-            if (!$path) throw ValidationException::withMessages(['hero_upload'=>'Could not save the image.']);
-            $profile['hero_image']='/storage/'.$path;
+        foreach(['target_year','session_label'] as $key) if(array_key_exists($key,$d)) $profile[$key]=$d[$key]??'';
+        foreach(Pages::SECTIONS as $key=>$label) {
+            $profile[$key]=[];
+            foreach($d[$key]??[] as $index=>$row) {
+                $image=$row['image']??'';
+                if ($image && !Programs::safeUrl($image)) throw ValidationException::withMessages([$key.'.'.$index.'.image'=>'Use a site-relative image URL or HTTPS URL.']);
+                if (($image || $r->hasFile($key.'.'.$index.'.upload')) && empty(trim($row['alt']??''))) throw ValidationException::withMessages([$key.'.'.$index.'.alt'=>'Enter alt text for this image.']);
+                $i=count($profile[$key]);
+                $profile[$key][]=['title'=>$row['title'],'text'=>BlogHtml::clean($row['text']??''),'image'=>$image,'alt'=>$row['alt']??'','subtitle'=>$row['subtitle']??''];
+                if($r->hasFile($key.'.'.$index.'.upload')) $pending[]=[$key.'.'.$i.'.image',$r->file($key.'.'.$index.'.upload')];
+            }
         }
+        if(isset($d['upload_count']) && (int)$d['upload_count']!==count($pending)) {
+            throw ValidationException::withMessages(['uploads'=>'Some uploads did not reach the server. Reduce the number or size of files and try again.']);
+        }
+        try {
+            foreach($pending as [$key,$file]) {
+                $path=$file->store('publications','public');
+                if(!$path) throw ValidationException::withMessages(['uploads'=>'Could not save an uploaded file.']);
+                $uploads[]=$path;
+                data_set($profile,$key,'/storage/'.$path);
+            }
         DB::transaction(function() use($d,$r,$entry,$profile) {
             $existing=$entry ? DB::table('batches')->where('id',$entry->id)->lockForUpdate()->first() : null;
             abort_if($entry && !$existing,404);
             $c=$existing ? json_decode($existing->content,true) : [];
             foreach(['title','exam','class','duration','subjects','hours','seo_title','seo_description'] as $k) $c[$k]=$d[$k]??'';
-            if (!$existing) $c['description']=$profile['description'];
+            // Preserve the existing course metadata for other catalogue/SEO consumers.
+            // V2 content is authoritative for classroom detail pages.
+            $c['description']=$profile['description'];
             $data=['slug'=>$d['slug'],'content'=>json_encode($c,JSON_THROW_ON_ERROR),'active'=>$r->boolean('active'),'updated_at'=>now()];
             if ($existing) { $id=$existing->id; DB::table('batches')->where('id',$id)->update($data); }
             else $id=DB::table('batches')->insertGetId($data+['created_at'=>now()]);
-            $oldProfile=DB::table('classroom_program_profiles')->where('batch_id',$id)->exists();
+            $oldProfile=DB::table('classroom_page_contents')->where('batch_id',$id)->exists();
             $values=['content'=>json_encode($profile,JSON_THROW_ON_ERROR),'updated_at'=>now()];
-            if ($oldProfile) DB::table('classroom_program_profiles')->where('batch_id',$id)->update($values);
-            else DB::table('classroom_program_profiles')->insert($values+['batch_id'=>$id,'created_at'=>now()]);
+            if ($oldProfile) DB::table('classroom_page_contents')->where('batch_id',$id)->update($values);
+            else DB::table('classroom_page_contents')->insert($values+['batch_id'=>$id,'created_at'=>now()]);
             $this->syncRows('classroom_fee_options',$id,$d['fees']??[],function($f){
                 $values=['label'=>$f['label'],'session_label'=>$f['session_label']??null,'notes'=>$f['notes']??null,'approved'=>(bool)$f['approved']];
                 foreach(['admission','tuition','registration'] as $key) $values[$key.'_paise']=(int)round((float)$f[$key]*100);
                 return $values;
             });
+            if($r->boolean('dates_complete')) $this->syncRows('classroom_batch_dates',$id,$d['dates']??[],fn($date)=>[
+                'label'=>$date['label'],'starts_on'=>$date['starts_on'],'session_label'=>$date['session_label']??null,'active'=>(bool)$date['active']
+            ]);
             // Recreate coupon definitions atomically; previous registrations retain their immutable snapshots.
             DB::table('classroom_coupons')->where('batch_id',$id)->delete();
             foreach($d['coupons']??[] as $coupon) DB::table('classroom_coupons')->insert([
@@ -104,7 +148,12 @@ class ClassroomProgramAdminController extends Controller
                 'valid_until'=>$coupon['valid_until']??null,'active'=>(bool)$coupon['active'],'created_at'=>now(),'updated_at'=>now(),
             ]);
         });
-        return redirect()->route('courses.index')->with('success','Programme saved. Published fee rows are visible on the website.');
+        } catch (\Throwable $e) {
+            // Never remove previously saved media; clean only files created by this failed save.
+            if($uploads) Storage::disk('public')->delete($uploads);
+            throw $e;
+        }
+        return redirect()->route('courses.index')->with('success','Programme saved. Published page content and fee rows are visible on the website.');
     }
 
     private function syncRows(string $table,int $id,array $rows,callable $map): void {
@@ -113,7 +162,7 @@ class ClassroomProgramAdminController extends Controller
             $values=$map($row)+['updated_at'=>now()];
             if(!empty($row['id'])) {
                 $key=(int)$row['id'];
-                if(in_array($key,$keep,true) || !DB::table($table)->where('batch_id',$id)->where('id',$key)->exists()) throw ValidationException::withMessages(['rows'=>'A fee row is invalid. Reload the programme.']);
+                if(in_array($key,$keep,true) || !DB::table($table)->where('batch_id',$id)->where('id',$key)->exists()) throw ValidationException::withMessages(['rows'=>'A row is invalid. Reload the programme.']);
                 DB::table($table)->where('batch_id',$id)->where('id',$key)->update($values);
             } else $key=DB::table($table)->insertGetId($values+['batch_id'=>$id,'created_at'=>now()]);
             $keep[]=$key;
